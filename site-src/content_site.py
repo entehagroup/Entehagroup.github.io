@@ -86,8 +86,8 @@ QUOTE_BRIEF = {
   "en": "For an automation quote, describe the stage where delays or errors occur. Include current and target throughput, existing equipment and controllers, and allowable downtime. If the goal is to reduce scrap or manual work, share the current figures when available.",
  },
  "parts-manufacturing": {
-  "fa": "نقشه‌ی مونتاژ و نقشه‌های ساخت قطعات را به ایمیل پایین صفحه بفرستید. اگر فهرست قطعات دارید، آن را هم پیوست کنید. در پیام بنویسید چه بخش‌هایی را به ما می‌سپارید، کدام قطعات را خودتان تأمین می‌کنید و چند مجموعه را تا چه تاریخی نیاز دارید. تلرانس‌های حساس، معیار پذیرش و نیاز به نصب در محل، تابلو برق یا سیستم کنترل را هم مشخص کنید.",
-  "en": "Email the assembly and part drawings to the address below. Include a bill of materials if available. Tell us which work to quote, which components you will supply, how many units you need and when. Note any critical tolerances and acceptance criteria. Tell us if you also need on-site installation, an electrical cabinet or controls.",
+  "fa": "نقشه‌های ساخت و مونتاژ و فهرست قطعات را به ایمیل پایین صفحه بفرستید. اگر فقط مدل سه‌بعدی دارید، هزینه‌ی تهیه‌ی نقشه را جداگانه اعلام می‌کنیم. تعداد، زمان تحویل، معیارهای پذیرش و آزمون عملکرد را بنویسید. اگر قطعه‌ای را خودتان تأمین می‌کنید یا نصب، برق و کنترل هم می‌خواهید، در پیام ذکر کنید.",
+  "en": "Email the part drawings, assembly drawings and bill of materials to the address below. If you only have a 3D model, we can quote separately for drawings. Include the quantity, delivery date, acceptance criteria and functional tests. List any parts you will supply and any installation, electrical or control work you need.",
  },
 }
 
@@ -95,7 +95,7 @@ QUOTE_BRIEF = {
 HOME = {
  "fa": {
   "title": "ساخت و مونتاژ مکانیکی دستگاه طبق نقشه | گروه فنی مهندسی انتها",
-  "desc": "ساخت و مونتاژ بخش مکانیکی دستگاه را با نقشه‌های خودتان به انتها بسپارید. ساخت قطعات و سازه‌های صنعتی در تهران و اصفهان، کنترل کیفیت و تحویل مجموعه‌ی مونتاژشده.",
+  "desc": "پیمانکاری ساخت و مونتاژ مکانیکی طبق نقشه در تهران و اصفهان. انتها خرید مواد اولیه و قطعات استاندارد، ساخت، کنترل کیفیت و آزمون عملکرد مجموعه را بر عهده می‌گیرد.",
   "cta1": "ساخت و مونتاژ طبق نقشه", "cta2": "نمونه‌کارها",
   "about_kk": "معرفی", "about_h": "درباره‌ی گروه",
   "numbers": "در کارنامه‌ی اعضای گروه: ساخت ۸۰ ربات سورتر برای شرکت ملی پست و طراحی نسل سومی که در تیراژ ۲۰۰ دستگاه به تولید رسید، نخستین دستگاه تست پروتز زانو از این نوع در ایران، پنج پرینتر سه‌بعدی صنعتی، و جوایزی از جمله جایزه‌ی البرز نخبگانی و دو بار مقام دوم جشنواره‌ی جوان خوارزمی.",
@@ -107,7 +107,7 @@ HOME = {
  },
  "en": {
   "title": "Build-to-Print Fabrication & Mechanical Assembly | Enteha Group",
-  "desc": "Outsource mechanical fabrication and assembly to Enteha Group in Tehran and Isfahan. We build to your drawings and inspect the assembly before delivery.",
+  "desc": "Mechanical contract manufacturing in Tehran and Isfahan. We source materials and components, build to your drawings and test the assembly before delivery.",
   "cta1": "Mechanical assembly", "cta2": "Projects",
   "about_kk": "Who we are", "about_h": "About the group",
   "numbers": "Our members' track record includes 80 postal sorting robots built for Iran Post and a third-generation design produced as a 200-unit series, the first knee-prosthesis test rig of its kind in Iran, five industrial 3D printers, and awards including the Alborz Elite Prize and two second places at the Khwarizmi Youth Festival.",
@@ -124,26 +124,36 @@ SERVICES_PAGE = {
  "fa": {"title": "خدمات انتها | ساخت و مونتاژ مکانیکی، طراحی دستگاه و اتوماسیون",
         "desc": "برون‌سپاری ساخت و مونتاژ مکانیکی طبق نقشه، ساخت قطعات صنعتی، طراحی دستگاه و ربات سفارشی و اتوماسیون خط تولید در تهران و اصفهان.",
         "kk": "خدمات", "h1": "خدمات گروه فنی مهندسی انتها",
-        "lead": "اگر طراحی دستگاه را انجام داده‌اید، نقشه‌های ساخت و مونتاژ را بفرستید. می‌توانید ساخت یک زیرمجموعه، شاسی یا کل بخش مکانیکی دستگاه را به ما بسپارید. برای پروژه‌هایی که هنوز در مرحله‌ی ایده‌اند، طراحی و ساخت دستگاه و اتوماسیون هم انجام می‌دهیم.",
+        "lead": "ساخت یک زیرمجموعه، شاسی یا کل بخش مکانیکی دستگاه را با یک قرارداد به انتها بسپارید. از خرید مواد و انتخاب کارگاه تا مونتاژ و آزمون عملکرد با ماست. طراحی دستگاه‌های سفارشی و اتوماسیون خط تولید را هم می‌توانید جداگانه سفارش دهید.",
         "svc_h": "سه حوزه‌ی کاری", "steps_h": "روند همکاری", "faq_h": "پرسش‌های متداول"},
  "en": {"title": "Mechanical Assembly, Machine Design & Automation | Enteha",
         "desc": "Outsource build-to-print fabrication and mechanical assembly in Tehran and Isfahan. We also design custom machines and robots and automate production lines.",
         "kk": "Services", "h1": "What Enteha Group does",
-        "lead": "Already designed your machine? Send us the drawings for a subassembly, a frame or the entire mechanical system. We also design and build custom machines and automate production lines.",
+        "lead": "Outsource a frame, a subassembly or the entire mechanical system under one contract. We handle purchasing, workshop selection, fabrication, assembly and functional testing. Custom machine design and production line automation are also available separately.",
         "svc_h": "Three service lines", "steps_h": "How we work together", "faq_h": "Frequently asked questions"},
 }
 
 STEPS = {
  "fa": [("نیازسنجی", "شرح کار، نقشه در هر فرمتی، عکس یا نمونه را می‌فرستید و ظرفیت، دقت و محدودیت‌ها را با هم مشخص می‌کنیم."),
         ("برآورد قیمت رایگان", "پس از بررسی فنی و مشورت با مشاوران گروه، معمولاً ظرف یک تا دو هفته قیمت و زمان‌بندی را اعلام می‌کنیم."),
-        ("بررسی نقشه یا طراحی", "اگر نقشه آماده است، قابلیت ساخت و نحوه‌ی مونتاژ را بررسی می‌کنیم. اگر طراحی هم با ماست، هر مرحله را با تأیید شما پیش می‌بریم."),
-        ("ساخت، مونتاژ و کنترل کیفیت", "قطعات را با کارگاه‌های همکار در تهران و اصفهان می‌سازیم و مجموعه را طبق نقشه مونتاژ و بازرسی می‌کنیم."),
+        ("بررسی نقشه یا طراحی", "برای ساخت طبق نقشه، نسخه‌ی نهایی و امضاشده‌ی شما را ترجیح می‌دهیم. اگر نقشه‌ی ساخت لازم دارید، هزینه‌ی تهیه‌ی آن را جداگانه اعلام می‌کنیم."),
+        ("تأمین، ساخت و آزمون", "مواد اولیه و قطعات استاندارد را می‌خریم، ساخت را با کارگاه‌های همکار هماهنگ می‌کنیم و پس از بازرسی قطعات، مجموعه را مونتاژ و عملکرد آن را آزمایش می‌کنیم."),
         ("تحویل و پشتیبانی", "قطعات یا مجموعه‌ی مونتاژشده را تحویل می‌دهیم. نصب، راه‌اندازی و پشتیبانی طبق قرارداد انجام می‌شود.")],
  "en": [("Requirements", "You send a description, drawings in any format, photos or a sample, and together we pin down capacity, accuracy and constraints."),
         ("Free quote", "After a technical review and consultation with our advisers, we usually send the price and schedule within one to two weeks."),
-        ("Drawing review or design", "We review your drawings for manufacturability and fit. If you also need design work, we agree on the design and analysis with you at each stage."),
-        ("Fabrication, assembly and QC", "We work with partner workshops in Tehran and Isfahan to fabricate the parts, assemble them to the drawings and inspect the result."),
+        ("Drawing review or design", "For build-to-print orders, we prefer your signed final drawings. If you need manufacturing drawings, we quote for them separately."),
+        ("Procurement, fabrication and testing", "We buy materials and standard components, coordinate fabrication with partner workshops, inspect the parts, assemble the unit and test its operation."),
         ("Delivery and support", "We deliver parts or assembled units. Installation, commissioning and support depend on the agreed scope.")],
+}
+
+# شرایط مشترک سفارش ساخت طبق نقشه و پشتیبانی دستگاه‌های طراحی‌شده در انتها
+ASSEMBLY_SUPPORT = {
+ "fa": "اگر هنگام بررسی مجموعه ایرادی دیدید، به ما اطلاع دهید. ایراد ناشی از ساخت یا مونتاژ خودمان را رفع می‌کنیم. اگر مشکل از نقشه‌ی کارفرما باشد، پیش از هر اصلاحی درباره‌ی کار لازم و هزینه‌ی آن با شما توافق می‌کنیم. این هزینه به مبلغ قرارداد اضافه می‌شود.",
+ "en": "If you find a problem during inspection, let us know. We correct defects in our fabrication or assembly. If the issue comes from your drawings, we agree with you on the changes and the additional cost before doing the extra work.",
+}
+SUPPORT = {
+ "fa": ASSEMBLY_SUPPORT["fa"] + " برای دستگاه‌هایی که خودمان طراحی و ساخته‌ایم، ایرادها را تا دو ماه پس از تحویل رفع می‌کنیم. ضمانت طولانی‌تر، تعمیر و ارتقا طبق قرارداد است.",
+ "en": ASSEMBLY_SUPPORT["en"] + " For machines we design and build ourselves, we fix faults for two months after delivery. Extended warranties, repairs and upgrades depend on the contract.",
 }
 
 FAQ = {
@@ -154,8 +164,8 @@ FAQ = {
   ("کجا هستید و برای کدام شهرها کار می‌کنید؟", "دفتر و کارگاه‌های همکار ما در تهران و اصفهان است، ولی برای کارفرمایان سراسر ایران کار می‌کنیم."),
   ("هزینه و زمان کار چقدر است؟", "قیمت به پیچیدگی، ابعاد، دقت و تعداد بستگی دارد. برآورد قیمت رایگان است و معمولاً یک تا دو هفته طول می‌کشد. زمان اجرا از یک تا دو هفته تا حدود یک سال است؛ برای یک دستگاه خاص‌منظوره‌ی ساده، طراحی ۱ تا ۲ ماه و ساخت هم ۱ تا ۲ ماه."),
   ("سفارش تکی هم می‌پذیرید؟", "بله. از یک دستگاه یا یک قطعه تا تولید سری را می‌پذیریم؛ تعداد مناسب برای تولید سری به حجم کار بستگی دارد."),
-  ("چطور شروع کنیم؟", "شرح کار را با فرم همین صفحه، تلفن، ایمیل یا اینستاگرام بفرستید. نقشه در هر فرمتی، عکس یا طرح دستی کافی است؛ اگر فقط نمونه‌ی فیزیکی دارید، با مهندسی معکوس نقشه را تهیه می‌کنیم."),
-  ("بعد از تحویل چه پشتیبانی‌ای دارید؟", "ایرادهای دستگاه‌هایی را که خودمان طراحی کرده و ساخته‌ایم تا دو ماه پس از تحویل رفع می‌کنیم. ضمانت طولانی‌تر، تعمیر و ارتقا را هر طور که کارفرما بخواهد در قرارداد می‌گنجانیم. اگر طرح از کارفرما بوده و کار ما فقط ساخت بوده، رفع ایراد ناشی از طرح با هزینه‌ی جداگانه انجام می‌شود."),
+  ("چطور شروع کنیم؟", "برای برآورد اولیه، نقشه، مدل سه‌بعدی، عکس یا شرح کار را بفرستید. برای ساخت، نقشه‌ی نهایی و امضاشده‌ی شما را ترجیح می‌دهیم. تهیه‌ی نقشه از روی مدل یا نمونه هزینه‌ی جداگانه دارد."),
+  ("بعد از تحویل چه پشتیبانی‌ای دارید؟", SUPPORT["fa"]),
  ],
  "en": [
   ("What is Enteha Group?", "A team of mechanical engineers in Tehran and Isfahan specialising in fabrication and mechanical assembly to customer drawings. Our core engineers come from Sharif, IUST, K. N. Toosi and Tarbiat Modares universities and work with a network of specialist workshops."),
@@ -164,8 +174,8 @@ FAQ = {
   ("Where are you, and which cities do you work in?", "Our office and partner workshops are in Tehran and Isfahan, but we work for clients across Iran."),
   ("How much does it cost and how long does it take?", "The price depends on complexity, size, accuracy and quantity. Quotes are free and usually take one to two weeks. Projects take anything from one or two weeks to about a year; for a simple special-purpose machine, design takes 1–2 months and fabrication another 1–2 months."),
   ("Do you take one-off orders?", "Yes. We take everything from a single machine or part to series production; the right quantity for a series depends on the job."),
-  ("How do we get started?", "Send us a description of the job using the form on this page, by phone, email or Instagram. Drawings in any format, photos or a hand sketch are enough; if you only have a physical sample, we reverse-engineer the drawings from it."),
-  ("What support do you give after delivery?", "For machines we designed and built ourselves, we fix any faults for two months after delivery. A longer warranty, repairs and upgrades can be written into the contract however the client wants. If the design came from the client and we only did the fabrication, faults caused by the design are fixed for a separate fee."),
+  ("How do we get started?", "For an initial quote, send drawings, a 3D model, photos or a description. For production we prefer your signed final drawings. We quote separately for drawings prepared from a model or sample."),
+  ("What support do you give after delivery?", SUPPORT["en"]),
  ],
 }
 
@@ -210,8 +220,8 @@ HERO = {
   "en": "<b>Mechanical fabrication and assembly</b> to your drawings",
  },
  "lead": {
-  "fa": "نقشه‌های ساخت و مونتاژ را بفرستید. ما قطعات را می‌سازیم و مجموعه‌ی مونتاژشده را پس از کنترل کیفیت تحویل می‌دهیم. تیم شما می‌تواند روی برق و کنترل دستگاه تمرکز کند.",
-  "en": "Send us your part and assembly drawings. We fabricate the parts, assemble the unit and inspect it before delivery, so your team can focus on electrical systems and controls.",
+  "fa": "نقشه‌های ساخت و مونتاژ را بفرستید. مواد اولیه و قطعات استاندارد را می‌خریم، قطعات سفارشی را می‌سازیم و مجموعه‌ی مونتاژشده را پس از کنترل کیفیت و آزمون عملکرد تحویل می‌دهیم.",
+  "en": "Send us your part and assembly drawings. We source materials and standard components, fabricate custom parts and deliver the assembled unit after inspection and functional testing.",
  },
  "eyebrow": {"fa": "تهران و اصفهان · پذیرش سفارش از سراسر ایران", "en": "Tehran & Isfahan · Serving all of Iran"},
 }
@@ -443,11 +453,11 @@ SERVICES = [
     ],
     [
      "برای شروع چه اطلاعاتی لازم است؟ چه فرمت‌هایی از نقشه را می‌پذیرید؟",
-     "هر چیزی که دارید کافی است: نقشه‌ی دوبعدی یا مدل سه‌بعدی در هر فرمتی (مثل STEP، DWG، DXF، SolidWorks یا PDF)، عکس، طرح دستی، یا فقط شرح کار. اگر نقشه ندارید و نمونه‌ی فیزیکی دارید، با مهندسی معکوس نقشه را از روی نمونه تهیه می‌کنیم.",
+     "برای برآورد اولیه، نقشه یا مدل (STEP، DWG، DXF، SolidWorks یا PDF)، عکس، طرح دستی یا شرح کار را بفرستید. اگر نمونه‌ی فیزیکی دارید، امکان مهندسی معکوس هم هست. هزینه‌ی تهیه‌ی نقشه‌ی ساخت را جداگانه اعلام می‌کنیم.",
     ],
     [
      "بعد از تحویل چه پشتیبانی‌ای دارید؟",
-     "ایرادهای دستگاه‌هایی را که خودمان طراحی کرده و ساخته‌ایم تا دو ماه پس از تحویل رفع می‌کنیم (جدا از درخواست‌های تازه‌ی کارفرما). ضمانت طولانی‌تر، تعمیر و ارتقا را هم هر طور که کارفرما بخواهد در قرارداد می‌گنجانیم. اگر طرح از کارفرما بوده و کار ما فقط پیمانکاری ساخت بوده، رفع ایرادِ ناشی از طرح را انجام می‌دهیم ولی هزینه‌ی آن جداگانه محاسبه می‌شود.",
+     SUPPORT["fa"],
     ],
     [
      "فقط در تهران و اصفهان کار می‌کنید؟",
@@ -604,11 +614,11 @@ SERVICES = [
     ],
     [
      "What do you need to get started? Which drawing formats do you accept?",
-     "Whatever you have is enough: 2D drawings or 3D models in any format (such as STEP, DWG, DXF, SolidWorks or PDF), photos, a hand sketch, or just a description of the job. If you have a physical sample but no drawings, we reverse-engineer the drawings from the sample.",
+     "For an initial quote, send drawings or models (STEP, DWG, DXF, SolidWorks or PDF), photos, sketches or a description. We can also reverse-engineer a physical sample. We quote separately for preparing manufacturing drawings.",
     ],
     [
      "What support do you give after delivery?",
-     "For machines we designed and built ourselves, we fix any faults for two months after delivery (separate from new requests from the client). A longer warranty, repairs and upgrades can be written into the contract however the client wants. If the design came from the client and we only did the fabrication, we still fix faults caused by the design, but that work is charged separately.",
+     SUPPORT["en"],
     ],
     [
      "Do you only work in Tehran and Isfahan?",
@@ -732,11 +742,11 @@ SERVICES = [
     ],
     [
      "برای شروع چه اطلاعاتی لازم است؟ چه فرمت‌هایی از نقشه را می‌پذیرید؟",
-     "هر چیزی که دارید کافی است: نقشه‌ی دوبعدی یا مدل سه‌بعدی در هر فرمتی (مثل STEP، DWG، DXF، SolidWorks یا PDF)، عکس، طرح دستی، یا فقط شرح کار. اگر نقشه ندارید و نمونه‌ی فیزیکی دارید، با مهندسی معکوس نقشه را از روی نمونه تهیه می‌کنیم.",
+     "برای برآورد اولیه، نقشه یا مدل (STEP، DWG، DXF، SolidWorks یا PDF)، عکس، طرح دستی یا شرح کار را بفرستید. اگر نمونه‌ی فیزیکی دارید، امکان مهندسی معکوس هم هست. هزینه‌ی تهیه‌ی نقشه‌ی ساخت را جداگانه اعلام می‌کنیم.",
     ],
     [
      "بعد از تحویل چه پشتیبانی‌ای دارید؟",
-     "ایرادهای دستگاه‌هایی را که خودمان طراحی کرده و ساخته‌ایم تا دو ماه پس از تحویل رفع می‌کنیم (جدا از درخواست‌های تازه‌ی کارفرما). ضمانت طولانی‌تر، تعمیر و ارتقا را هم هر طور که کارفرما بخواهد در قرارداد می‌گنجانیم. اگر طرح از کارفرما بوده و کار ما فقط پیمانکاری ساخت بوده، رفع ایرادِ ناشی از طرح را انجام می‌دهیم ولی هزینه‌ی آن جداگانه محاسبه می‌شود.",
+     SUPPORT["fa"],
     ],
     [
      "فقط در تهران و اصفهان کار می‌کنید؟",
@@ -870,11 +880,11 @@ SERVICES = [
     ],
     [
      "What do you need to get started? Which drawing formats do you accept?",
-     "Whatever you have is enough: 2D drawings or 3D models in any format (such as STEP, DWG, DXF, SolidWorks or PDF), photos, a hand sketch, or just a description of the job. If you have a physical sample but no drawings, we reverse-engineer the drawings from the sample.",
+     "For an initial quote, send drawings or models (STEP, DWG, DXF, SolidWorks or PDF), photos, sketches or a description. We can also reverse-engineer a physical sample. We quote separately for preparing manufacturing drawings.",
     ],
     [
      "What support do you give after delivery?",
-     "For machines we designed and built ourselves, we fix any faults for two months after delivery (separate from new requests from the client). A longer warranty, repairs and upgrades can be written into the contract however the client wants. If the design came from the client and we only did the fabrication, we still fix faults caused by the design, but that work is charged separately.",
+     SUPPORT["en"],
     ],
     [
      "Do you only work in Tehran and Isfahan?",
@@ -889,21 +899,21 @@ SERVICES = [
   "examples": ["rail-guided-test-platform", "injection-mould"],
   "fa": {
    "card_h": "ساخت و مونتاژ مکانیکی طبق نقشه",
-   "card_p": "برای ساخت مجموعه‌های ورقی، قطعات را با لیزر برش می‌دهیم، خم می‌کنیم و جوش می‌دهیم. سپس زیرمجموعه‌ها را طبق نقشه با پیچ و مهره به هم می‌بندیم.",
+   "card_p": "با یک قرارداد، خرید مواد و قطعات استاندارد، انتخاب کارگاه، ساخت، مونتاژ و آزمون عملکرد مجموعه را به ما بسپارید.",
    "card_list": [
     "ساخت شاسی و مونتاژ زیرمجموعه‌های دستگاه",
     "ماشین‌کاری <bdi>CNC</bdi>، برش لیزر، خم‌کاری و نورد",
     "سازه‌های جوشی فولادی و استیل ۳۱۶",
     "محفظه و مخزن تحت فشار",
     "قالب تزریق پلاستیک",
-    "بازرسی ابعادی و جوش، <bdi>GD&amp;T</bdi>",
+    "بازرسی ابعادی و جوش و آزمون عملکرد",
    ],
    "title": "ساخت و مونتاژ مکانیکی طبق نقشه در تهران و اصفهان | انتها",
-   "desc": "ساخت قطعات صنعتی و مونتاژ مکانیکی طبق نقشه در تهران و اصفهان. برش لیزر ورق، خم‌کاری، جوشکاری و اتصال با پیچ و مهره. تحویل مجموعه پس از کنترل کیفیت.",
+   "desc": "پیمانکاری ساخت و مونتاژ مکانیکی طبق نقشه در تهران و اصفهان. خرید مواد و قطعات استاندارد، ماشین‌کاری، عملیات حرارتی، پوشش سطحی و آزمون عملکرد.",
    "nav": "ساخت قطعات و مونتاژ مکانیکی",
    "h1": "برون‌سپاری ساخت و مونتاژ مکانیکی دستگاه طبق نقشه",
    "lead": [
-    "اگر طراحی دستگاه را انجام داده‌اید، می‌توانید ساخت و مونتاژ یک زیرمجموعه یا تمام بخش مکانیکی را به انتها بسپارید. در سفارش‌های معمول، مجموعه را پس از کنترل کیفیت به‌صورت مونتاژشده تحویل می‌دهیم.",
+    "اگر طراحی دستگاه را انجام داده‌اید، می‌توانید ساخت یک زیرمجموعه یا تمام بخش مکانیکی را با یک قرارداد به انتها بسپارید. ما مواد اولیه و قطعات استاندارد را می‌خریم، کارگاه‌ها را انتخاب می‌کنیم و مجموعه را پس از مونتاژ، بازرسی و آزمون عملکرد تحویل می‌دهیم.",
     "برای نمونه، مجموعه‌های ورقی با شکل‌های متفاوت ساخته‌ایم. ابتدا ورق‌ها را با لیزر برش دادیم و خم کردیم. بعد از جوشکاری، قطعات را طبق نقشه با پیچ و مهره به هم بستیم و مجموعه‌ها را مونتاژشده تحویل دادیم.",
    ],
    "facts": [
@@ -912,14 +922,16 @@ SERVICES = [
     ["مواد", "فولاد، استیل ۳۱۶ و هر ماده‌ای که کاربرد قطعه لازم دارد"],
     ["ابعاد کارهای قبلی", "از قطعه‌های کوچک تا سازه‌هایی حدود ۱ تا ۲ تن"],
     ["تعداد سفارش", "تک‌نمونه تا تیراژی"],
-    ["نقشه", "همه‌ی فرمت‌ها؛ مهندسی معکوس از روی نمونه"],
-    ["کنترل کیفیت", "بازرسی ابعادی و جوش، GD&amp;T، پیش از تحویل"],
+    ["نقشه", "برای ساخت، ترجیحاً نقشه‌ی نهایی و امضاشده‌ی کارفرما"],
+    ["کنترل کیفیت", "بازرسی ابعادی و جوش، کنترل تلرانس‌ها و آزمون عملکرد مجموعه"],
     ["برآورد قیمت", "رایگان، معمولاً ظرف ۱ تا ۲ هفته"],
     ["محل", "تهران و اصفهان؛ برای سراسر ایران"],
    ],
-   "what_h": "چه قطعه‌ها و مجموعه‌هایی می‌سازیم؟",
+   "what_h": "پیمانکاری ساخت و مونتاژ شامل چه کارهایی است؟",
    "what": [
     ["مونتاژ مکانیکی طبق نقشه‌ی کارفرما", "شاسی و قطعات را طبق نقشه‌های ساخت آماده می‌کنیم و هنگام مونتاژ، نحوه‌ی قرارگیری و جفت‌شدن قطعات را بررسی می‌کنیم."],
+    ["خرید مواد اولیه و قطعات استاندارد", "طبق مشخصات سفارش، مواد اولیه، بلبرینگ، موتور، گیربکس، ریل و واگن، پیچ و مهره و تجهیزات پنوماتیک را تأمین می‌کنیم."],
+    ["عملیات حرارتی و پوشش سطحی", "در صورت نیاز قطعه، کارگاه مناسب را انتخاب می‌کنیم و عملیات حرارتی و پوشش سطحی را طبق مشخصات نقشه پیگیری می‌کنیم."],
     ["ماشین‌کاری CNC", "تراش و فرز CNC قطعه‌های دقیق طبق نقشه و تلرانس‌های شما."],
     ["برش لیزر، خم‌کاری و نورد ورق", "ساخت قطعه‌های ورقی، بدنه و پوشش دستگاه‌ها."],
     [
@@ -937,10 +949,10 @@ SERVICES = [
     ["برآورد قیمت رایگان", "بررسی نقشه، فرآیند ساخت و جنس مناسب؛ معمولاً ظرف ۱ تا ۲ هفته."],
     [
      "بازبینی نقشه برای ساخت و مونتاژ",
-     "پیش از ساخت، نقشه را از نظر قابلیت ساخت و جفت‌شدن قطعه‌ها بررسی می‌کنیم.",
+     "ترجیح می‌دهیم طبق نقشه‌ی نهایی و امضاشده‌ی شما بسازیم. قابلیت ساخت و جفت‌شدن قطعات را بررسی می‌کنیم و اگر تغییری لازم باشد، پیش از اجرا تأیید شما را می‌گیریم.",
     ],
-    ["ساخت و مونتاژ", "قطعات را با کارگاه‌های همکار تهران و اصفهان می‌سازیم و زیر نظر سرپرست ساخت گروه طبق نقشه مونتاژ می‌کنیم."],
-    ["کنترل کیفیت", "بازرسی ابعادی و جوش پیش از تحویل."],
+    ["تأمین، ساخت و مونتاژ", "مواد و قطعات استاندارد را می‌خریم. ماشین‌کاری، عملیات حرارتی و پوشش سطحی مورد نیاز را با کارگاه‌های تهران و اصفهان هماهنگ می‌کنیم و قطعات را طبق نقشه مونتاژ می‌کنیم."],
+    ["کنترل کیفیت و آزمون عملکرد", "ابعاد، تلرانس‌ها و کیفیت جوش را کنترل می‌کنیم و عملکرد مجموعه‌ی مونتاژشده را پیش از تحویل می‌آزماییم."],
     ["تحویل", "پس از بازرسی، مجموعه را مونتاژشده تحویل می‌دهیم. اگر نصب در محل هم می‌خواهید، هنگام استعلام اعلام کنید."],
    ],
    "projects": [
@@ -971,7 +983,7 @@ SERVICES = [
     ],
    ],
    "faq": [
-    ["آیا می‌توانیم فقط بخش مکانیکی دستگاه را برون‌سپاری کنیم؟", "بله. در نقشه‌ی مونتاژ مشخص کنید کدام بخش‌ها را به ما می‌سپارید و کدام قطعات را خودتان تأمین می‌کنید. می‌توانید برق، کنترل و یکپارچه‌سازی نهایی دستگاه را در تیم خودتان انجام دهید."],
+    ["آیا می‌توانیم فقط بخش مکانیکی دستگاه را برون‌سپاری کنیم؟", "بله. از خرید مواد و قطعات استاندارد تا ساخت و تحویل مجموعه‌ی مونتاژشده را بر عهده می‌گیریم. برق، کنترل و یکپارچه‌سازی نهایی می‌تواند با تیم شما باشد."],
     ["برق و کنترل دستگاه را هم می‌توانیم به شما بسپاریم؟", "بله، در صورت درخواست شما ساخت تابلو برق و اجرای سیستم کنترل را هم در برآورد می‌آوریم. در پروژه‌های دستگاه تست تقید پروتز زانو و دستگاه <bdi>CNC</bdi> صنعتی دوکاره، ساخت تابلو برق و اجرای کنترل دستگاه هم با ما بود."],
     [
      "سفارش تکی هم می‌پذیرید؟",
@@ -987,23 +999,23 @@ SERVICES = [
     ],
     [
      "کیفیت قطعه‌ها را چطور کنترل می‌کنید؟",
-     "پیش از تحویل، بازرسی ابعادی و جوش را خودمان انجام می‌دهیم و تلرانس‌های هندسی (GD&amp;T) را کنترل می‌کنیم.",
+     "ابعاد، تلرانس‌های هندسی (GD&amp;T) و کیفیت جوش را بررسی می‌کنیم و عملکرد مجموعه را پیش از تحویل آزمایش می‌کنیم. شما هم می‌توانید آن را جداگانه بررسی کنید.",
     ],
     [
-     "اگر نقشه نداشته باشم چه؟",
-     "اگر قطعه‌ی نمونه دارید، با مهندسی معکوس از روی آن نقشه تهیه می‌کنیم. اگر فقط ایده یا شرح کار دارید، طراحی را هم خودمان انجام می‌دهیم.",
+     "فقط فایل اسمبلی <bdi>SolidWorks</bdi> داریم. نقشه‌ی دوبعدی ساخت هم تهیه می‌کنید؟",
+     "بله. برای ساخت، نقشه‌های نهایی و امضاشده‌ی شما را ترجیح می‌دهیم تا مبنای کار روشن باشد. اگر فقط مدل سه‌بعدی دارید، به درخواست شما نقشه‌های دوبعدی ساخت را با هزینه‌ی جداگانه تهیه می‌کنیم و پیش از ساخت به تأییدتان می‌رسانیم.",
     ],
     [
      "برآورد قیمت رایگان است؟ چقدر طول می‌کشد؟",
      "بله، برآورد قیمت رایگان است. معمولاً یک تا دو هفته طول می‌کشد، چون کارشناسان ما پیش از اعلام قیمت، کار را از نظر فنی بررسی می‌کنند و با مشاوران گروه مشورت می‌کنند تا قیمت و زمان اعلام‌شده واقعی باشد.",
     ],
     [
-     "برای شروع چه اطلاعاتی لازم است؟ چه فرمت‌هایی از نقشه را می‌پذیرید؟",
-     "هر چیزی که دارید کافی است: نقشه‌ی دوبعدی یا مدل سه‌بعدی در هر فرمتی (مثل STEP، DWG، DXF، SolidWorks یا PDF)، عکس، طرح دستی، یا فقط شرح کار. اگر نقشه ندارید و نمونه‌ی فیزیکی دارید، با مهندسی معکوس نقشه را از روی نمونه تهیه می‌کنیم.",
+     "برای برآورد اولیه چه اطلاعاتی بفرستیم؟",
+     "تعداد، موعد تحویل، فهرست قطعات و نقشه یا مدل موجود را بفرستید. فایل‌های STEP، DWG، DXF، SolidWorks و PDF را می‌پذیریم. اگر فقط نمونه دارید، برای بررسی اولیه عکس و ابعاد آن را بفرستید تا هزینه‌ی تهیه‌ی نقشه را هم برآورد کنیم.",
     ],
     [
-     "بعد از تحویل چه پشتیبانی‌ای دارید؟",
-     "ایرادهای دستگاه‌هایی را که خودمان طراحی کرده و ساخته‌ایم تا دو ماه پس از تحویل رفع می‌کنیم (جدا از درخواست‌های تازه‌ی کارفرما). ضمانت طولانی‌تر، تعمیر و ارتقا را هم هر طور که کارفرما بخواهد در قرارداد می‌گنجانیم. اگر طرح از کارفرما بوده و کار ما فقط پیمانکاری ساخت بوده، رفع ایرادِ ناشی از طرح را انجام می‌دهیم ولی هزینه‌ی آن جداگانه محاسبه می‌شود.",
+     "اگر پس از تحویل ایرادی پیدا شود، مسئولیت رفع آن با کیست؟",
+     ASSEMBLY_SUPPORT["fa"],
     ],
     [
      "فقط در تهران و اصفهان کار می‌کنید؟",
@@ -1013,21 +1025,21 @@ SERVICES = [
   },
   "en": {
    "card_h": "Build-to-print fabrication and mechanical assembly",
-   "card_p": "For sheet metal assemblies, we laser cut, bend and weld the parts, then bolt the subassemblies together to your drawings.",
+   "card_p": "We can handle purchasing, workshop selection, fabrication, assembly and functional testing under one contract.",
    "card_list": [
     "Machine frames and mechanical subassemblies",
     "CNC machining, laser cutting, bending and rolling",
     "Welded structures in steel and 316 stainless",
     "Pressure vessels and enclosures",
     "Plastic injection moulds",
-    "Dimensional and weld inspection, GD&amp;T",
+    "Dimensional inspection, weld checks and functional testing",
    ],
    "title": "Mechanical Assembly in Tehran & Isfahan | Enteha Group",
-   "desc": "Outsource mechanical assembly in Tehran and Isfahan. We laser cut, bend and weld sheet metal, bolt assemblies together and inspect them before delivery.",
+   "desc": "Build-to-print contract manufacturing in Tehran and Isfahan. We source parts, manage machining, heat treatment and coating, then assemble and test your unit.",
    "nav": "Fabrication and mechanical assembly",
    "h1": "Build-to-print fabrication and mechanical assembly",
    "lead": [
-    "Already have a machine design? We can build a subassembly or the entire mechanical system to your drawings. We typically deliver a fully assembled and inspected unit.",
+    "Already have a machine design? We can build one subassembly or the entire mechanical system under one contract. We source materials and standard parts, select workshops and deliver the assembled unit after inspection and functional testing.",
     "For example, we have built sheet metal assemblies in several different shapes. We cut the sheet metal by laser, bent and welded the parts, then bolted them together to deliver fully assembled units.",
    ],
    "facts": [
@@ -1036,14 +1048,16 @@ SERVICES = [
     ["Materials", "Steel, 316 stainless and whatever material the part's application calls for"],
     ["Size of past work", "From small parts to structures of about 1–2 tonnes"],
     ["Order size", "One-off to series"],
-    ["Drawings", "Any format; reverse engineering from a sample"],
-    ["Quality control", "Dimensional and weld inspection, GD&amp;T, before delivery"],
+    ["Drawings", "Signed final customer drawings preferred for production"],
+    ["Quality control", "Dimension, tolerance and weld checks, plus functional testing of the assembly"],
     ["Quote", "Free, usually within 1–2 weeks"],
     ["Location", "Tehran and Isfahan; serving all of Iran"],
    ],
-   "what_h": "What parts and assemblies do we make?",
+   "what_h": "What can we include in your manufacturing contract?",
    "what": [
     ["Build-to-print mechanical assembly", "We fabricate frames and parts to your drawings and check how the components align and fit together during assembly."],
+    ["Materials and standard components", "We source raw materials, bearings, motors, gearboxes, linear rails and carriages, fasteners and pneumatic components to your specifications."],
+    ["Heat treatment and surface coatings", "Where specified, we select the workshops and manage heat treatment and coating to the requirements on your drawings."],
     ["CNC machining", "CNC turning and milling of precision parts to your drawings and tolerances."],
     ["Laser cutting, bending and rolling", "Sheet-metal parts, machine frames, housings and covers."],
     [
@@ -1067,13 +1081,13 @@ SERVICES = [
     ["Free quote", "Review of the drawings, fabrication process and suitable material; usually within 1–2 weeks."],
     [
      "Drawing review for fabrication and assembly",
-     "Before fabrication, we check the drawings for manufacturability and for how the parts fit together.",
+     "We prefer to work from your signed final drawings. We check manufacturability and fit and obtain your approval before making any changes to the design.",
     ],
     [
-     "Fabrication and assembly",
-     "Our manufacturing lead oversees fabrication with partner workshops in Tehran and Isfahan and assembly to your drawings.",
+     "Procurement, fabrication and assembly",
+     "We purchase materials and standard parts, coordinate machining, heat treatment and coatings as required with workshops in Tehran and Isfahan, and assemble to your drawings.",
     ],
-    ["Quality control", "Dimensional and weld inspection before delivery."],
+    ["Inspection and functional testing", "We check dimensions, tolerances and weld quality and test the assembled unit before delivery."],
     ["Delivery", "We deliver the assembled unit after inspection. If you also need on-site installation, mention it when requesting a quote."],
    ],
    "projects": [
@@ -1109,7 +1123,7 @@ SERVICES = [
     ],
    ],
    "faq": [
-    ["Can we outsource just the mechanical work?", "Yes. Mark the assemblies you want us to build and tell us which parts you will supply. Your team can handle electrical work, controls and final integration."],
+    ["Can we outsource just the mechanical work?", "Yes. We can handle everything from buying materials and standard components to delivering the assembled unit. Your team can retain electrical work, controls and final integration."],
     ["Can you also handle electrical work and controls?", "Yes. On request, we can include the electrical cabinet and control system in the quote. We built the cabinets and implemented the controls for both the knee prosthesis test rig and the dual-purpose industrial CNC machine."],
     [
      "Do you take one-off orders?",
@@ -1125,23 +1139,23 @@ SERVICES = [
     ],
     [
      "How do you control quality?",
-     "Before delivery we carry out our own dimensional and weld inspection and check geometric tolerances (GD&amp;T).",
+     "We check dimensions, geometric tolerances (GD&amp;T) and welds and test the assembly before delivery. You can also inspect it independently.",
     ],
     [
-     "What if I have no drawings?",
-     "If you have a sample part, we reverse-engineer drawings from it. If you only have an idea or a description, we can do the design as well.",
+     "We only have a SolidWorks assembly. Can you prepare 2D manufacturing drawings?",
+     "Yes. We prefer your signed final drawings so the manufacturing requirements are clear. If you only have a 3D model, we can prepare 2D manufacturing drawings for a separate fee and submit them for your approval before fabrication.",
     ],
     [
      "Is the quote free? How long does it take?",
      "Yes, quotes are free. A quote usually takes one to two weeks, because our engineers review the job technically and consult the group's advisers before giving a price, so that the price and schedule we quote are realistic.",
     ],
     [
-     "What do you need to get started? Which drawing formats do you accept?",
-     "Whatever you have is enough: 2D drawings or 3D models in any format (such as STEP, DWG, DXF, SolidWorks or PDF), photos, a hand sketch, or just a description of the job. If you have a physical sample but no drawings, we reverse-engineer the drawings from the sample.",
+     "What should we send for an initial quote?",
+     "Send the quantity, delivery date, bill of materials and available drawings or models. We accept STEP, DWG, DXF, SolidWorks and PDF files. If you only have a sample, send photos and dimensions so we can also quote for drawing preparation.",
     ],
     [
-     "What support do you give after delivery?",
-     "For machines we designed and built ourselves, we fix any faults for two months after delivery (separate from new requests from the client). A longer warranty, repairs and upgrades can be written into the contract however the client wants. If the design came from the client and we only did the fabrication, we still fix faults caused by the design, but that work is charged separately.",
+     "Who corrects a problem found after delivery?",
+     ASSEMBLY_SUPPORT["en"],
     ],
     [
      "Do you only work in Tehran and Isfahan?",

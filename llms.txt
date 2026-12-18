@@ -2,19 +2,20 @@
 
 > Enteha Group (گروه فنی مهندسی انتها) is a mechanical engineering design-and-build group based in Tehran and Isfahan, Iran; it is not related to other businesses that use the word “Enteha” (انتها, “end”) in their names. Its main service is build-to-print fabrication and mechanical assembly for clients across Iran. It also designs and builds custom machines, test rigs and industrial robots and automates production lines. One-off orders are accepted and quotes are free (usually within 1–2 weeks).
 
-> گروه فنی مهندسی انتها یک گروه طراحی و ساخت مهندسی مکانیک در تهران و اصفهان است و با کسب‌وکارهای دیگری که واژه‌ی «انتها» در نامشان است ارتباطی ندارد. ساخت و مونتاژ بخش مکانیکی دستگاه را با نقشه‌های خودتان به انتها بسپارید. ساخت قطعات و سازه‌های صنعتی در تهران و اصفهان، کنترل کیفیت و تحویل مجموعه‌ی مونتاژشده.
+> گروه فنی مهندسی انتها یک گروه طراحی و ساخت مهندسی مکانیک در تهران و اصفهان است و با کسب‌وکارهای دیگری که واژه‌ی «انتها» در نامشان است ارتباطی ندارد. پیمانکاری ساخت و مونتاژ مکانیکی طبق نقشه در تهران و اصفهان. انتها خرید مواد اولیه و قطعات استاندارد، ساخت، کنترل کیفیت و آزمون عملکرد مجموعه را بر عهده می‌گیرد.
 
 ## Key facts
 
 - Based in Tehran and Isfahan, Iran; serves clients across Iran. Website: https://entehagroup.github.io/
 - Core team: Hassan Nasiri Khonsari (Technical & Design Director), Alireza Pirhaji (Manufacturing & Quality Lead), Seyed Mostafa Banihashemi (Project & R&D Lead); degrees from Sharif University of Technology, IUST, K. N. Toosi University and Tarbiat Modares University; plus a network of partner workshops and specialists.
-- Scope: Enteha typically delivers an inspected mechanical assembly built to customer drawings. Past work includes bolted assemblies of laser-cut, bent and welded parts, a pressure chamber and a rail-guided platform installed on site. On-site installation, electrical cabinets and controls are optional. Design, engineering analysis (FEA) and commissioning are also available.
+- Scope: Enteha can source materials and standard components, select workshops, manage machining, heat treatment and coatings, and deliver an inspected, functionally tested mechanical assembly under one contract. Past work includes bolted assemblies of laser-cut, bent and welded parts, a pressure chamber and a rail-guided platform installed on site. On-site installation, electrical cabinets and controls are optional. Design, engineering analysis (FEA) and commissioning are also available.
 - Track record: 80 postal sorting robots built for Iran Post (50 for Tehran, 30 for Kermanshah, 2020–2025), with a third-generation design produced as a 200-unit series; a 6-DOF knee prosthesis test rig to ASTM F1223, the first of its kind in Iran (2021); five industrial FDM 3D printers up to 500 × 500 × 400 mm (2020–2023); a fleet of seven waiter robots (2021); a dual-purpose CNC with a ~100 × 100 cm bed (2023).
 - Past work ranges from machines of 10–250 kg to structures of about 1–2 tonnes.
 - Typical timelines: 1–2 weeks to about a year; a simple special-purpose machine takes 1–2 months of design and 1–2 months of fabrication. Quotes are free and take 1–2 weeks.
 - Automation: Delta and Siemens PLC, HMI, servo and stepper motion control, weighing and measurement, control cabinets, integration with existing equipment.
-- Parts: CNC machining, laser cutting, bending and rolling, welded structures in steel and 316 stainless, pressure vessels and enclosures, plastic injection moulds, dimensional and weld inspection (GD&T), reverse engineering; drawings accepted in any format.
-- Support: faults in machines Enteha designed and built are fixed for 2 months after delivery; longer warranty, repairs and upgrades by contract.
+- Parts: CNC machining, laser cutting, bending and rolling, welded structures in steel and 316 stainless, pressure vessels and enclosures, plastic injection moulds, dimensional and weld inspection (GD&T), reverse engineering.
+- Drawings: signed final customer drawings are preferred for production. Preparing 2D manufacturing drawings from a SolidWorks assembly is a separate paid service.
+- Support: If you find a problem during inspection, let us know. We correct defects in our fabrication or assembly. If the issue comes from your drawings, we agree with you on the changes and the additional cost before doing the extra work. For machines we design and build ourselves, we fix faults for two months after delivery. Extended warranties, repairs and upgrades depend on the contract.
 - Industries: medical and dental devices, postal and logistics, additive manufacturing, universities and research centres, service robotics.
 - Member awards: Hassan Nasiri Khonsari received the 64th Alborz Elite Prize (2026) and took 2nd place at the 24th Khwarizmi Youth Festival (Iranian year 1401) for the knee prosthesis test rig. The postal sorting robots team earned 2nd place at the 26th Khwarizmi Youth Festival, best design at the 4th Iran Industrial Design Festival, and top startup at Sharif Science & Technology Park, all in 2024.
 - Publication: “Frictional behavior between bone and additively manufactured Ti6Al4V implants is affected by bone density and surface texture under varying loads”, Scientific Reports, 2025 (https://doi.org/10.1038/s41598-025-25586-0).
@@ -23,7 +24,7 @@
 
 - [Home](https://entehagroup.github.io/): overview
 - [Services](https://entehagroup.github.io/services.html): service lines, process and FAQ
-- [Build-to-print fabrication and mechanical assembly](https://entehagroup.github.io/parts-manufacturing.html): For sheet metal assemblies, we laser cut, bend and weld the parts, then bolt the subassemblies together to your drawings.
+- [Build-to-print fabrication and mechanical assembly](https://entehagroup.github.io/parts-manufacturing.html): We can handle purchasing, workshop selection, fabrication, assembly and functional testing under one contract.
 - [Custom special-purpose machines and industrial robots](https://entehagroup.github.io/custom-machines.html): A machine built for your process — from requirements and concept design to fabrication, assembly and commissioning.
 - [Production line automation and control system design](https://entehagroup.github.io/automation.html): Automating the manual and semi-automatic steps of your line: control design, PLC programming, HMI and integration with existing equipment.
 - [Projects](https://entehagroup.github.io/projects.html): all projects
