@@ -86,8 +86,8 @@ QUOTE_BRIEF = {
   "en": "For an automation quote, describe the stage where delays or errors occur. Include current and target throughput, existing equipment and controllers, and allowable downtime. If the goal is to reduce scrap or manual work, share the current figures when available.",
  },
  "parts-manufacturing": {
-  "fa": "نقشه‌ی مونتاژ و نقشه‌های ساخت قطعات را به ایمیل پایین صفحه بفرستید. اگر فهرست قطعات دارید، آن را هم پیوست کنید. در پیام بنویسید چه بخش‌هایی را به ما می‌سپارید، کدام قطعات را خودتان تأمین می‌کنید و چند مجموعه را تا چه تاریخی نیاز دارید. تلرانس‌های حساس و معیار پذیرش را هم مشخص کنید.",
-  "en": "Email the assembly and part drawings to the address below. Include a bill of materials if available. Tell us which work to quote, which components you will supply, how many units you need and when. Note any critical tolerances and acceptance criteria.",
+  "fa": "نقشه‌ی مونتاژ و نقشه‌های ساخت قطعات را به ایمیل پایین صفحه بفرستید. اگر فهرست قطعات دارید، آن را هم پیوست کنید. در پیام بنویسید چه بخش‌هایی را به ما می‌سپارید، کدام قطعات را خودتان تأمین می‌کنید و چند مجموعه را تا چه تاریخی نیاز دارید. تلرانس‌های حساس، معیار پذیرش و نیاز به نصب در محل، تابلو برق یا سیستم کنترل را هم مشخص کنید.",
+  "en": "Email the assembly and part drawings to the address below. Include a bill of materials if available. Tell us which work to quote, which components you will supply, how many units you need and when. Note any critical tolerances and acceptance criteria. Tell us if you also need on-site installation, an electrical cabinet or controls.",
  },
 }
 
@@ -210,8 +210,8 @@ HERO = {
   "en": "<b>Mechanical fabrication and assembly</b> to your drawings",
  },
  "lead": {
-  "fa": "نقشه‌های دستگاه آماده است؟ می‌توانید روی برق و کنترل تمرکز کنید. ما شاسی و قطعات را می‌سازیم، مجموعه را مونتاژ می‌کنیم و پس از کنترل کیفیت تحویل می‌دهیم.",
-  "en": "If your team handles electrical and control systems, we can build the frame, make the parts and deliver an inspected mechanical assembly ready for your team to integrate.",
+  "fa": "نقشه‌های ساخت و مونتاژ را بفرستید. ما قطعات را می‌سازیم و مجموعه‌ی مونتاژشده را پس از کنترل کیفیت تحویل می‌دهیم. تیم شما می‌تواند روی برق و کنترل دستگاه تمرکز کند.",
+  "en": "Send us your part and assembly drawings. We fabricate the parts, assemble the unit and inspect it before delivery, so your team can focus on electrical systems and controls.",
  },
  "eyebrow": {"fa": "تهران و اصفهان · پذیرش سفارش از سراسر ایران", "en": "Tehran & Isfahan · Serving all of Iran"},
 }
@@ -687,7 +687,7 @@ SERVICES = [
      "knee-prosthesis-test-rig",
      "p-knee-m.webp",
      "دستگاه تست تقید و پایداری پروتز زانو (۱۴۰۰)",
-     "معماری اتوماسیون، برنامه‌نویسی PLC و توسعه‌ی HMI برای دستگاهی که پروتز زانو را در شش درجه‌ی آزادی مطابق ASTM F1223 آزمون می‌کند.",
+     "ساخت تابلو برق، معماری اتوماسیون، برنامه‌نویسی PLC و توسعه‌ی HMI برای دستگاهی که پروتز زانو را در شش درجه‌ی آزادی مطابق ASTM F1223 آزمون می‌کند.",
     ],
     [
      "postal-sorting-robots",
@@ -822,7 +822,7 @@ SERVICES = [
      "knee-prosthesis-test-rig",
      "p-knee-m.webp",
      "Knee prosthesis constraint & stability test rig (2021)",
-     "Automation architecture, PLC programming and HMI development for a rig that tests knee prostheses in six degrees of freedom to ASTM F1223.",
+     "Electrical cabinet fabrication, automation architecture, PLC programming and HMI development for a rig that tests knee prostheses in six degrees of freedom to ASTM F1223.",
     ],
     [
      "postal-sorting-robots",
@@ -889,7 +889,7 @@ SERVICES = [
   "examples": ["rail-guided-test-platform", "injection-mould"],
   "fa": {
    "card_h": "ساخت و مونتاژ مکانیکی طبق نقشه",
-   "card_p": "نقشه‌های ساخت و مونتاژ را شما می‌دهید. ما قطعات را می‌سازیم و مجموعه‌ی مکانیکی را پس از بازرسی تحویل می‌دهیم.",
+   "card_p": "برای ساخت مجموعه‌های ورقی، قطعات را با لیزر برش می‌دهیم، خم می‌کنیم و جوش می‌دهیم. سپس زیرمجموعه‌ها را طبق نقشه با پیچ و مهره به هم می‌بندیم.",
    "card_list": [
     "ساخت شاسی و مونتاژ زیرمجموعه‌های دستگاه",
     "ماشین‌کاری <bdi>CNC</bdi>، برش لیزر، خم‌کاری و نورد",
@@ -899,15 +899,15 @@ SERVICES = [
     "بازرسی ابعادی و جوش، <bdi>GD&amp;T</bdi>",
    ],
    "title": "ساخت و مونتاژ مکانیکی طبق نقشه در تهران و اصفهان | انتها",
-   "desc": "برون‌سپاری ساخت قطعات صنعتی و مونتاژ مکانیکی دستگاه از روی نقشه‌ی کارفرما در تهران و اصفهان. ساخت شاسی، ماشین‌کاری CNC، بازرسی و تحویل مجموعه‌ی مونتاژشده.",
+   "desc": "ساخت قطعات صنعتی و مونتاژ مکانیکی طبق نقشه در تهران و اصفهان. برش لیزر ورق، خم‌کاری، جوشکاری و اتصال با پیچ و مهره. تحویل مجموعه پس از کنترل کیفیت.",
    "nav": "ساخت قطعات و مونتاژ مکانیکی",
    "h1": "برون‌سپاری ساخت و مونتاژ مکانیکی دستگاه طبق نقشه",
    "lead": [
-    "اگر طراحی دستگاه را در شرکت خودتان انجام داده‌اید، می‌توانید ساخت و مونتاژ بخش مکانیکی را به انتها بسپارید. مثلاً تیم شما روی تابلو برق و برنامه‌نویسی کنترلر کار می‌کند و ما هم‌زمان شاسی و قطعات را از روی نقشه‌های شما می‌سازیم، مجموعه را مونتاژ می‌کنیم و پس از بازرسی تحویل می‌دهیم.",
-    "می‌توانید ساخت یک قطعه، یک زیرمجموعه یا تمام بخش مکانیکی دستگاه را سفارش دهید. با کارگاه‌های همکار در تهران و اصفهان، ساخت قطعات صنعتی را به‌صورت تکی و تیراژی برای کارفرمایان سراسر ایران انجام می‌دهیم. برآورد قیمت رایگان است.",
+    "اگر طراحی دستگاه را انجام داده‌اید، می‌توانید ساخت و مونتاژ یک زیرمجموعه یا تمام بخش مکانیکی را به انتها بسپارید. در سفارش‌های معمول، مجموعه را پس از کنترل کیفیت به‌صورت مونتاژشده تحویل می‌دهیم.",
+    "برای نمونه، مجموعه‌های ورقی با شکل‌های متفاوت ساخته‌ایم. ابتدا ورق‌ها را با لیزر برش دادیم و خم کردیم. بعد از جوشکاری، قطعات را طبق نقشه با پیچ و مهره به هم بستیم و مجموعه‌ها را مونتاژشده تحویل دادیم.",
    ],
    "facts": [
-    ["خروجی سفارش", "قطعه، زیرمجموعه یا بخش مکانیکی مونتاژشده‌ی دستگاه"],
+    ["خروجی سفارش", "مجموعه‌ی مکانیکی مونتاژشده یا قطعات جداگانه طبق سفارش"],
     ["فرآیندها", "ماشین‌کاری CNC، برش لیزر، خم‌کاری، نورد، جوشکاری، قالب‌سازی، چاپ سه‌بعدی"],
     ["مواد", "فولاد، استیل ۳۱۶ و هر ماده‌ای که کاربرد قطعه لازم دارد"],
     ["ابعاد کارهای قبلی", "از قطعه‌های کوچک تا سازه‌هایی حدود ۱ تا ۲ تن"],
@@ -926,7 +926,7 @@ SERVICES = [
      "سازه‌های جوشی فولادی و استیل ۳۱۶",
      "شاسی، استراکچر، سکو و سازه‌های بزرگ، تا حدود ۱ تا ۲ تن؛ همراه با نصب در محل در صورت نیاز.",
     ],
-    ["محفظه و مخزن تحت فشار", "ساخت محفظه‌ها و مخازن صنعتی."],
+    ["محفظه و مخزن تحت فشار", "برای یکی از کارفرمایان، محفظه‌ی تحت فشار را طبق نقشه ساختیم."],
     ["قالب تزریق پلاستیک", "طراحی و ماشین‌کاری قالب تزریق پلاستیک."],
     ["چاپ سه‌بعدی قطعه و نمونه", "نمونه‌ی اولیه، ماکت و قطعه با چاپ سه‌بعدی FDM و رزینی (DLP)."],
     ["بازرسی ابعادی و جوش (GD&amp;T)", "کنترل ابعاد، تلرانس‌های هندسی و کیفیت جوش پیش از تحویل."],
@@ -941,14 +941,14 @@ SERVICES = [
     ],
     ["ساخت و مونتاژ", "قطعات را با کارگاه‌های همکار تهران و اصفهان می‌سازیم و زیر نظر سرپرست ساخت گروه طبق نقشه مونتاژ می‌کنیم."],
     ["کنترل کیفیت", "بازرسی ابعادی و جوش پیش از تحویل."],
-    ["تحویل", "تحویل قطعه یا مجموعه‌ی مونتاژشده، و نصب در محل در صورت نیاز."],
+    ["تحویل", "پس از بازرسی، مجموعه را مونتاژشده تحویل می‌دهیم. اگر نصب در محل هم می‌خواهید، هنگام استعلام اعلام کنید."],
    ],
    "projects": [
     [
      "rail-guided-test-platform",
      "p-platform-m.webp",
      "پلتفرم متحرک ریلی روی استخر (۱۴۰۳)",
-     "سکو و اتاقک متحرک ریلی روی استخر آزمون کیفیت تصفیه‌ی آب؛ طراحی سازه، ساخت و نصب در محل.",
+     "سازه‌ی سکو و اتاقک را طراحی کردیم و ساختیم. در این پروژه نصب هم با ما بود و مجموعه را در محل کارفرما روی استخر آزمون تصفیه‌ی آب نصب کردیم.",
     ],
     ["injection-mould", "p-mold-m.webp", "قالب تزریق پلاستیک (۱۳۹۹)", "طراحی و ماشین‌کاری قالب تزریق پلاستیک."],
     [
@@ -972,6 +972,7 @@ SERVICES = [
    ],
    "faq": [
     ["آیا می‌توانیم فقط بخش مکانیکی دستگاه را برون‌سپاری کنیم؟", "بله. در نقشه‌ی مونتاژ مشخص کنید کدام بخش‌ها را به ما می‌سپارید و کدام قطعات را خودتان تأمین می‌کنید. می‌توانید برق، کنترل و یکپارچه‌سازی نهایی دستگاه را در تیم خودتان انجام دهید."],
+    ["برق و کنترل دستگاه را هم می‌توانیم به شما بسپاریم؟", "بله، در صورت درخواست شما ساخت تابلو برق و اجرای سیستم کنترل را هم در برآورد می‌آوریم. در پروژه‌های دستگاه تست تقید پروتز زانو و دستگاه <bdi>CNC</bdi> صنعتی دوکاره، ساخت تابلو برق و اجرای کنترل دستگاه هم با ما بود."],
     [
      "سفارش تکی هم می‌پذیرید؟",
      "بله. تک‌نمونه و تیراژی هر دو را می‌پذیریم؛ تعداد مناسب برای تولید تیراژی به حجم کار بستگی دارد.",
@@ -1012,7 +1013,7 @@ SERVICES = [
   },
   "en": {
    "card_h": "Build-to-print fabrication and mechanical assembly",
-   "card_p": "Send us your part and assembly drawings. We fabricate the parts, assemble the unit and inspect it before delivery.",
+   "card_p": "For sheet metal assemblies, we laser cut, bend and weld the parts, then bolt the subassemblies together to your drawings.",
    "card_list": [
     "Machine frames and mechanical subassemblies",
     "CNC machining, laser cutting, bending and rolling",
@@ -1022,15 +1023,15 @@ SERVICES = [
     "Dimensional and weld inspection, GD&amp;T",
    ],
    "title": "Mechanical Assembly in Tehran & Isfahan | Enteha Group",
-   "desc": "Outsource build-to-print fabrication and mechanical assembly in Tehran and Isfahan. We make frames and CNC parts, assemble and inspect them to your drawings.",
+   "desc": "Outsource mechanical assembly in Tehran and Isfahan. We laser cut, bend and weld sheet metal, bolt assemblies together and inspect them before delivery.",
    "nav": "Fabrication and mechanical assembly",
    "h1": "Build-to-print fabrication and mechanical assembly",
    "lead": [
-    "Have your own machine design? While your team builds the control cabinet and programs the controller, we fabricate the frame and parts to your drawings, assemble the mechanical system and inspect it before delivery.",
-    "Order a single part, a subassembly or the entire mechanical system. Our partner workshops in Tehran and Isfahan handle one-off and series production for clients across Iran. Quotes are free.",
+    "Already have a machine design? We can build a subassembly or the entire mechanical system to your drawings. We typically deliver a fully assembled and inspected unit.",
+    "For example, we have built sheet metal assemblies in several different shapes. We cut the sheet metal by laser, bent and welded the parts, then bolted them together to deliver fully assembled units.",
    ],
    "facts": [
-    ["Deliverables", "Parts, subassemblies or the complete mechanical assembly"],
+    ["Deliverables", "An assembled mechanical unit or individual parts as ordered"],
     ["Processes", "CNC machining, laser cutting, bending, rolling, welding, mould making, 3D printing"],
     ["Materials", "Steel, 316 stainless and whatever material the part's application calls for"],
     ["Size of past work", "From small parts to structures of about 1–2 tonnes"],
@@ -1049,7 +1050,7 @@ SERVICES = [
      "Welded structures in steel and 316 stainless",
      "Chassis, frames, platforms and large structures of up to about 1–2 tonnes, with on-site installation where needed.",
     ],
-    ["Pressure vessels and enclosures", "Industrial enclosures and vessels."],
+    ["Pressure vessels and enclosures", "Our past work includes a pressure chamber built to a customer’s drawings."],
     ["Plastic injection moulds", "Design and machining of plastic injection moulds."],
     ["3D-printed parts and prototypes", "Prototypes, models and parts by FDM and resin (DLP) 3D printing."],
     [
@@ -1073,14 +1074,14 @@ SERVICES = [
      "Our manufacturing lead oversees fabrication with partner workshops in Tehran and Isfahan and assembly to your drawings.",
     ],
     ["Quality control", "Dimensional and weld inspection before delivery."],
-    ["Delivery", "Delivery of the parts or the assembled unit, with on-site installation where needed."],
+    ["Delivery", "We deliver the assembled unit after inspection. If you also need on-site installation, mention it when requesting a quote."],
    ],
    "projects": [
     [
      "rail-guided-test-platform",
      "p-platform-m.webp",
      "Rail-guided platform over a test pool (2024)",
-     "A rail-guided moving platform and cabin over a pool used for water treatment quality testing; structural design, fabrication and on-site installation.",
+     "We designed and built the platform and cabin. This order also included installation over the water treatment test pool at the client’s site.",
     ],
     [
      "injection-mould",
@@ -1109,6 +1110,7 @@ SERVICES = [
    ],
    "faq": [
     ["Can we outsource just the mechanical work?", "Yes. Mark the assemblies you want us to build and tell us which parts you will supply. Your team can handle electrical work, controls and final integration."],
+    ["Can you also handle electrical work and controls?", "Yes. On request, we can include the electrical cabinet and control system in the quote. We built the cabinets and implemented the controls for both the knee prosthesis test rig and the dual-purpose industrial CNC machine."],
     [
      "Do you take one-off orders?",
      "Yes. We take both one-off and series orders; the right quantity for series production depends on the job.",
@@ -1332,7 +1334,7 @@ PROJECTS = [
    "title": "دستگاه تست تقید و پایداری پروتز زانو",
    "short": "دستگاه آزمون پروتز کامل زانو در شش درجه‌ی آزادی مطابق <bdi>ASTM F1223</bdi>؛ نخستین نمونه از این نوع در ایران.",
    "desc": [
-    "دستگاهی برای آزمون تقید و پایداری پروتز کامل زانو در شش درجه‌ی آزادی، مطابق استاندارد <bdi>ASTM F1223</bdi>؛ پایان‌نامه‌ی کارشناسی ارشد در دانشگاه صنعتی شریف، زیر نظر دکتر محمد دورعلی و با مشاوره‌ی دکتر فرهمند. طراحی مکانیکی، معماری اتوماسیون، برنامه‌نویسی <bdi>PLC</bdi> و توسعه‌ی <bdi>HMI</bdi> همه در همین پروژه انجام شد. دستگاه تحویل شده و در کارهای پژوهشی استفاده می‌شود.",
+    "دستگاهی برای آزمون تقید و پایداری پروتز کامل زانو در شش درجه‌ی آزادی، مطابق استاندارد <bdi>ASTM F1223</bdi>؛ پایان‌نامه‌ی کارشناسی ارشد در دانشگاه صنعتی شریف، زیر نظر دکتر محمد دورعلی و با مشاوره‌ی دکتر فرهمند. طراحی مکانیکی، ساخت تابلو برق، معماری اتوماسیون، برنامه‌نویسی <bdi>PLC</bdi> و توسعه‌ی <bdi>HMI</bdi> همه در همین پروژه انجام شد. دستگاه تحویل شده و در کارهای پژوهشی استفاده می‌شود.",
     "پیش از این، نمونه‌ی مشابهی در ایران وجود نداشت و معادل‌های تجاری آن را شرکت‌هایی مثل <bdi>EndoLab</bdi> آلمان و <bdi>AMTI</bdi> آمریکا می‌سازند. این پروژه عنوان برترین پایان‌نامه‌ی فناورانه‌ی دانشکده، مقام دوم بیست‌وچهارمین جشنواره‌ی جوان خوارزمی و برگزیدگی در شصت‌وچهارمین جایزه‌ی البرز را به دست آورد. بعدها همین دستگاه برای مطالعه‌ی اصطکاک میان استخوان و ایمپلنت بازپیکربندی شد که حاصلش مقاله‌ای در <bdi>Scientific Reports</bdi> است.",
    ],
    "tags": ["تجهیزات پزشکی", "اتوماسیون", "<bdi>ASTM F1223</bdi>"],
@@ -1341,7 +1343,7 @@ PROJECTS = [
    "title": "Knee prosthesis constraint & stability test rig",
    "short": "A six-degree-of-freedom test rig for total knee prostheses to ASTM F1223 — the first of its kind in Iran.",
    "desc": [
-    "A six-degree-of-freedom rig for constraint and stability testing of total knee prostheses to ASTM F1223, built as an MSc thesis at Sharif University of Technology under Dr Mohammad Durali, advised by Dr Farzam Farahmand. Mechanical design, automation architecture, PLC programming and HMI development were all done in-house. The rig has been delivered and is in research use.",
+    "A six-degree-of-freedom rig for constraint and stability testing of total knee prostheses to ASTM F1223, built as an MSc thesis at Sharif University of Technology under Dr Mohammad Durali, advised by Dr Farzam Farahmand. Mechanical design, electrical cabinet fabrication, automation architecture, PLC programming and HMI development were all done in-house. The rig has been delivered and is in research use.",
     "No comparable machine existed in Iran; commercial equivalents come from companies such as EndoLab (Germany) and AMTI (USA). The project was named the faculty's best technological thesis, took second place at the 24th Khwarizmi Youth Festival, and was selected at the 64th Alborz Elite Prize. The rig was later reconfigured to study bone–implant friction, leading to a paper in Scientific Reports.",
    ],
    "tags": ["Medical devices", "Automation", "ASTM F1223"],
@@ -1456,7 +1458,7 @@ PROJECTS = [
    "title": "پلتفرم متحرک ریلی روی استخر",
    "short": "سکو و اتاقک متحرک ریلی روی استخر آزمون تصفیه‌ی آب: طراحی سازه، ساخت و نصب در محل.",
    "desc": [
-    "سکو و اتاقک متحرک ریلی روی استخری که برای آزمون کیفیت تصفیه‌ی آب استفاده می‌شود. سازه، ساخت و نصب در محل را تیم انجام داد.",
+    "برای استخر آزمون کیفیت تصفیه‌ی آب، سازه‌ی یک سکو و اتاقک متحرک ریلی را طراحی کردیم و ساختیم. پس از ساخت، مجموعه را به محل کارفرما بردیم و روی استخر نصب کردیم.",
    ],
    "tags": ["سازه‌ی جوشی", "ساخت", "نصب"],
   },
@@ -1464,7 +1466,7 @@ PROJECTS = [
    "title": "Rail-guided platform over a test pool",
    "short": "A rail-guided platform and cabin over a water-treatment test pool: structural design, fabrication and on-site installation.",
    "desc": [
-    "A rail-guided mobile platform and cabin built over a pool used for water-treatment quality testing. The team handled the structure, fabrication and on-site installation.",
+    "We designed and built the structure for a rail-guided platform and cabin for a water treatment test pool. We then transported the assembly to the client’s site and installed it over the pool.",
    ],
    "tags": ["Welded structure", "Fabrication", "Installation"],
   },
@@ -1535,7 +1537,7 @@ PROJECTS = [
    "short": "<bdi>CNC</bdi> ماژولار با میز حدود ۱۰۰×۱۰۰ سانتی‌متر برای چوب و فلزات سبک که با تعویض هد، پرینتر سه‌بعدی می‌شود.",
    "desc": [
     "یک دستگاه <bdi>CNC</bdi> صنعتی برای برش چوب و فلزات سبک با میز کاری بزرگ (حدود ۱۰۰×۱۰۰ سانتی‌متر) که به‌صورت ماژولار طراحی شده است؛ یعنی با تعویض ساده‌ی هد، می‌تواند به یک پرینتر سه‌بعدی قدرتمند تبدیل شود.",
-    "طراحی سازه، انتخاب درایوها و موتورها و راه‌اندازی سیستم کنترل با <bdi>G-Code</bdi> بخشی از این کار بود. هدف، ساخت یک ماشین چندکاره و مقرون‌به‌صرفه برای کارگاه‌های کوچک و متوسط بود.",
+    "طراحی سازه، انتخاب درایوها و موتورها، ساخت تابلو برق و راه‌اندازی سیستم کنترل با <bdi>G-Code</bdi> بخشی از این کار بود. هدف، ساخت یک ماشین چندکاره و مقرون‌به‌صرفه برای کارگاه‌های کوچک و متوسط بود.",
    ],
    "tags": ["<bdi>CNC</bdi>", "<bdi>CAM</bdi>", "طراحی سازه"],
   },
@@ -1544,7 +1546,7 @@ PROJECTS = [
    "short": "A modular CNC with a bed of about 100 × 100 cm for wood and light metals that becomes a 3D printer with a head swap.",
    "desc": [
     "An industrial CNC for cutting wood and light metals with a large bed (about 100 × 100 cm), designed as a modular machine: swapping the head turns it into a capable 3D printer.",
-    "Structural design, selection of drives and motors, and setting up the G-code control system were part of the work. The goal was an affordable multi-purpose machine for small and medium workshops.",
+    "Structural design, selection of drives and motors, electrical cabinet fabrication and setting up the G-code control system were part of the work. The goal was an affordable multi-purpose machine for small and medium workshops.",
    ],
    "tags": ["CNC", "CAM", "Structural design"],
   },
