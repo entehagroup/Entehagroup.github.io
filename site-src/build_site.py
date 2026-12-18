@@ -282,6 +282,8 @@ def project_row(p, i, L, place):
     sub = []
     if yr: sub.append((UI[L]["year"] + " " + yr) if L == "fa" else yr)
     if n > 1: sub.append(f'{fa_num(n) if L == "fa" else n} {UI[L]["photos"]}')
+    if p.get("videos"):
+        sub.append("دارای ویدیو" if L == "fa" else "Video available")
     subh = f'<div class="pt-sub">{("، " if L == "fa" else " · ").join(sub)}</div>' if sub else ""
     num = fa_num(f"{i + 1:02d}") if L == "fa" else f"{i + 1:02d}"
     return (f'<li class="pli"><a class="prow" href="{url("project", L, p["slug"])}" data-project="{p["slug"]}" data-place="{place}">'
@@ -600,18 +602,26 @@ def build_project(p, i, L):
         for v in p["videos"]:
             vd = v[L]
             cls = " v" if v["h"] > v["w"] else ""
+            external = ""
+            if v.get("aparat"):
+                label = "تماشا در آپارات" if L == "fa" else "Watch on Aparat"
+                external = f'<a class="more-link" href="{esc(v["aparat"])}" target="_blank" rel="noopener noreferrer">{label} ↗</a>'
             cards += (f'<article class="m-card{cls}"><div class="m-vid{cls}"><video controls playsinline preload="none" poster="/{v["poster"]}" data-id="{v["id"]}" '
                       f'aria-label="{esc(vd["title"])}"><source src="/{v["file"]}" type="video/mp4"></video></div>'
-                      f'<div class="m-bd"><h3>{vd["title"]}</h3><p class="m-desc">{vd["desc"]}</p></div></article>')
-            nodes.append({"@type": "VideoObject", "@id": absu(path) + "#video-" + v["id"], "name": vd["title"], "description": vd["desc"],
+                      f'<div class="m-bd"><h3>{vd["title"]}</h3><p class="m-desc">{vd["desc"]}</p>{external}</div></article>')
+            nodes.append({"@type": "VideoObject",
+                          **({"sameAs": v["aparat"]} if v.get("aparat") else {}),
+                          **({"inLanguage": v["language"]} if v.get("language") else {}), "@id": absu(path) + "#video-" + v["id"], "name": vd["title"], "description": vd["desc"],
                           "thumbnailUrl": BASE + "/" + v["poster"], "contentUrl": BASE + "/" + v["file"], "uploadDate": v["date"],
                           "duration": v["duration"], "width": v["w"], "height": v["h"], "publisher": {"@id": ORG_ID},
                           "about": {"@id": absu(path) + "#work"}})
-        vids = ('\n<section class="block alt" style="padding-top:44px"><div class="wrap">'
+        vids = ('\n<section id="videos" class="block alt" style="padding-top:44px"><div class="wrap">'
                 f'\n  <h2 class="pv-h">{u["videos"]}</h2>\n  <div class="pv-grid">{cards}</div>\n</div></section>')
     prev_p, next_p = PROJECTS[i - 1], PROJECTS[(i + 1) % len(PROJECTS)]
     meta = ([f'<span class="yr">{p["year"][L]}</span>'] if p["year"][L] else []) + [f"<span>{t}</span>" for t in d["tags"]]
-    body = page_hero(L, PROJECTS_PAGE[L]["kk"], d["title"], [d["short"]],
+    watch = "تماشای ویدیوی پروژه" if L == "fa" else "Watch project video"
+    jump = f'<div class="btns"><a class="btn btn-gold" href="#videos">▶ {watch}</a></div>' if vids else ""
+    body = page_hero(L, PROJECTS_PAGE[L]["kk"], d["title"], [d["short"]], btns=jump,
                      crumbs=[(u["home"], url("index", L)), (PROJECTS_PAGE[L]["h1"], url("projects", L)), (d["title"], None)], meta=meta) + f"""
 <section class="block"><div class="wrap">
   <div class="pp">

@@ -1344,12 +1344,21 @@ PROJECTS = [
   "who": ["h"],
   "year": {"fa": "۱۴۰۰", "en": "2021"},
   "imgs": [["p-knee.webp", 952, 1288, "", ""]],
+  "videos": [
+   {"id": "knee-test", "file": "v-knee-test.mp4", "poster": "v-knee-test.jpg", "w": 1920, "h": 1080,
+    "date": "2026-12-18T13:50:20+03:30", "duration": "PT59S", "language": "fa",
+    "aparat": "https://aparat.com/v/fuk0vk0",
+    "fa": {"title": "آزمون تقید پروتز زانو در شش درجه‌ی آزادی",
+           "desc": "برای جابه‌جایی یک میلی‌متری دو بخش پروتز زانو نسبت به هم چقدر نیرو لازم است؟ در این ویدیوی ۵۹ ثانیه‌ای، دستگاه ساخته‌ی حسن نصیری خونساری در دانشگاه صنعتی شریف را در حال کار می‌بینید. دستگاه با اعمال نیرو و گشتاور کنترل‌شده و اندازه‌گیری جابه‌جایی و چرخش، تقید پروتز را مطابق استاندارد ASTM F1223 ارزیابی می‌کند."},
+    "en": {"title": "Knee prosthesis constraint testing in six degrees of freedom",
+           "desc": "How much force does it take to move one component of a knee prosthesis one millimetre relative to the other? This 59-second video in Persian shows the rig Hassan Nasiri Khonsari built at Sharif University of Technology. It applies controlled forces and torques and measures displacement and rotation to assess constraint under ASTM F1223."}},
+  ],
   "fa": {
    "title": "دستگاه تست تقید و پایداری پروتز زانو",
    "short": "دستگاه آزمون پروتز کامل زانو در شش درجه‌ی آزادی مطابق <bdi>ASTM F1223</bdi>؛ نخستین نمونه از این نوع در ایران.",
    "desc": [
     "دستگاهی برای آزمون تقید و پایداری پروتز کامل زانو در شش درجه‌ی آزادی، مطابق استاندارد <bdi>ASTM F1223</bdi>؛ پایان‌نامه‌ی کارشناسی ارشد در دانشگاه صنعتی شریف، زیر نظر دکتر محمد دورعلی و با مشاوره‌ی دکتر فرهمند. طراحی مکانیکی، ساخت تابلو برق، معماری اتوماسیون، برنامه‌نویسی <bdi>PLC</bdi> و توسعه‌ی <bdi>HMI</bdi> همه در همین پروژه انجام شد. دستگاه تحویل شده و در کارهای پژوهشی استفاده می‌شود.",
-    "پیش از این، نمونه‌ی مشابهی در ایران وجود نداشت و معادل‌های تجاری آن را شرکت‌هایی مثل <bdi>EndoLab</bdi> آلمان و <bdi>AMTI</bdi> آمریکا می‌سازند. این پروژه عنوان برترین پایان‌نامه‌ی فناورانه‌ی دانشکده، مقام دوم بیست‌وچهارمین جشنواره‌ی جوان خوارزمی و برگزیدگی در شصت‌وچهارمین جایزه‌ی البرز را به دست آورد. بعدها همین دستگاه برای مطالعه‌ی اصطکاک میان استخوان و ایمپلنت بازپیکربندی شد که حاصلش مقاله‌ای در <bdi>Scientific Reports</bdi> است.",
+    "پیش از این، نمونه‌ی مشابهی در ایران وجود نداشت و معادل‌های تجاری آن را شرکت‌هایی مثل <bdi>EndoLab</bdi> آلمان و <bdi>AMTI</bdi> آمریکا می‌سازند. این پروژه عنوان برترین پایان‌نامه‌ی فناورانه‌ی دانشکده و مقام دوم بیست‌وچهارمین جشنواره‌ی جوان خوارزمی را به دست آورد. در سال ۱۴۰۵ نیز در شصت‌وچهارمین دوره‌ی جشنواره‌ی البرز به‌عنوان طرح فناورانه مورد تقدیر قرار گرفت. بعدها همین دستگاه برای مطالعه‌ی اصطکاک میان استخوان و ایمپلنت بازپیکربندی شد که حاصلش مقاله‌ای در <bdi>Scientific Reports</bdi> است.",
    ],
    "tags": ["تجهیزات پزشکی", "اتوماسیون", "<bdi>ASTM F1223</bdi>"],
   },
@@ -1358,7 +1367,7 @@ PROJECTS = [
    "short": "A six-degree-of-freedom test rig for total knee prostheses to ASTM F1223 — the first of its kind in Iran.",
    "desc": [
     "A six-degree-of-freedom rig for constraint and stability testing of total knee prostheses to ASTM F1223, built as an MSc thesis at Sharif University of Technology under Dr Mohammad Durali, advised by Dr Farzam Farahmand. Mechanical design, electrical cabinet fabrication, automation architecture, PLC programming and HMI development were all done in-house. The rig has been delivered and is in research use.",
-    "No comparable machine existed in Iran; commercial equivalents come from companies such as EndoLab (Germany) and AMTI (USA). The project was named the faculty's best technological thesis, took second place at the 24th Khwarizmi Youth Festival, and was selected at the 64th Alborz Elite Prize. The rig was later reconfigured to study bone–implant friction, leading to a paper in Scientific Reports.",
+    "No comparable machine existed in Iran; commercial equivalents come from companies such as EndoLab (Germany) and AMTI (USA). The project was named the faculty's best technological thesis and took second place at the 24th Khwarizmi Youth Festival. In 2026, the project was recognised for technological innovation at the 64th Alborz Elite Prize ceremony. The rig was later reconfigured to study bone–implant friction, leading to a paper in Scientific Reports.",
    ],
    "tags": ["Medical devices", "Automation", "ASTM F1223"],
   },
