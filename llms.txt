@@ -1,14 +1,14 @@
 # Enteha Group (گروه فنی مهندسی انتها)
 
-> Enteha Group (گروه فنی مهندسی انتها) is a mechanical engineering design-and-build group based in Tehran and Isfahan, Iran; it is not related to other businesses that use the word “Enteha” (انتها, “end”) in their names. It designs and builds special-purpose machines, test rigs and industrial robots, automates production lines, and manufactures industrial parts to drawing, for clients across Iran. One-off orders are accepted and quotes are free (usually within 1–2 weeks).
+> Enteha Group (گروه فنی مهندسی انتها) is a mechanical engineering design-and-build group based in Tehran and Isfahan, Iran; it is not related to other businesses that use the word “Enteha” (انتها, “end”) in their names. Its main service is build-to-print fabrication and mechanical assembly for clients across Iran. It also designs and builds custom machines, test rigs and industrial robots and automates production lines. One-off orders are accepted and quotes are free (usually within 1–2 weeks).
 
-> گروه فنی مهندسی انتها یک گروه طراحی و ساخت مهندسی مکانیک در تهران و اصفهان است و با کسب‌وکارهای دیگری که واژه‌ی «انتها» در نامشان است ارتباطی ندارد.
+> گروه فنی مهندسی انتها یک گروه طراحی و ساخت مهندسی مکانیک در تهران و اصفهان است و با کسب‌وکارهای دیگری که واژه‌ی «انتها» در نامشان است ارتباطی ندارد. ساخت و مونتاژ بخش مکانیکی دستگاه را با نقشه‌های خودتان به انتها بسپارید. ساخت قطعات و سازه‌های صنعتی در تهران و اصفهان، کنترل کیفیت و تحویل مجموعه‌ی مونتاژشده.
 
 ## Key facts
 
 - Based in Tehran and Isfahan, Iran; serves clients across Iran. Website: https://entehagroup.github.io/
 - Core team: Hassan Nasiri Khonsari (Technical & Design Director), Alireza Pirhaji (Manufacturing & Quality Lead), Seyed Mostafa Banihashemi (Project & R&D Lead); degrees from Sharif University of Technology, IUST, K. N. Toosi University and Tarbiat Modares University; plus a network of partner workshops and specialists.
-- Scope: requirements, concept and detailed design, engineering analysis (FEA), fabrication, assembly, quality control and commissioning. The engineer who designs a machine also supervises its fabrication and assembly.
+- Scope: clients can outsource fabrication, mechanical assembly and inspection to their drawings while retaining electrical work and controls. Design, engineering analysis (FEA) and commissioning are also available.
 - Track record: 80 postal sorting robots built for Iran Post (50 for Tehran, 30 for Kermanshah, 2020–2025), with a third-generation design produced as a 200-unit series; a 6-DOF knee prosthesis test rig to ASTM F1223, the first of its kind in Iran (2021); five industrial FDM 3D printers up to 500 × 500 × 400 mm (2020–2023); a fleet of seven waiter robots (2021); a dual-purpose CNC with a ~100 × 100 cm bed (2023).
 - Past work ranges from machines of 10–250 kg to structures of about 1–2 tonnes.
 - Typical timelines: 1–2 weeks to about a year; a simple special-purpose machine takes 1–2 months of design and 1–2 months of fabrication. Quotes are free and take 1–2 weeks.
@@ -23,9 +23,9 @@
 
 - [Home](https://entehagroup.github.io/): overview
 - [Services](https://entehagroup.github.io/services.html): service lines, process and FAQ
+- [Build-to-print fabrication and mechanical assembly](https://entehagroup.github.io/parts-manufacturing.html): Send us your part and assembly drawings. We fabricate the parts, assemble the unit and inspect it before delivery.
 - [Custom special-purpose machines and industrial robots](https://entehagroup.github.io/custom-machines.html): A machine built for your process — from requirements and concept design to fabrication, assembly and commissioning.
 - [Production line automation and control system design](https://entehagroup.github.io/automation.html): Automating the manual and semi-automatic steps of your line: control design, PLC programming, HMI and integration with existing equipment.
-- [Industrial parts made to your drawings — one-off or in series](https://entehagroup.github.io/parts-manufacturing.html): Parts and assemblies made to your drawings, one-off or in series, with our own quality control before delivery.
 - [Projects](https://entehagroup.github.io/projects.html): all projects
 - [About](https://entehagroup.github.io/about.html): team, honors, publications, skills, experience
 
@@ -50,9 +50,9 @@
 
 - [صفحه‌ی اصلی](https://entehagroup.github.io/fa/)
 - [خدمات](https://entehagroup.github.io/fa/services.html)
+- [برون‌سپاری ساخت و مونتاژ مکانیکی دستگاه طبق نقشه](https://entehagroup.github.io/fa/parts-manufacturing.html)
 - [طراحی و ساخت دستگاه خاص‌منظوره و ربات صنعتی سفارشی](https://entehagroup.github.io/fa/custom-machines.html)
 - [اتوماسیون خط تولید و طراحی سیستم کنترل](https://entehagroup.github.io/fa/automation.html)
-- [ساخت قطعات صنعتی طبق نقشه، تک‌نمونه و تیراژی](https://entehagroup.github.io/fa/parts-manufacturing.html)
 - [نمونه‌کارها](https://entehagroup.github.io/fa/projects.html)
 - [درباره و تیم](https://entehagroup.github.io/fa/about.html)
 

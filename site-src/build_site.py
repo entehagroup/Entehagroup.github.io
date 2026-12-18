@@ -86,7 +86,8 @@ def org_full(L):
         "contactPoint": {"@type": "ContactPoint", "telephone": PHONE, "email": EMAIL, "contactType": "sales",
                          "areaServed": "IR", "availableLanguage": ["fa", "en"]},
         "sameAs": [INSTAGRAM],
-        "knowsAbout": ["Special-purpose machine design", "Industrial robots", "Test rigs", "Mechanism design", "Finite element analysis",
+        "knowsAbout": ["Build-to-print fabrication", "Mechanical assembly", "ساخت و مونتاژ مکانیکی طبق نقشه",
+                       "Special-purpose machine design", "Industrial robots", "Test rigs", "Mechanism design", "Finite element analysis",
                        "PLC programming", "HMI design", "Motion control", "Production line automation", "CNC machining", "Laser cutting",
                        "Welded structures", "Plastic injection moulds", "Reverse engineering", "3D printing", "Medical robotics",
                        "طراحی و ساخت دستگاه خاص‌منظوره", "ربات صنعتی", "اتوماسیون خط تولید", "ساخت قطعات صنعتی"],
@@ -290,11 +291,11 @@ def project_row(p, i, L, place):
             f'<span class="who">{avs(p["who"], L)}</span><span class="pchev">{UI[L]["view"]}</span></a></li>')
 
 
-def service_card(s, i, L, place):
+def service_card(s, L, place):
     d, u = s[L], UI[L]
     lis = "".join(f"<li>{x}</li>" for x in d["card_list"])
     exs = "".join(f'<a class="exb" href="{url("project", L, sl)}" data-project="{sl}" data-place="service-card">{PROJ[sl][L]["title"]}</a>' for sl in s["examples"])
-    return (f'<div class="svc reveal"><div class="ico">{SVC_ICONS[i]}</div>'
+    return (f'<div class="svc reveal"><div class="ico">{SVC_ICONS[s["slug"]]}</div>'
             f'<h3><a href="{url(s["slug"], L)}" data-service="{s["slug"]}" data-place="{place}">{d["card_h"]}</a></h3>'
             f'<p class="sd">{d["card_p"]}</p><ul>{lis}</ul>'
             f'<div class="exs"><span class="exl">{u["examples"]}</span>{exs}</div>'
@@ -376,7 +377,7 @@ def build_home(L):
         extra = ('\n<meta name="google-site-verification" content="fU2lqYzDNWrzfksv2M-7JnUH_YPVxpO9Hlq-vi2N9NU">'
                  "\n<script>if(/[?&]lang=fa\\b/.test(location.search))location.replace('/fa/');</script>")
     trio = "".join(f'<img src="/{PEOPLE[k]["por"]}" width="420" height="420" alt="{esc(PEOPLE[k]["name"][L])}">' for k in ("h", "a", "m"))
-    svcs = "".join(service_card(s, i, L, "home") for i, s in enumerate(SERVICES))
+    svcs = "".join(service_card(s, L, "home") for s in SERVICES)
     rows = "".join(project_row(p, i, L, "home") for i, p in enumerate(PROJECTS))
     clips = "".join(clip_card(c, L) for c in CLIPS)
     team = "".join(member_card(k, L) for k in ("h", "a", "m"))
@@ -388,11 +389,10 @@ def build_home(L):
     <div class="intro">
       <img class="hero-logo" src="/logo-256.webp" srcset="/logo-256.webp 1x, /logo-512.webp 2x" width="128" height="128" alt="{esc(u["logo_alt"])}">
       <span class="eyebrow">{HERO["eyebrow"][L]}</span>
-      <h1>{NAME[L]}</h1>
-      <p class="headline">{HERO["headline"][L]}</p>
+      <h1>{NAME[L]} <span class="headline">{HERO["headline"][L]}</span></h1>
       <p class="lead">{HERO["lead"][L]}</p>
       <div class="btns">
-        <a class="btn btn-gold" href="{url("services", L)}">{h["cta1"]}</a>
+        <a class="btn btn-gold" href="{url(SERVICES[0]["slug"], L)}" data-service="{SERVICES[0]["slug"]}" data-place="hero">{h["cta1"]}</a>
         <a class="btn btn-ghost" href="{url("projects", L)}">{h["cta2"]}</a>
         <a class="btn-link" href="/{RESUME["en"]}" download>{u["resume_en"]}</a>
         <a class="btn-link" href="/{RESUME["fa"]}" download>{u["resume_fa"]}</a>
@@ -401,15 +401,15 @@ def build_home(L):
     <div class="trio">{trio}</div>
   </div>
 </header>
-<section class="block" id="about"><div class="wrap">
-  {head_block(h["about_kk"], h["about_h"])}
-  {about_block(L)}
-  {more(L, url("about", L), u["more_about"])}
-</div></section>
-<section class="block alt" id="services"><div class="wrap">
+<section class="block" id="services"><div class="wrap">
   {head_block(h["svc_kk"], h["svc_h"], h["svc_p"])}
   <div class="svc-grid">{svcs}</div>
   {more(L, url("services", L), u["all_services"])}
+</div></section>
+<section class="block alt" id="about"><div class="wrap">
+  {head_block(h["about_kk"], h["about_h"])}
+  {about_block(L)}
+  {more(L, url("about", L), u["more_about"])}
 </div></section>
 <section class="block" id="projects"><div class="wrap">
   {head_block(h["proj_kk"], h["proj_h"], h["proj_p"])}
@@ -443,7 +443,7 @@ def build_services(L):
                  {"@type": "ListItem", "position": i + 1, "url": absu(url(x["slug"], L)), "name": plain(x[L]["h1"])} for i, x in enumerate(SERVICES)]},
              {"@type": "FAQPage", "@id": absu(path) + "#faq", "inLanguage": L, "mainEntity": [
                  {"@type": "Question", "name": plain(q), "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in FAQ[L]]}]
-    svcs = "".join(service_card(x, i, L, "services") for i, x in enumerate(SERVICES))
+    svcs = "".join(service_card(x, L, "services") for x in SERVICES)
     steps = "".join(f'<div class="step reveal"><h3>{a}</h3><p>{b}</p></div>' for a, b in STEPS[L])
     why = "".join(f"<li>{w}</li>" for w in WHY[L]["why_list"])
     inds = "".join(f"<li>{x}</li>" for x in WHY[L]["industry_list"])
@@ -736,12 +736,12 @@ def build_extras():
     # llms.txt
     E = "en"
     L_ = [f"# {NAME['en']} ({NAME['fa']})", "",
-          f"> {DISAMBIG['en']} It designs and builds special-purpose machines, test rigs and industrial robots, automates production lines, and manufactures industrial parts to drawing, for clients across Iran. One-off orders are accepted and quotes are free (usually within 1–2 weeks).", "",
-          f"> {DISAMBIG['fa']}", "",
+          f"> {DISAMBIG['en']} Its main service is build-to-print fabrication and mechanical assembly for clients across Iran. It also designs and builds custom machines, test rigs and industrial robots and automates production lines. One-off orders are accepted and quotes are free (usually within 1–2 weeks).", "",
+          f"> {DISAMBIG['fa']} {HOME['fa']['desc']}", "",
           "## Key facts", "",
           "- Based in Tehran and Isfahan, Iran; serves clients across Iran. Website: " + BASE + "/",
           "- Core team: Hassan Nasiri Khonsari (Technical & Design Director), Alireza Pirhaji (Manufacturing & Quality Lead), Seyed Mostafa Banihashemi (Project & R&D Lead); degrees from Sharif University of Technology, IUST, K. N. Toosi University and Tarbiat Modares University; plus a network of partner workshops and specialists.",
-          "- Scope: requirements, concept and detailed design, engineering analysis (FEA), fabrication, assembly, quality control and commissioning. The engineer who designs a machine also supervises its fabrication and assembly.",
+          "- Scope: clients can outsource fabrication, mechanical assembly and inspection to their drawings while retaining electrical work and controls. Design, engineering analysis (FEA) and commissioning are also available.",
           "- Track record: 80 postal sorting robots built for Iran Post (50 for Tehran, 30 for Kermanshah, 2020–2025), with a third-generation design produced as a 200-unit series; a 6-DOF knee prosthesis test rig to ASTM F1223, the first of its kind in Iran (2021); five industrial FDM 3D printers up to 500 × 500 × 400 mm (2020–2023); a fleet of seven waiter robots (2021); a dual-purpose CNC with a ~100 × 100 cm bed (2023).",
           "- Past work ranges from machines of 10–250 kg to structures of about 1–2 tonnes.",
           "- Typical timelines: 1–2 weeks to about a year; a simple special-purpose machine takes 1–2 months of design and 1–2 months of fabrication. Quotes are free and take 1–2 weeks.",
