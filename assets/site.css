@@ -339,6 +339,7 @@ html[lang=fa] .step::before{content:counter(st, persian);}
 /* project videos */
 .pv-h{font-size:22px; font-weight:800; margin-bottom:18px;}
 .pv-grid{display:grid; grid-template-columns:2fr 1fr; gap:22px; align-items:start;}
+@media(min-width:861px){ .pv-grid:not(:has(.m-card.v)){grid-template-columns:repeat(2,minmax(0,1fr));} }
 .pv-grid .m-card:only-child{grid-column:1 / -1; max-width:860px;}
 @media(max-width:860px){ .pv-grid{grid-template-columns:1fr;} .pv-grid .m-card.v{max-width:360px; width:100%; margin:0 auto;} }
 

@@ -606,10 +606,18 @@ def build_project(p, i, L):
             if v.get("aparat"):
                 label = "تماشا در آپارات" if L == "fa" else "Watch on Aparat"
                 external = f'<a class="more-link" href="{esc(v["aparat"])}" target="_blank" rel="noopener noreferrer">{label} ↗</a>'
+            if v.get("paper"):
+                paper = PUB_MAIN
+                label = "مطالعه‌ی مقاله در" if L == "fa" else "Read the paper in"
+                external = (f'<p class="m-desc">{esc(vd["result"])}</p>'
+                            f'<a class="more-link" href="{paper["doi"]}" target="_blank" rel="noopener">'
+                            f'{label} <bdi>{paper["journal"]} ({paper["year"]})</bdi> ↗</a>')
+                work["citation"] = {"@type": "ScholarlyArticle", "name": paper["title"], "url": paper["doi"]}
             cards += (f'<article class="m-card{cls}"><div class="m-vid{cls}"><video controls playsinline preload="none" poster="/{v["poster"]}" data-id="{v["id"]}" '
                       f'aria-label="{esc(vd["title"])}"><source src="/{v["file"]}" type="video/mp4"></video></div>'
                       f'<div class="m-bd"><h3>{vd["title"]}</h3><p class="m-desc">{vd["desc"]}</p>{external}</div></article>')
             nodes.append({"@type": "VideoObject",
+                          **({"citation": work["citation"]} if v.get("paper") else {}),
                           **({"sameAs": v["aparat"]} if v.get("aparat") else {}),
                           **({"inLanguage": v["language"]} if v.get("language") else {}), "@id": absu(path) + "#video-" + v["id"], "name": vd["title"], "description": vd["desc"],
                           "thumbnailUrl": BASE + "/" + v["poster"], "contentUrl": BASE + "/" + v["file"], "uploadDate": v["date"],
