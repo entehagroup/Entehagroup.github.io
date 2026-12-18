@@ -565,8 +565,8 @@ def build_projects_index(L):
 def build_project(p, i, L):
     d, u = p[L], UI[L]
     path, alt = url("project", L, p["slug"]), url("project", OTHER[L], p["slug"])
-    title = f'{plain(d["title"])} | {NAME[L]}'
-    desc = plain(d["short"]) + " " + plain(d["desc"][0])
+    title = d.get("seo_title") or f'{plain(d["title"])} | {NAME[L]}'
+    desc = d.get("seo_desc") or plain(d["short"]) + " " + plain(d["desc"][0])
     desc = desc if len(desc) < 300 else desc[:297].rsplit(" ", 1)[0] + "…"
     svc = SVC[p["service"]]
     work = {"@type": "CreativeWork", "@id": absu(path) + "#work", "name": plain(d["title"]), "headline": plain(d["title"]),
@@ -599,7 +599,9 @@ def build_project(p, i, L):
     vids = ""
     if p.get("videos"):
         cards = ""
-        for v in p["videos"]:
+        # Lead with the local-language presentation, preserving the order of the other clips.
+        videos = sorted(p["videos"], key=lambda v: v.get("language") != L)
+        for v in videos:
             vd = v[L]
             cls = " v" if v["h"] > v["w"] else ""
             external = ""
@@ -613,13 +615,16 @@ def build_project(p, i, L):
                             f'<a class="more-link" href="{paper["doi"]}" target="_blank" rel="noopener">'
                             f'{label} <bdi>{paper["journal"]} ({paper["year"]})</bdi> ↗</a>')
                 work["citation"] = {"@type": "ScholarlyArticle", "name": paper["title"], "url": paper["doi"]}
-            cards += (f'<article class="m-card{cls}"><div class="m-vid{cls}"><video controls playsinline preload="none" poster="/{v["poster"]}" data-id="{v["id"]}" '
+            cards += (f'<article id="video-{v["id"]}" class="m-card{cls}"><div class="m-vid{cls}"><video controls playsinline preload="none" poster="/{v["poster"]}" data-id="{v["id"]}" '
                       f'aria-label="{esc(vd["title"])}"><source src="/{v["file"]}" type="video/mp4"></video></div>'
                       f'<div class="m-bd"><h3>{vd["title"]}</h3><p class="m-desc">{vd["desc"]}</p>{external}</div></article>')
-            nodes.append({"@type": "VideoObject",
+            video_id = absu(path) + "#video-" + v["id"]
+            work.setdefault("video", []).append({"@id": video_id})
+            nodes.append({"@type": "VideoObject", "@id": video_id,
                           **({"citation": work["citation"]} if v.get("paper") else {}),
                           **({"sameAs": v["aparat"]} if v.get("aparat") else {}),
-                          **({"inLanguage": v["language"]} if v.get("language") else {}), "@id": absu(path) + "#video-" + v["id"], "name": vd["title"], "description": vd["desc"],
+                          **({"inLanguage": v["language"]} if v.get("language") else {}),
+                          "name": vd["title"], "description": vd["desc"],
                           "thumbnailUrl": BASE + "/" + v["poster"], "contentUrl": BASE + "/" + v["file"], "uploadDate": v["date"],
                           "duration": v["duration"], "width": v["w"], "height": v["h"], "publisher": {"@id": ORG_ID},
                           "about": {"@id": absu(path) + "#work"}})
@@ -627,7 +632,7 @@ def build_project(p, i, L):
                 f'\n  <h2 class="pv-h">{u["videos"]}</h2>\n  <div class="pv-grid">{cards}</div>\n</div></section>')
     prev_p, next_p = PROJECTS[i - 1], PROJECTS[(i + 1) % len(PROJECTS)]
     meta = ([f'<span class="yr">{p["year"][L]}</span>'] if p["year"][L] else []) + [f"<span>{t}</span>" for t in d["tags"]]
-    watch = "تماشای ویدیوی پروژه" if L == "fa" else "Watch project video"
+    watch = "تماشای ویدیوهای پروژه" if L == "fa" else "Watch project videos"
     jump = f'<div class="btns"><a class="btn btn-gold" href="#videos">▶ {watch}</a></div>' if vids else ""
     body = page_hero(L, PROJECTS_PAGE[L]["kk"], d["title"], [d["short"]], btns=jump,
                      crumbs=[(u["home"], url("index", L)), (PROJECTS_PAGE[L]["h1"], url("projects", L)), (d["title"], None)], meta=meta) + f"""

@@ -1352,6 +1352,13 @@ PROJECTS = [
            "desc": "برای جابه‌جایی یک میلی‌متری دو بخش پروتز زانو نسبت به هم چقدر نیرو لازم است؟ در این ویدیوی ۵۹ ثانیه‌ای، دستگاه ساخته‌ی حسن نصیری خونساری در دانشگاه صنعتی شریف را در حال کار می‌بینید. دستگاه با اعمال نیرو و گشتاور کنترل‌شده و اندازه‌گیری جابه‌جایی و چرخش، تقید پروتز را مطابق استاندارد ASTM F1223 ارزیابی می‌کند."},
     "en": {"title": "Knee prosthesis constraint testing in six degrees of freedom",
            "desc": "How much force does it take to move one component of a knee prosthesis one millimetre relative to the other? This 59-second video in Persian shows the rig Hassan Nasiri Khonsari built at Sharif University of Technology. It applies controlled forces and torques and measures displacement and rotation to assess constraint under ASTM F1223."}},
+   {"id": "knee-english", "file": "v-knee-english.mp4", "poster": "v-knee-english.jpg",
+    "w": 1280, "h": 720, "date": "2026-12-18T22:51:22+03:30", "duration": "PT4M13.9S",
+    "language": "en", "aparat": "https://www.aparat.com/v/nmf54x2",
+    "en": {"title": "Design and calibration of a knee prosthesis constraint testing machine",
+           "desc": "How does implant geometry affect movement in a knee replacement? Hassan Nasiri Khonsari explains the design of a six-degree-of-freedom test rig for ASTM F1223. See how the fixtures hold the implant, how sensors track motion and how the PLC controls the test. English presentation with English captions (4 min 14 sec)."},
+    "fa": {"title": "طراحی و کالیبراسیون دستگاه آزمون تقید پروتز زانو به زبان انگلیسی",
+           "desc": "شکل سطوح پروتز چه اثری بر حرکت مفصل زانو دارد؟ حسن نصیری خونساری در این ارائه‌ی انگلیسی با زیرنویس انگلیسی، طراحی دستگاه شش درجه‌ی آزادی برای آزمون ASTM F1223، نحوه‌ی بستن پروتز، اندازه‌گیری حرکت با حسگرها و کنترل آزمون با PLC را توضیح می‌دهد. مدت ویدیو ۴ دقیقه و ۱۴ ثانیه است."}},
    {"id": "bone-friction", "file": "v-bone-friction.mp4", "poster": "v-bone-friction.jpg",
     "w": 848, "h": 480, "duration": "PT15S", "date": "2026-12-18", "paper": True,
     "fa": {"title": "آزمون اصطکاک استخوان و سطح تیتانیومی ایمپلنت",
@@ -1363,6 +1370,8 @@ PROJECTS = [
   ],
   "fa": {
    "title": "دستگاه تست تقید و پایداری پروتز زانو",
+   "seo_title": "دستگاه تست تقید پروتز زانو طبق ASTM F1223 | گروه انتها",
+   "seo_desc": "فیلم فارسی و ارائه‌ی انگلیسی حسن نصیری خونساری درباره‌ی طراحی و ساخت دستگاه تست تقید و پایداری پروتز زانو در شش درجه‌ی آزادی مطابق استاندارد ASTM F1223.",
    "short": "دستگاه آزمون پروتز کامل زانو در شش درجه‌ی آزادی مطابق <bdi>ASTM F1223</bdi>؛ نخستین نمونه از این نوع در ایران.",
    "desc": [
     "دستگاهی برای آزمون تقید و پایداری پروتز کامل زانو در شش درجه‌ی آزادی، مطابق استاندارد <bdi>ASTM F1223</bdi>؛ پایان‌نامه‌ی کارشناسی ارشد در دانشگاه صنعتی شریف، زیر نظر دکتر محمد دورعلی و با مشاوره‌ی دکتر فرهمند. طراحی مکانیکی، ساخت تابلو برق، معماری اتوماسیون، برنامه‌نویسی <bdi>PLC</bdi> و توسعه‌ی <bdi>HMI</bdi> همه در همین پروژه انجام شد. دستگاه تحویل شده و در کارهای پژوهشی استفاده می‌شود.",
@@ -1372,6 +1381,8 @@ PROJECTS = [
   },
   "en": {
    "title": "Knee prosthesis constraint & stability test rig",
+   "seo_title": "Knee Prosthesis Constraint Testing | ASTM F1223 | Enteha",
+   "seo_desc": "Watch Hassan Nasiri Khonsari explain a 6-DOF knee prosthesis test rig for ASTM F1223, from implant fixtures and motion sensors to PLC control.",
    "short": "A six-degree-of-freedom test rig for total knee prostheses to ASTM F1223 — the first of its kind in Iran.",
    "desc": [
     "A six-degree-of-freedom rig for constraint and stability testing of total knee prostheses to ASTM F1223, built as an MSc thesis at Sharif University of Technology under Dr Mohammad Durali, advised by Dr Farzam Farahmand. Mechanical design, electrical cabinet fabrication, automation architecture, PLC programming and HMI development were all done in-house. The rig has been delivered and is in research use.",
