@@ -141,3 +141,61 @@ document.querySelectorAll('.feature-card video').forEach(function(video){
     }).observe(video);
   } else if (resume) play();
 });
+
+document.querySelectorAll('.motion-gallery').forEach(function(gallery){
+  var panels = gallery.querySelector('.motion-stage').children;
+  var choices = gallery.querySelectorAll('.thumbs button');
+  var caption = gallery.querySelector('.cap');
+  var active = panels[0];
+  function play(){
+    if (active.tagName === 'VIDEO') active.play().catch(function(){ /* Native controls remain available. */ });
+  }
+  choices.forEach(function(button, index){
+    button.addEventListener('click', function(){
+      if (active.tagName === 'VIDEO') active.pause();
+      active.hidden = true;
+      active = panels[index];
+      active.hidden = false;
+      choices.forEach(function(item){ item.setAttribute('aria-pressed', String(item === button)); });
+      caption.textContent = button.getAttribute('aria-label');
+      play();
+    });
+  });
+  if ('IntersectionObserver' in window) {
+    var resume = true;
+    active.autoplay = false;
+    new IntersectionObserver(function(entries){
+      if (active.tagName !== 'VIDEO') return;
+      if (entries[entries.length - 1].isIntersecting) {
+        if (resume) play();
+      } else {
+        resume = !active.paused || active.currentTime === 0;
+        active.pause();
+      }
+    }).observe(gallery);
+  }
+});
+
+// Keep the short previews unobstructed while retaining keyboard playback controls.
+document.querySelectorAll('.motion-stage video').forEach(function(video){
+  var toggle = document.createElement('button');
+  var fa = document.documentElement.lang === 'fa';
+  toggle.type = 'button';
+  toggle.className = 'loop-toggle';
+  function sync(){
+    toggle.classList.toggle('is-paused', video.paused);
+    toggle.setAttribute('aria-label', video.paused ? (fa ? 'پخش' : 'Play') : (fa ? 'مکث' : 'Pause'));
+  }
+  toggle.onclick = function(){
+    if (video.paused) video.play().catch(function(){ video.controls = true; toggle.hidden = true; });
+    else video.pause();
+  };
+  video.controls = false;
+  video.addEventListener('play', sync);
+  video.addEventListener('pause', sync);
+  video.parentElement.appendChild(toggle);
+  var update = function(){ toggle.hidden = video.hidden; };
+  new MutationObserver(update).observe(video, {attributes:true, attributeFilter:['hidden']});
+  sync();
+  update();
+});

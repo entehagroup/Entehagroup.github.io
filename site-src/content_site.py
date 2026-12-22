@@ -1400,6 +1400,7 @@ PROJECTS = [
  },
  {
   "slug": "cnc-kettle-spinning",
+  "loops": [{"file": "kettle-motion.mp4", "poster": "kettle-motion.webp", "fa": "شکل‌دهی چرخشی بدنه‌ی کتری با دستگاه CNC · نمایش سریع", "en": "CNC spinning of a kettle body · Sped up"}],
   "date": "2019",
   "service": "automation",
   "who": ["h"],

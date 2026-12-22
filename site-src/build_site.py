@@ -583,6 +583,25 @@ def build_projects_index(L):
     write(path, head(L, s["title"], s["desc"], path, alt, nodes) + nav(L, "projects", alt) + body + contact_section(L, path) + footer(L))
 
 
+def motion_gallery(p, L):
+    panels, choices = [], []
+    for clip in p["loops"]:
+        label = esc(clip[L])
+        active = not panels
+        attrs = 'autoplay' if active else 'hidden preload="none"'
+        panels.append(f'<video {attrs} muted loop controls playsinline poster="/{clip["poster"]}" src="/{clip["file"]}" aria-label="{label}"></video>')
+        choices.append(f'<button type="button" aria-pressed="{str(active).lower()}" aria-label="{label}">'
+                       f'<img src="/{clip["poster"]}" alt=""><span aria-hidden="true">▶</span></button>')
+    for src, w, h, fa, en in p["imgs"]:
+        label = esc(fa if L == "fa" else en)
+        panels.append(f'<button hidden type="button" class="main" data-full="/{src}" data-alt="{label}" aria-label="{label}">'
+                      f'<img loading="lazy" src="/{src}" width="{w}" height="{h}" alt="{label}"></button>')
+        choices.append(f'<button type="button" aria-pressed="false" aria-label="{label}"><img src="/{thumb(src)}" alt=""></button>')
+    return (f'<div class="pp-gal motion-gallery" data-project-gallery="{p['slug']}" data-lb><div class="motion-stage">{"".join(panels)}</div>'
+            f'<div class="thumbs" role="group" aria-label="{esc(p[L]["title"])}">{"".join(choices)}</div>'
+            f'<div class="cap" aria-live="polite">{esc(p["loops"][0][L])}</div></div>')
+
+
 def build_project(p, i, L):
     d, u = p[L], UI[L]
     path, alt = url("project", L, p["slug"]), url("project", OTHER[L], p["slug"])
@@ -599,17 +618,21 @@ def build_project(p, i, L):
     nodes = [org_ref(), work,
              webpage(L, path, title, desc, mainEntity={"@id": absu(path) + "#work"}, primaryImageOfPage=BASE + "/" + p["imgs"][0][0]),
              breadcrumbs(path, [(u["home"], url("index", L)), (PROJECTS_PAGE[L]["h1"], url("projects", L)), (d["title"], path)])]
-    cap = lambda im: im[3] if L == "fa" else im[4]
-    alt_of = lambda im: plain(d["title"]) + ((" — " + cap(im)) if cap(im) else "")
-    im0 = p["imgs"][0]
-    main = (f'<button type="button" class="main" data-full="/{im0[0]}" data-alt="{esc(alt_of(im0))}" aria-label="{esc(alt_of(im0))}">'
-            f'<img src="/{im0[0]}" alt="{esc(alt_of(im0))}" width="{im0[1]}" height="{im0[2]}" fetchpriority="high"></button>')
-    thumbs = ""
-    if len(p["imgs"]) > 1:
-        thumbs = '<div class="thumbs">' + "".join(
-            f'<button type="button" data-full="/{im[0]}" data-alt="{esc(alt_of(im))}" aria-label="{esc(alt_of(im))}">'
-            f'<img src="/{thumb(im[0])}" alt="{esc(alt_of(im))}" loading="lazy"></button>' for im in p["imgs"]) + "</div>"
-    capline = f'<div class="cap">{cap(im0)}</div>' if cap(im0) else ""
+    if p.get("loops"):
+        gallery = motion_gallery(p, L)
+    else:
+        cap = lambda im: im[3] if L == "fa" else im[4]
+        alt_of = lambda im: plain(d["title"]) + ((" — " + cap(im)) if cap(im) else "")
+        im0 = p["imgs"][0]
+        main = (f'<button type="button" class="main" data-full="/{im0[0]}" data-alt="{esc(alt_of(im0))}" aria-label="{esc(alt_of(im0))}">'
+                f'<img src="/{im0[0]}" alt="{esc(alt_of(im0))}" width="{im0[1]}" height="{im0[2]}" fetchpriority="high"></button>')
+        thumbs = ""
+        if len(p["imgs"]) > 1:
+            thumbs = '<div class="thumbs">' + "".join(
+                f'<button type="button" data-full="/{im[0]}" data-alt="{esc(alt_of(im))}" aria-label="{esc(alt_of(im))}">'
+                f'<img src="/{thumb(im[0])}" alt="{esc(alt_of(im))}" loading="lazy"></button>' for im in p["imgs"]) + "</div>"
+        capline = f'<div class="cap">{cap(im0)}</div>' if cap(im0) else ""
+        gallery = f'<div class="pp-gal" data-lb>{main}{capline}{thumbs}</div>'
     who = "".join(f'<a href="{url("about", L)}#member-{k}"><img src="/{PEOPLE[k]["av"]}" alt="" width="30" height="30">{PEOPLE[k]["name"][L]}</a>' for k in p["who"])
     rows = []
     if p["year"][L]: rows.append((u["year"], p["year"][L]))
@@ -659,7 +682,7 @@ def build_project(p, i, L):
                      crumbs=[(u["home"], url("index", L)), (PROJECTS_PAGE[L]["h1"], url("projects", L)), (d["title"], None)], meta=meta) + f"""
 <section class="block"><div class="wrap">
   <div class="pp">
-    <div class="reveal"><div class="pp-gal" data-lb>{main}{capline}{thumbs}</div></div>
+    <div class="reveal">{gallery}</div>
     <div class="pp-txt reveal">
       {"".join(f"<p>{x}</p>" for x in d["desc"])}
       <div class="pp-box"><h2>{u["key_facts"]}</h2><table class="pp-facts">{facts}</table></div>
