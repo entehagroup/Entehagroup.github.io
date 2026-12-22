@@ -367,6 +367,24 @@ def write(path, content, sitemap=True):
 
 
 # ---------------------------------------------------------------- صفحه‌ی اصلی
+def featured_project(item, L):
+    title, summary = item[L]
+    slug, clip = item["slug"], item["clip"]
+    return f"""
+  <article class="feature-card">
+    <video muted loop playsinline controls preload="none" poster="/{clip}.webp" src="/{clip}.mp4" aria-label="{esc(title)}"></video>
+    <div class="feature-copy">
+      <span>{"پروژه‌ی منتخب" if L == "fa" else "Featured project"}</span>
+      <h2>{title}</h2>
+      <p>{summary}</p>
+      <a class="btn btn-gold" data-project="{slug}" data-place="banner" href="{url('project', L, slug)}">
+        {"مشاهده‌ی جزئیات پروژه" if L == "fa" else "View project details"}
+        <span aria-hidden="true">{"←" if L == "fa" else "→"}</span>
+      </a>
+    </div>
+  </article>"""
+
+
 def build_home(L):
     h, u = HOME[L], UI[L]
     path, alt = url("index", L), url("index", OTHER[L])
@@ -403,6 +421,9 @@ def build_home(L):
     <div class="trio">{trio}</div>
   </div>
 </header>
+<div class="wrap feature-pair">
+{"".join(featured_project(item, L) for item in HOME_FEATURES)}
+</div>
 <section class="block" id="services"><div class="wrap">
   {head_block(h["svc_kk"], h["svc_h"], h["svc_p"])}
   <div class="svc-grid">{svcs}</div>

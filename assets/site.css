@@ -414,3 +414,20 @@ html[lang=fa] .svp .sv-steps li::before{content:counter(s, persian);}
   .m-lb{padding:56px 8px;} .m-lb .lb-p,.m-lb .lb-n{top:auto; bottom:6px; margin-top:0;}
   .pp-nav a{max-width:100%; flex:1 1 100%;}
 }
+
+/* Featured projects on the homepage */
+.feature-pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;padding-top:34px}
+.feature-card{position:relative;display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:linear-gradient(125deg,#30373d,var(--navy));color:white;box-shadow:0 12px 28px -18px #15181d66}
+.feature-card video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:white}
+.feature-copy{display:flex;flex-direction:column;align-items:flex-start;padding:24px 28px;flex:1}
+.feature-copy>span{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:700;color:var(--accent2)}
+.feature-copy>span::before{content:"";width:26px;height:2px;background:currentColor}
+.feature-copy h2{font-size:clamp(23px,2.45vw,30px);line-height:1.45;margin:10px 0}
+.feature-copy p{flex:1;text-align:start;text-wrap:balance;font-size:15px;color:#e1e5e8;line-height:1.85}
+.feature-copy .btn{margin-top:20px;gap:16px}
+.feature-copy .btn span{font:22px/1 system-ui}
+.feature-toggle{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:1px solid #ffffff66;background:#171b20bd;color:white;cursor:pointer}
+.feature-toggle:hover{background:var(--accent-d)}
+.feature-toggle::before{content:"";display:block;margin:auto;width:5px;height:13px;border-inline:3px solid white;box-sizing:content-box}
+.feature-toggle.paused::before{width:0;height:0;border:7px solid transparent;border-left:11px solid white;border-right:0;transform:translateX(2px)}
+@media(max-width:820px){.feature-pair{grid-template-columns:1fr}.feature-copy{padding:20px}}

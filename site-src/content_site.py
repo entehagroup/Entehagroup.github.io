@@ -2177,3 +2177,12 @@ SVC_ICONS = {
  "automation": "<svg viewBox=\"0 0 24 24\" width=\"26\" height=\"26\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"5\" y=\"7\" width=\"14\" height=\"11\" rx=\"3\"/><path d=\"M12 7V4M9 12h.01M15 12h.01M9 15h6\"/><circle cx=\"12\" cy=\"3.5\" r=\"1\"/></svg>",
  "parts-manufacturing": "<svg viewBox=\"0 0 24 24\" width=\"26\" height=\"26\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 20h16M6 20V9h12v11M9 9V5h6v4\"/><path d=\"M6 14h12\"/></svg>",
 }
+
+HOME_FEATURES = [
+    dict(slug="knee-prosthesis-test-rig", clip="knee-motion",
+         fa=("دستگاه آزمون پروتز زانو", "در این نما، دستگاه به‌طور هم‌زمان در پنج درجه‌ی آزادی حرکت می‌کند."),
+         en=("Knee prosthesis test rig", "The rig moves in five degrees of freedom at once in this demonstration.")),
+    dict(slug="postal-sorting-robots", clip="sorter-clean",
+         fa=("ربات‌های سورتر پستی", "ربات با کج کردن سینی، مرسوله را در محل تعیین‌شده تخلیه می‌کند."),
+         en=("Postal sorting robots", "The robot tilts its tray to drop each parcel at its assigned destination.")),
+]

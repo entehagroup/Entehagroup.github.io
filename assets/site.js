@@ -109,3 +109,35 @@
     });
   }
 })();
+
+document.querySelectorAll('.feature-card video').forEach(function(video){
+  var fa = document.documentElement.lang === 'fa';
+  var toggle = document.createElement('button');
+  toggle.type = 'button';
+  toggle.className = 'feature-toggle';
+  var resume = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function play(){
+    video.play().catch(function(){
+      if (resume) { video.controls = true; toggle.hidden = true; }
+    });
+  }
+  function sync(){
+    toggle.classList.toggle('paused', video.paused);
+    toggle.setAttribute('aria-label', (video.paused ? (fa ? 'پخش' : 'Play') : (fa ? 'مکث' : 'Pause')) + ' · ' + video.getAttribute('aria-label'));
+  }
+  toggle.onclick = function(){
+    resume = video.paused;
+    if (resume) play(); else video.pause();
+  };
+  video.addEventListener('play', sync);
+  video.addEventListener('pause', sync);
+  video.controls = false;
+  video.parentNode.appendChild(toggle);
+  sync();
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(function(entries){
+      if (!entries[entries.length-1].isIntersecting) video.pause();
+      else if (resume) play();
+    }).observe(video);
+  } else if (resume) play();
+});
