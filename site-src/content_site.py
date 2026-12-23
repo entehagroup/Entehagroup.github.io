@@ -1343,11 +1343,15 @@ PROJECTS = [
  },
  {
   "slug": "knee-prosthesis-test-rig",
+  "loops": [
+   {"file": "knee-motion.mp4", "poster": "knee-motion.webp",
+    "fa": "حرکت هم‌زمان در پنج درجه‌ی آزادی", "en": "Simultaneous motion in five degrees of freedom"}
+  ],
   "date": "2021",
   "service": "custom-machines",
   "who": ["h"],
   "year": {"fa": "۱۴۰۰", "en": "2021"},
-  "imgs": [["p-knee.webp", 952, 1288, "", ""]],
+  "imgs": [["p-knee.webp", 952, 1288, "نمای کامل دستگاه", "Full view of the test rig"]],
   "videos": [
    {"id": "knee-test", "file": "v-knee-test.mp4", "poster": "v-knee-test.jpg", "w": 1920, "h": 1080,
     "date": "2026-12-18T13:50:20+03:30", "duration": "PT59S", "language": "fa",
