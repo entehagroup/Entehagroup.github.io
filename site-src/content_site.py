@@ -86,15 +86,15 @@ QUOTE_BRIEF = {
   "en": "For an automation quote, describe the stage where delays or errors occur. Include current and target throughput, existing equipment and controllers, and allowable downtime. If the goal is to reduce scrap or manual work, share the current figures when available.",
  },
  "parts-manufacturing": {
-  "fa": "نقشه‌های ساخت و مونتاژ و فهرست قطعات را به ایمیل پایین صفحه بفرستید. اگر فقط مدل سه‌بعدی دارید، هزینه‌ی تهیه‌ی نقشه را جداگانه اعلام می‌کنیم. تعداد، زمان تحویل، معیارهای پذیرش و آزمون عملکرد را بنویسید. اگر قطعه‌ای را خودتان تأمین می‌کنید یا نصب، برق و کنترل هم می‌خواهید، در پیام ذکر کنید.",
-  "en": "Email the part drawings, assembly drawings and bill of materials to the address below. If you only have a 3D model, we can quote separately for drawings. Include the quantity, delivery date, acceptance criteria and functional tests. List any parts you will supply and any installation, electrical or control work you need.",
+  "fa": "نقشه‌های ساخت و مونتاژ و فهرست قطعات را به ایمیل گروه بفرستید. اگر فقط مدل سه‌بعدی دارید، هزینه‌ی تهیه‌ی نقشه را جداگانه اعلام می‌کنیم. تعداد، زمان تحویل، معیارهای پذیرش و آزمون عملکرد را بنویسید. اگر قطعه‌ای را خودتان تأمین می‌کنید یا نصب، برق و کنترل هم می‌خواهید، در پیام ذکر کنید.",
+  "en": "Email the part drawings, assembly drawings and bill of materials to our team. If you only have a 3D model, we can quote separately for drawings. Include the quantity, delivery date, acceptance criteria and functional tests. List any parts you will supply and any installation, electrical or control work you need.",
  },
 }
 
 # ---------------------------------------------------------------- صفحه‌ی اصلی
 HOME = {
  "fa": {
-  "title": "ساخت و مونتاژ مکانیکی دستگاه طبق نقشه | گروه فنی مهندسی انتها",
+  "title": "گروه فنی مهندسی انتها | پیمانکار ساخت و مونتاژ ماشین‌آلات صنعتی",
   "desc": "پیمانکاری ساخت و مونتاژ مکانیکی طبق نقشه در تهران و اصفهان. انتها خرید مواد اولیه و قطعات استاندارد، ساخت، کنترل کیفیت و آزمون عملکرد مجموعه را بر عهده می‌گیرد.",
   "cta1": "ساخت و مونتاژ طبق نقشه", "cta2": "نمونه‌کارها",
   "about_kk": "معرفی", "about_h": "درباره‌ی گروه",
@@ -106,7 +106,7 @@ HOME = {
   "hon_kk": "دستاوردها", "hon_h": "افتخارات و جوایز", "hon_p": "جوایز ملی برای دستگاه‌ها، ربات‌ها و پژوهش‌های اعضای گروه.",
  },
  "en": {
-  "title": "Build-to-Print Fabrication & Mechanical Assembly | Enteha Group",
+  "title": "Enteha Group | Industrial Contract Manufacturing in Iran",
   "desc": "Mechanical contract manufacturing in Tehran and Isfahan. We source materials and components, build to your drawings and test the assembly before delivery.",
   "cta1": "Mechanical assembly", "cta2": "Projects",
   "about_kk": "Who we are", "about_h": "About the group",
@@ -216,7 +216,7 @@ CLIPS = [
 # بالای صفحه‌ی اصلی
 HERO = {
  "headline": {
-  "fa": "<b>ساخت و مونتاژ بخش مکانیکی دستگاه</b> طبق نقشه‌ی شما",
+  "fa": "<b>پیمانکار ساخت و مونتاژ مکانیکی</b> طبق نقشه‌ی شما",
   "en": "<b>Mechanical fabrication and assembly</b> to your drawings",
  },
  "lead": {
@@ -908,10 +908,10 @@ SERVICES = [
     "قالب تزریق پلاستیک",
     "بازرسی ابعادی و جوش و آزمون عملکرد",
    ],
-   "title": "ساخت و مونتاژ مکانیکی طبق نقشه در تهران و اصفهان | انتها",
-   "desc": "پیمانکاری ساخت و مونتاژ مکانیکی طبق نقشه در تهران و اصفهان. خرید مواد و قطعات استاندارد، ماشین‌کاری، عملیات حرارتی، پوشش سطحی و آزمون عملکرد.",
+   "title": "سفارش ساخت قطعات صنعتی و مونتاژ طبق نقشه در تهران و اصفهان | انتها",
+   "desc": "برای استعلام قیمت ساخت قطعه، شاسی یا مجموعه‌ی مکانیکی، نقشه و تعداد را بفرستید. انتها تأمین مواد، ماشین‌کاری CNC، جوشکاری، مونتاژ و آزمون را هماهنگ می‌کند.",
    "nav": "ساخت قطعات و مونتاژ مکانیکی",
-   "h1": "برون‌سپاری ساخت و مونتاژ مکانیکی دستگاه طبق نقشه",
+   "h1": "برون‌سپاری ساخت قطعات صنعتی و مونتاژ دستگاه طبق نقشه",
    "lead": [
     "اگر طراحی دستگاه را انجام داده‌اید، می‌توانید ساخت یک زیرمجموعه یا تمام بخش مکانیکی را با یک قرارداد به انتها بسپارید. ما مواد اولیه و قطعات استاندارد را می‌خریم، کارگاه‌ها را انتخاب می‌کنیم و مجموعه را پس از مونتاژ، بازرسی و آزمون عملکرد تحویل می‌دهیم.",
     "برای نمونه، مجموعه‌های ورقی با شکل‌های متفاوت ساخته‌ایم. ابتدا ورق‌ها را با لیزر برش دادیم و خم کردیم. بعد از جوشکاری، قطعات را طبق نقشه با پیچ و مهره به هم بستیم و مجموعه‌ها را مونتاژشده تحویل دادیم.",
@@ -1010,6 +1010,14 @@ SERVICES = [
      "بله، برآورد قیمت رایگان است. معمولاً یک تا دو هفته طول می‌کشد، چون کارشناسان ما پیش از اعلام قیمت، کار را از نظر فنی بررسی می‌کنند و با مشاوران گروه مشورت می‌کنند تا قیمت و زمان اعلام‌شده واقعی باشد.",
     ],
     [
+     "قیمت ساخت قطعه با CNC از روی نقشه چطور برآورد می‌شود؟",
+     "علاوه بر جنس و تعداد، ابعاد خام، تلرانس سطوح حساس، زبری سطح و عملیات حرارتی روی هزینه اثر دارند. برای مقایسه‌ی ساخت نمونه با تولید سری، تعداد نمونه و تیراژ هر سفارش را جدا بنویسید. در کنار فایل STEP، نقشه‌ی PDF با ابعاد کنترلی را هم بفرستید.",
+    ],
+    [
+     "برای سفارش ساخت شاسی دستگاه و مونتاژ چه مدارکی لازم است؟",
+     "نقشه‌ی شاسی، جنس و ضخامت ورق یا مشخصات پروفیل، محل جوش‌ها و نوع پوشش را مشخص کنید. اگر موتور یا ریل روی شاسی نصب می‌شود، نقشه‌ی سطوح نصب و تلرانس هم‌راستایی را هم بفرستید. در فهرست قطعات مشخص کنید خرید هر قلم با چه کسی است.",
+    ],
+    [
      "برای برآورد اولیه چه اطلاعاتی بفرستیم؟",
      "تعداد، موعد تحویل، فهرست قطعات و نقشه یا مدل موجود را بفرستید. فایل‌های STEP، DWG، DXF، SolidWorks و PDF را می‌پذیریم. اگر فقط نمونه دارید، برای بررسی اولیه عکس و ابعاد آن را بفرستید تا هزینه‌ی تهیه‌ی نقشه را هم برآورد کنیم.",
     ],
@@ -1034,7 +1042,7 @@ SERVICES = [
     "Plastic injection moulds",
     "Dimensional inspection, weld checks and functional testing",
    ],
-   "title": "Mechanical Assembly in Tehran & Isfahan | Enteha Group",
+   "title": "Build-to-Print Fabrication & Assembly in Tehran and Isfahan | Enteha",
    "desc": "Build-to-print contract manufacturing in Tehran and Isfahan. We source parts, manage machining, heat treatment and coating, then assemble and test your unit.",
    "nav": "Fabrication and mechanical assembly",
    "h1": "Build-to-print fabrication and mechanical assembly",
@@ -1148,6 +1156,14 @@ SERVICES = [
     [
      "Is the quote free? How long does it take?",
      "Yes, quotes are free. A quote usually takes one to two weeks, because our engineers review the job technically and consult the group's advisers before giving a price, so that the price and schedule we quote are realistic.",
+    ],
+    [
+     "What affects the price of CNC machining from drawings?",
+     "Material, quantity, stock dimensions, critical tolerances, surface finish and heat treatment all affect cost. To compare a prototype with production runs, specify both quantities. Include a dimensioned PDF with your STEP file so we can identify the inspection requirements.",
+    ],
+    [
+     "What do you need to quote a welded machine frame and assembly?",
+     "Send the frame drawing, material, sheet thickness or section sizes, weld locations and coating requirements. For motors or rails, include mounting faces and alignment tolerances. Mark customer-supplied items on the bill of materials.",
     ],
     [
      "What should we send for an initial quote?",

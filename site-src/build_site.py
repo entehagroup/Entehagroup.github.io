@@ -3,6 +3,7 @@
 اجرا از ریشه‌ی ریپازیتوری:  python3 site-src/build_site.py
 خروجی‌ها در ریشه‌ی ریپازیتوری نوشته می‌شوند؛ HTMLهای خروجی را دستی ویرایش نکنید.
 """
+from urllib.parse import quote
 import datetime, html, json, os, re, shutil, sys
 
 SRC = os.path.dirname(os.path.abspath(__file__))
@@ -204,6 +205,19 @@ def nav(L, active, alt_path):
 """
 
 
+def quote_email(L, source):
+    if L == "fa":
+        subject = "درخواست برآورد قیمت پروژه"
+        fields = ["شرح کار", "تعداد", "جنس و مشخصات فنی", "محل و موعد تحویل", "معیار پذیرش", "نام و تلفن"]
+        label = "ارسال نقشه و مشخصات با ایمیل"
+    else:
+        subject = "Project quotation request"
+        fields = ["Scope", "Quantity", "Materials and specifications", "Delivery location and date", "Acceptance criteria", "Name and phone"]
+        label = "Email drawings and specifications"
+    body = "\r\n".join(field + ": " for field in fields) + "\r\n\r\n" + absu(source)
+    return f'<a class="btn btn-gold" href="mailto:{EMAIL}?subject={quote(subject)}&amp;body={quote(body)}">{label}</a>'
+
+
 def contact_section(L, source, brief=""):
     c = CONTACT[L]
     ext = ' target="_blank" rel="noopener"'
@@ -211,6 +225,8 @@ def contact_section(L, source, brief=""):
     return f"""<section class="block contact" id="contact"><div class="wrap">
   <h2 class="reveal">{c["h"]}</h2>
   <p class="reveal">{c["p"]}</p>{brief_html}
+  <p>{quote_email(L, source)}<br><span dir="ltr">{EMAIL}</span><br>
+    {"فایل‌ها را در برنامه‌ی ایمیل پیوست کنید. فرم زیر برای پیام متنی است." if L == "fa" else "Attach files in your email app. Use the form below for text only."}</p>
   <form class="cform reveal" id="contactForm" action="{FORMSPREE}" method="POST">
     <input type="hidden" name="_subject" value="Enteha Group website — new message">
     <input type="hidden" name="source" value="{absu(source)}">
@@ -243,7 +259,7 @@ def footer(L):
   © {yr} {NAME[L]} — {u["rights"]}
 </footer>
 <a href="tel:{PHONE}" class="fab-phone" aria-label="{u["call"]}">{svg(ICON["phone"], 23)}</a>
-<script src="/assets/site.js?v={TODAY.strftime('%Y%m%d')}" defer></script>
+<script src="/assets/site.js?v={TODAY.strftime('%Y%m%d')}-rfq1" defer></script>
 </body>
 </html>
 """
@@ -509,7 +525,9 @@ def build_service(s, L):
                 "hasOfferCatalog": {"@type": "OfferCatalog", "name": plain(d["what_h"]), "itemListElement": [
                     {"@type": "Offer", "itemOffered": {"@type": "Service", "name": plain(n), "description": plain(x)}} for n, x in d["what"]]},
                 "subjectOf": [{"@id": absu(url("project", L, sl)) + "#work"} for sl in dict.fromkeys(pp[0] for pp in d["projects"])]}
-    nodes = [org_ref(), webpage(L, path, d["title"], d["desc"], about={"@id": absu(path) + "#service"}, primaryImageOfPage=BASE + "/" + s["img"]),
+    for offer in svc_node["hasOfferCatalog"]["itemListElement"]:
+        offer["itemOffered"]["provider"] = {"@id": ORG_ID}
+    nodes = [org_ref(), webpage(L, path, d["title"], d["desc"], mainEntity={"@id": svc_node["@id"]}, about={"@id": absu(path) + "#service"}, primaryImageOfPage=BASE + "/" + s["img"]),
              breadcrumbs(path, crumbs), svc_node,
              {"@type": "FAQPage", "@id": absu(path) + "#faq", "inLanguage": L, "mainEntity": [
                  {"@type": "Question", "name": plain(q), "acceptedAnswer": {"@type": "Answer", "text": plain(a)}} for q, a in d["faq"]]}]
@@ -529,6 +547,8 @@ def build_service(s, L):
     upd = fa_num(TODAY.isoformat()) if L == "fa" else TODAY.isoformat()
     btns = (f'<div class="btns"><a class="btn btn-gold" href="#contact">{u["start"]}</a>'
             f'<a class="btn btn-ghost" href="tel:{PHONE}">{svg(ICON["phone"], 17)}<span class="ltr">{PHONE_TXT[L]}</span></a></div>')
+    if slug == "parts-manufacturing":
+        btns = btns.replace("</div>", quote_email(L, path) + "</div>")
     body = page_hero(L, sp["kk"], d["h1"], d["lead"], crumbs=[(n, p if i < 2 else None) for i, (n, p) in enumerate(crumbs)], btns=btns) + f"""
 <div class="svp">
 <section class="block"><div class="wrap">

@@ -22,7 +22,10 @@
     var href = a.getAttribute('href') || '';
     if(a.classList.contains('lang')) track('lang_switch', {label: L === 'fa' ? 'en' : 'fa'});
     else if(href.indexOf('tel:') === 0) track('contact_click', {label: 'phone'});
-    else if(href.indexOf('mailto:') === 0) track('contact_click', {label: 'email'});
+    else if(href.indexOf('mailto:') === 0){
+      track('contact_click', {label: 'email'});
+      if(href.includes('?subject=')) track('quote_email_click', {place: a.closest('#contact') ? 'contact' : 'hero', language: L});
+    }
     else if(a.hasAttribute('data-contact')) track('contact_click', {label: a.getAttribute('data-contact')});
   }, true);
 

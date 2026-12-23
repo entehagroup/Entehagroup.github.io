@@ -51,7 +51,7 @@
 
 - [صفحه‌ی اصلی](https://entehagroup.github.io/fa/)
 - [خدمات](https://entehagroup.github.io/fa/services.html)
-- [برون‌سپاری ساخت و مونتاژ مکانیکی دستگاه طبق نقشه](https://entehagroup.github.io/fa/parts-manufacturing.html)
+- [برون‌سپاری ساخت قطعات صنعتی و مونتاژ دستگاه طبق نقشه](https://entehagroup.github.io/fa/parts-manufacturing.html)
 - [طراحی و ساخت دستگاه خاص‌منظوره و ربات صنعتی سفارشی](https://entehagroup.github.io/fa/custom-machines.html)
 - [اتوماسیون خط تولید و طراحی سیستم کنترل](https://entehagroup.github.io/fa/automation.html)
 - [نمونه‌کارها](https://entehagroup.github.io/fa/projects.html)
