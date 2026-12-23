@@ -2197,3 +2197,12 @@ HOME_FEATURES = [
          fa=("ربات‌های سورتر پستی", "ربات با کج کردن سینی، مرسوله را در محل تعیین‌شده تخلیه می‌کند."),
          en=("Postal sorting robots", "The robot tilts its tray to drop each parcel at its assigned destination.")),
 ]
+
+
+PROJECT_DOCUMENTS = {
+    "dmd-powder-feeder": {
+        "models": "PSM100 / PSM200",
+        "files": {lang: f"Enteha-PSM-Catalogue-{lang}-v4.0.pdf" for lang in ("fa", "en")},
+        "covers": {lang: f"Enteha-PSM-Catalogue-{lang}-v4.0.jpg" for lang in ("fa", "en")},
+    },
+}

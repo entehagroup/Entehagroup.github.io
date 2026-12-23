@@ -611,6 +611,33 @@ def motion_gallery(p, L):
             f'<div class="cap" aria-live="polite">{caption}</div></div>')
 
 
+def project_documents(slug, lang):
+    doc = PROJECT_DOCUMENTS.get(slug)
+    if not doc:
+        return ""
+    fa = lang == "fa"
+    heading = "کاتالوگ و اطلاعات فنی" if fa else "Catalogue & technical data"
+    labels = {"fa": "دانلود فارسی", "en": "دانلود انگلیسی"} if fa else {"en": "English PDF", "fa": "Persian PDF"}
+    links = []
+    for code, label in labels.items():
+        if code not in doc["files"]:
+            continue
+        file = doc["files"][code]
+        size = os.path.getsize(os.path.join(ROOT, "downloads", file)) / 1048576
+        amount = f"{size:.1f}".translate(str.maketrans("0123456789.", "۰۱۲۳۴۵۶۷۸۹٫")) if fa else f"{size:.1f}"
+        unit = "مگابایت" if fa else "MB"
+        links.append(f'<a href="/downloads/{html.escape(file)}" download type="application/pdf" hreflang="{code}">'
+                     f'<span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></svg>{label}</span>'
+                     f'<small>{amount} {unit}</small></a>')
+    return f"""
+      <section id="catalogue" class="product-docs" aria-labelledby="docs-title">
+        <img src="/downloads/{html.escape(doc["covers"][lang])}" alt="" width="90" height="127" loading="lazy">
+        <div><h2 id="docs-title">{heading}</h2><bdi>{html.escape(doc["models"])}</bdi>
+          <div class="doc-links">{''.join(links)}</div>
+        </div>
+      </section>"""
+
+
 def build_project(p, i, L):
     d, u = p[L], UI[L]
     path, alt = url("project", L, p["slug"]), url("project", OTHER[L], p["slug"])
@@ -691,7 +718,7 @@ def build_project(p, i, L):
                      crumbs=[(u["home"], url("index", L)), (PROJECTS_PAGE[L]["h1"], url("projects", L)), (d["title"], None)], meta=meta) + f"""
 <section class="block"><div class="wrap">
   <div class="pp">
-    <div class="reveal">{gallery}</div>
+    <div class="reveal">{gallery}{project_documents(p["slug"], L)}</div>
     <div class="pp-txt reveal">
       {"".join(f"<p>{x}</p>" for x in d["desc"])}
       <div class="pp-box"><h2>{u["key_facts"]}</h2><table class="pp-facts">{facts}</table></div>
@@ -707,7 +734,7 @@ def build_project(p, i, L):
   </div>
 </div></section>
 """
-    write(path, head(L, title, desc, path, alt, nodes, og_img=f"/og/{p['slug']}.jpg", og_type="article") + nav(L, "projects", alt) + body + contact_section(L, path) + footer(L))
+    write(path, head(L, title, desc, path, alt, nodes, og_img=f"/og/{p['slug']}.jpg", og_type="article", extra='<link rel="stylesheet" href="/assets/product-docs-v1.0.css">' if p["slug"] in PROJECT_DOCUMENTS else "") + nav(L, "projects", alt) + body + contact_section(L, path) + footer(L))
 
 
 # ---------------------------------------------------------------- درباره
