@@ -1457,7 +1457,7 @@ PROJECTS = [
   "service": "automation",
   "who": ["h"],
   "year": {"fa": "۱۳۹۸", "en": "2019"},
-  "imgs": [["p-dmd.webp", 1288, 952, "نمای دستگاه", "Powder feeder"]],
+  "imgs": [["p-dmd.webp", 1288, 952, "نمای دستگاه", "Powder feeder"], ["dmd-deposition-v1.0.gif", 636, 288, "جریان پودر در فرایند رسوب‌دهی مستقیم فلز", "Powder flow during direct metal deposition"]],
   "fa": {
    "title": "سامانه‌ی تغذیه‌ی پودر DMD",
    "short": "تغذیه‌کننده‌ی پودر برای لایه‌نشانی مستقیم فلز با لیزر، با کنترل نرخ تغذیه از ۱ تا ۱۰۰ گرم بر دقیقه.",
