@@ -1309,6 +1309,10 @@ WHY = {
 PROJECTS = [
  {
   "slug": "postal-sorting-robots",
+  "loops": [
+   {"file": "sorter-rotation.mp4", "poster": "sorter-rotation.webp", "fa": "نمای چرخشی ربات", "en": "Rotating view"},
+   {"file": "sorter-clean.mp4", "poster": "sorter-clean.webp", "fa": "باز و بسته شدن سینی ربات", "en": "Tilting tray in motion"}
+  ],
   "date": "2020",
   "service": "custom-machines",
   "who": ["h", "a"],
