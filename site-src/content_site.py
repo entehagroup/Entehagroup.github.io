@@ -1451,11 +1451,12 @@ PROJECTS = [
  },
  {
   "slug": "dmd-powder-feeder",
+  "loops": [{"file": "dmd-motion.mp4", "poster": "dmd-motion.webp", "fa": "تنظیم سرعت و عملکرد سامانه‌ی تغذیه‌ی پودر DMD", "en": "Setting the speed and operating the DMD powder feeder"}],
   "date": "2019",
   "service": "automation",
   "who": ["h"],
   "year": {"fa": "۱۳۹۸", "en": "2019"},
-  "imgs": [["p-dmd.webp", 1288, 952, "", ""]],
+  "imgs": [["p-dmd.webp", 1288, 952, "نمای دستگاه", "Powder feeder"]],
   "fa": {
    "title": "سامانه‌ی تغذیه‌ی پودر DMD",
    "short": "تغذیه‌کننده‌ی پودر برای لایه‌نشانی مستقیم فلز با لیزر، با کنترل نرخ تغذیه از ۱ تا ۱۰۰ گرم بر دقیقه.",
