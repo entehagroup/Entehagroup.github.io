@@ -585,21 +585,30 @@ def build_projects_index(L):
 
 def motion_gallery(p, L):
     panels, choices = [], []
-    for clip in p["loops"]:
-        label = esc(clip[L])
+    items = [(True, clip) for clip in p["loops"]]
+    photos = [(False, photo) for photo in p["imgs"]]
+    items = photos + items if p.get("photo_first") else items + photos
+    for is_video, item in items:
         active = not panels
-        attrs = 'autoplay' if active else 'hidden preload="none"'
-        panels.append(f'<video {attrs} muted loop controls playsinline poster="/{clip["poster"]}" src="/{clip["file"]}" aria-label="{label}"></video>')
-        choices.append(f'<button type="button" aria-pressed="{str(active).lower()}" aria-label="{label}">'
-                       f'<img src="/{clip["poster"]}" alt=""><span aria-hidden="true">▶</span></button>')
-    for src, w, h, fa, en in p["imgs"]:
-        label = esc(fa if L == "fa" else en)
-        panels.append(f'<button hidden type="button" class="main" data-full="/{src}" data-alt="{label}" aria-label="{label}">'
-                      f'<img loading="lazy" src="/{src}" width="{w}" height="{h}" alt="{label}"></button>')
-        choices.append(f'<button type="button" aria-pressed="false" aria-label="{label}"><img src="/{thumb(src)}" alt=""></button>')
+        if is_video:
+            label = esc(item[L])
+            attrs = 'autoplay' if active else 'hidden preload="none"'
+            panels.append(f'<video {attrs} muted loop controls playsinline poster="/{item["poster"]}" src="/{item["file"]}" aria-label="{label}"></video>')
+            preview = f'<img src="/{item["poster"]}" alt=""><span aria-hidden="true">▶</span>'
+        else:
+            src, w, h, fa, en = item
+            label = esc(fa if L == "fa" else en)
+            hidden = "" if active else " hidden"
+            loading = "eager" if active else "lazy"
+            panels.append(f'<button{hidden} type="button" class="main" data-full="/{src}" data-alt="{label}" aria-label="{label}">'
+                          f'<img loading="{loading}" src="/{src}" width="{w}" height="{h}" alt="{label}"></button>')
+            preview = f'<img src="/{thumb(src)}" alt="">'
+        if active:
+            caption = label
+        choices.append(f'<button type="button" aria-pressed="{str(active).lower()}" aria-label="{label}">{preview}</button>')
     return (f'<div class="pp-gal motion-gallery" data-project-gallery="{p['slug']}" data-lb><div class="motion-stage">{"".join(panels)}</div>'
             f'<div class="thumbs" role="group" aria-label="{esc(p[L]["title"])}">{"".join(choices)}</div>'
-            f'<div class="cap" aria-live="polite">{esc(p["loops"][0][L])}</div></div>')
+            f'<div class="cap" aria-live="polite">{caption}</div></div>')
 
 
 def build_project(p, i, L):

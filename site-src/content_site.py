@@ -1451,6 +1451,7 @@ PROJECTS = [
  },
  {
   "slug": "dmd-powder-feeder",
+  "photo_first": True,
   "loops": [{"file": "dmd-motion.mp4", "poster": "dmd-motion.webp", "fa": "تنظیم سرعت و عملکرد سامانه‌ی تغذیه‌ی پودر DMD", "en": "Setting the speed and operating the DMD powder feeder"}],
   "date": "2019",
   "service": "automation",
