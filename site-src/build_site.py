@@ -677,6 +677,16 @@ def build_project(p, i, L):
     rows.append((u["service"], f'<a href="{url(svc["slug"], L)}" data-service="{svc["slug"]}" data-place="project">{svc[L]["nav"]}</a>'))
     facts = "".join(f"<tr><th>{a}</th><td>{b}</td></tr>" for a, b in rows)
     vids = ""
+    if p.get("process_videos"):
+        heading = "لایه‌نشانی با لیزر چگونه انجام می‌شود؟" if L == "fa" else "How does laser deposition work?"
+        cards = []
+        for clip in p["process_videos"]:
+            title = esc(clip[L])
+            player = (f'<video controls playsinline preload="none" aria-label="{title}" poster="/{clip["poster"]}">'
+                      f'<source src="/{clip["file"]}" type="video/mp4"></video>')
+            cards.append(f'<article class="m-card"><div class="m-vid">{player}</div><div class="m-bd"><h3>{title}</h3></div></article>')
+        vids = (f'<section id="videos" class="block alt"><div class="wrap"><h2 class="pv-h">{heading}</h2><div class="pv-grid">'
+                + "".join(cards) + "</div></div></section>")
     if p.get("videos"):
         cards = ""
         # Lead with the local-language presentation, preserving the order of the other clips.
