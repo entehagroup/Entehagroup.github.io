@@ -1455,12 +1455,15 @@ PROJECTS = [
   "loops": [{"file": "dmd-motion.mp4", "poster": "dmd-motion.webp", "fa": "تنظیم سرعت و عملکرد سامانه‌ی تغذیه‌ی پودر DMD", "en": "Setting the speed and operating the DMD powder feeder"}],
   "process_videos": [
             {"file": "dmd-process.mp4", "poster": "dmd-process.webp", "fa": "پویانمایی آموزشی مراحل لایه‌نشانی مستقیم فلز با لیزر", "en": "Animation showing how direct metal deposition works"},
-            {"file": "dmd-cladding.mp4", "poster": "dmd-cladding.webp", "fa": "نمونه‌ی آموزشی تعمیر قطعات با روکش‌کاری لیزری از شرکت Laser Cladding Singapore", "en": "Component repair by laser cladding — demonstration by Laser Cladding Singapore"}],
+            {"file": "dmd-cladding-short.mp4", "poster": "dmd-cladding-short.webp", "fa": "نمونه‌ی آموزشی تعمیر قطعات با روکش‌کاری لیزری از شرکت Laser Cladding Singapore", "en": "Component repair by laser cladding — demonstration by Laser Cladding Singapore"}],
   "date": "2019",
   "service": "automation",
   "who": ["h"],
   "year": {"fa": "۱۳۹۸", "en": "2019"},
-  "imgs": [["p-dmd.webp", 1288, 952, "نمای دستگاه", "Powder feeder"], ["dmd-deposition-v1.0.gif", 636, 288, "جریان پودر در فرایند رسوب‌دهی مستقیم فلز", "Powder flow during direct metal deposition"]],
+  "imgs": [["p-dmd.webp", 1288, 952, "نمای دستگاه", "Powder feeder"], ["dmd-deposition-v1.0.gif", 636, 288, "جریان پودر در فرایند رسوب‌دهی مستقیم فلز", "Powder flow during direct metal deposition"],
+         ['p-dmd-assembly.webp', 1080, 1920, 'حسن نصیری خونساری در حال مونتاژ دستگاه تغذیه\u200cی پودر', 'Hassan Nasiri Khonsari assembling the powder feeder'],
+         ['p-dmd-portrait.webp', 1080, 1920, 'حسن نصیری خونساری در کنار دستگاه تغذیه\u200cی پودر DMD', 'Hassan Nasiri Khonsari with the DMD powder feeder'],
+         ['p-dmd-cover.webp', 1440, 1920, 'دستگاه تغذیه\u200cی پودر با کاور محافظ مخصوص', 'Powder feeder with its fitted protective cover']],
   "fa": {
    "title": "سامانه‌ی تغذیه‌ی پودر DMD",
    "short": "تغذیه‌کننده‌ی پودر برای لایه‌نشانی مستقیم فلز با لیزر، با کنترل نرخ تغذیه از ۱ تا ۱۰۰ گرم بر دقیقه.",
