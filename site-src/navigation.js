@@ -29,6 +29,7 @@
   });
   for (const group of groups){
     const toggle = group.querySelector('.nav-expand');
+    group.querySelector("a").addEventListener("focus", () => { if (!mobile.matches) show(group); });
     toggle.addEventListener('click', () => show(group === opened ? null : group));
     group.addEventListener('pointerenter', event => {
       if (!mobile.matches && event.pointerType === 'mouse') show(group);
@@ -52,7 +53,7 @@
   for (const link of current){
     if (link.pathname === location.pathname && !link.hash) link.setAttribute('aria-current','page');
   }
-  nav.addEventListener('keydown', event => {
+  document.addEventListener('keydown', event => {
     if (event.key !== 'Escape') return;
     if (opened){
       opened.querySelector('.nav-expand').focus();

@@ -14,8 +14,6 @@ SECTIONS = (
         ("projects/knee-prosthesis-test-rig", ("دستگاه آزمون پروتز زانو", "Knee prosthesis test rig", "جهاز اختبار مفصل الركبة")),
         ("projects/dmd-powder-feeder", ("دستگاه تغذیه‌ی پودر DMD", "DMD powder feeder", "جهاز تغذية المسحوق DMD")),
         ("products#mobile", ("ربات‌های متحرک", "Mobile robots", "الروبوتات المتحركة")),
-        ("projects/postal-sorting-robots", ("ربات‌های سورتر پستی", "Postal sorting robots", "روبوتات فرز الطرود")),
-        ("projects/karnak", ("ربات کارناک", "Karnak robot", "روبوت كارناك")),
     )),
     ("projects", ("پروژه‌ها", "Projects", "المشاريع"), (
         ("projects/stainless-seal", ("مجموعه‌ی آب‌بند استیل ۳۰۴", "304 stainless sealing assembly", "مجموعة إحكام من الفولاذ 304")),
