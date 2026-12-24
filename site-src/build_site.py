@@ -9,6 +9,7 @@ import datetime, html, json, os, re, shutil, sys
 SRC = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(SRC)
 sys.path.insert(0, SRC)
+from arabic import FEATURES_AR, WORK_AR, PROJECTS_AR, SERVICES_AR, FILMS
 from content_site import *  # noqa
 
 TODAY = datetime.date.today()
@@ -29,7 +30,7 @@ def jalali_year(d): return d.year - 621 if (d.month, d.day) >= (3, 21) else d.ye
 
 # ---------------------------------------------------------------- آدرس‌ها
 def url(page, L, slug=None):
-    pre = "" if L == "en" else "/fa"
+    pre = "" if L == "en" else "/" + L
     if page == "index": return pre + "/"
     if page == "project": return f"{pre}/projects/{slug}.html"
     return f"{pre}/{page}.html"   # services, projects, about، و slug صفحه‌های خدمات
@@ -104,7 +105,7 @@ def org_ref(): return {"@type": "Organization", "@id": ORG_ID, "name": NAME["en"
 
 def website_node():
     return {"@type": "WebSite", "@id": SITE_ID, "url": BASE + "/", "name": NAME["en"], "alternateName": NAME["fa"],
-            "inLanguage": ["en", "fa"], "publisher": {"@id": ORG_ID}}
+            "inLanguage": ["en", "fa", "ar"], "publisher": {"@id": ORG_ID}}
 
 
 def webpage(L, path, name, desc, kind="WebPage", **kw):
@@ -144,11 +145,14 @@ def ga():
 
 
 def head(L, title, desc, path, alt_path, nodes, og_img="/og-image.jpg", og_type="website", extra="", robots="index, follow, max-image-preview:large"):
-    en_p = path if L == "en" else alt_path
-    fa_p = alt_path if L == "en" else path
+    en_p = re.sub(r"^/(fa|ar)/", "/", path)
+    fa_p = "/fa" + en_p
+    ar_link = '' if path == "/404.html" else f'<link rel="alternate" hreflang="ar" href="{BASE}/ar{en_p}">'
+    locales = {"ar":"ar_IQ", "fa":"fa_IR", "en":"en_US"}
+    alternates = "\n".join(f'<meta property="og:locale:alternate" content="{code}">' for lang,code in locales.items() if lang != L)
     v = TODAY.strftime("%Y%m%d")
     return f"""<!DOCTYPE html>
-<html lang="{L}" dir="{'rtl' if L == 'fa' else 'ltr'}">
+<html lang="{L}" dir="{'ltr' if L == 'en' else 'rtl'}">
 <head>
 <meta charset="UTF-8">{ga()}
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -159,6 +163,7 @@ def head(L, title, desc, path, alt_path, nodes, og_img="/og-image.jpg", og_type=
 <link rel="canonical" href="{absu(path)}">
 <link rel="alternate" hreflang="en" href="{absu(en_p)}">
 <link rel="alternate" hreflang="fa" href="{absu(fa_p)}">
+{ar_link}
 <link rel="alternate" hreflang="x-default" href="{absu(en_p)}">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="icon" href="/favicon.ico" sizes="any">
@@ -169,8 +174,8 @@ def head(L, title, desc, path, alt_path, nodes, og_img="/og-image.jpg", og_type=
 <meta property="og:title" content="{esc(title)}">
 <meta property="og:description" content="{esc(desc)}">
 <meta property="og:url" content="{absu(path)}">
-<meta property="og:locale" content="{'fa_IR' if L == 'fa' else 'en_US'}">
-<meta property="og:locale:alternate" content="{'en_US' if L == 'fa' else 'fa_IR'}">
+<meta property="og:locale" content="{locales[L]}">
+{alternates}
 <meta property="og:image" content="{BASE}{og_img}">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -183,7 +188,7 @@ def head(L, title, desc, path, alt_path, nodes, og_img="/og-image.jpg", og_type=
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v={v}">
+<link rel="stylesheet" href="/assets/site.css?v={v}-tri">
 </head>
 <body>
 """
@@ -192,12 +197,14 @@ def head(L, title, desc, path, alt_path, nodes, og_img="/og-image.jpg", og_type=
 def nav(L, active, alt_path):
     u = UI[L]
     links = "".join(f'<a href="{url(p, L)}"{" class=\"active\" aria-current=\"page\"" if p == active else ""}>{t}</a>' for p, t in u["nav"])
-    other = OTHER[L]
+    en_path = re.sub(r"^/(ar|fa)/", "/", alt_path)
+    langs = "".join(f'<a class="lang" href="{prefix}{en_path}" hreflang="{lang}" lang="{lang}">{label}</a>'
+                    for lang, prefix, label in [("ar","/ar","العربية"),("fa","/fa","فارسی"),("en","","EN")] if lang != L)
     return f"""<nav><div class="wrap">
   <a href="{url("index", L)}" class="brand"><img class="mk" src="/logo-96.webp" width="34" height="34" alt="{esc(u["logo_alt"])}">{NAME[L]}</a>
   <div class="menu">{links}<a href="#contact" class="nav-cta">{u["contact"]}</a></div>
   <div class="tools">
-    <a class="lang" href="{alt_path}" hreflang="{other}" lang="{other}">{svg(ICON["globe"], 15)}{u["lang_label"]}</a>
+    {langs}
     <a href="tel:{PHONE}" class="nav-phone" aria-label="{u["call"]}">{svg(ICON["phone"], 17)}</a>
   </div>
 </div></nav>
@@ -217,6 +224,10 @@ def quote_email(L, source):
     if source in (url(SUBCONTRACT, L), url("parts-manufacturing", L)):
         fields = (["نام شرکت و تلفن", "محدوده‌ی کار و اقلام تأمینی کارفرما", "وضعیت نقشه‌ها", "تعداد نمونه و تیراژ هر سری", "آزمون و معیار پذیرش", "شهر و موعد تحویل"] if L == "fa" else
                   ["Company and phone", "Scope and customer-supplied items", "Drawing status", "Prototype and batch quantities", "Tests and acceptance criteria", "Delivery city and deadline"])
+    if L == "ar":
+        subject = "طلب عرض سعر"
+        fields = ["الشركة ورقم الهاتف", "وصف المشروع", "المادة والكمية", "مدينة التسليم والموعد", "شروط الاستلام"]
+        label = "إرسال المخططات بالبريد الإلكتروني"
     body = "\r\n".join(field + ": " for field in fields) + "\r\n\r\n" + absu(source)
     return f'<a class="btn btn-gold" href="mailto:{EMAIL}?subject={quote(subject)}&amp;body={quote(body)}">{label}</a>'
 
@@ -224,16 +235,18 @@ def quote_email(L, source):
 def package_form(L):
     labels = (["نام شرکت", "تلفن تماس", "تعداد نمونه و تیراژ هر سری", "شهر و موعد تحویل"] if L == "fa" else
               ["Company", "Phone", "Prototype and batch quantities", "Delivery city and deadline"])
+    if L == "ar":
+        labels = ["اسم الشركة", "رقم الهاتف", "الكمية المطلوبة", "مدينة التسليم والموعد"]
     fields = [f'<input type="{kind}" name="{key}" aria-label="{label}" placeholder="{label}">'
               for (key, kind), label in zip([("company", "text"), ("phone", "tel"), ("quantity", "text"), ("delivery", "text")], labels)]
     return "".join('<div class="cf-row">' + "".join(fields[i:i+2]) + '</div>' for i in (0, 2))
 
 
 def work_samples(L):
-    d = PACKAGE[L]
+    d = {"work":"نماذج من أعمال التصنيع والتجميع","caption":"أعمال الفريق والورش المتعاونة"} if L == "ar" else PACKAGE[L]
     cards = []
     for stem, fa, en in WORK_SAMPLES:
-        title, text = fa if L == "fa" else en
+        title, text = WORK_AR[stem] if L == "ar" else fa if L == "fa" else en
         cards.append(f"""<article class="sv-pj">
           <button type="button" style="border:0;padding:0;cursor:zoom-in" data-full="/{stem}.webp" data-alt="{title}">
             <img src="/{stem}.webp" loading="lazy" alt="{title}"></button>
@@ -275,12 +288,12 @@ def contact_section(L, source, brief=""):
     c = CONTACT[L]
     ext = ' target="_blank" rel="noopener"'
     brief_html = f"\n  <p>{esc(brief)}</p>" if brief else ""
-    fields = package_form(L) if source in (url(SUBCONTRACT, L), url("parts-manufacturing", L)) else ""
+    fields = package_form(L) if L == "ar" or source in (url(SUBCONTRACT, L), url("parts-manufacturing", L)) else ""
     return f"""<section class="block contact" id="contact"><div class="wrap">
   <h2 class="reveal">{c["h"]}</h2>
   <p class="reveal">{c["p"]}</p>{brief_html}
   <p>{quote_email(L, source)}<br><span dir="ltr">{EMAIL}</span><br>
-    {"فایل‌ها را در برنامه‌ی ایمیل پیوست کنید. فرم زیر برای پیام متنی است." if L == "fa" else "Attach files in your email app. Use the form below for text only."}</p>
+    {"أرفق الملفات برسالة البريد الإلكتروني. النموذج أدناه للنص فقط." if L == "ar" else "فایل‌ها را در برنامه‌ی ایمیل پیوست کنید. فرم زیر برای پیام متنی است." if L == "fa" else "Attach files in your email app. Use the form below for text only."}</p>
   <form class="cform reveal" id="contactForm" action="{FORMSPREE}" method="POST">
     <input type="hidden" name="_subject" value="Enteha Group website — new message">
     <input type="hidden" name="source" value="{absu(source)}">
@@ -313,7 +326,7 @@ def footer(L):
   © {yr} {NAME[L]} — {u["rights"]}
 </footer>
 <a href="tel:{PHONE}" class="fab-phone" aria-label="{u["call"]}">{svg(ICON["phone"], 23)}</a>
-<script src="/assets/site.js?v={TODAY.strftime('%Y%m%d')}-rfq1" defer></script>
+<script src="/assets/site.js?v={TODAY.strftime('%Y%m%d')}-tri" defer></script>
 </body>
 </html>
 """
@@ -364,15 +377,28 @@ def project_row(p, i, L, place):
 
 
 def service_card(s, L, place):
-    d, u = s[L], UI[L]
-    lis = "".join(f"<li>{x}</li>" for x in d["card_list"])
-    exs = "".join(f'<a class="exb" href="{url("project", L, sl)}" data-project="{sl}" data-place="service-card">{PROJ[sl][L]["title"]}</a>' for sl in s["examples"])
-    return (f'<div class="svc reveal"><div class="ico">{SVC_ICONS[s["slug"]]}</div>'
-            f'<h3><a href="{url(s["slug"], L)}" data-service="{s["slug"]}" data-place="{place}">{d["card_h"]}</a></h3>'
-            f'<p class="sd">{d["card_p"]}</p><ul>{lis}</ul>'
-            f'<div class="exs"><span class="exl">{u["examples"]}</span>{exs}</div>'
-            f'<div class="svc-links"><a class="svc-more" href="{url(s["slug"], L)}" data-service="{s["slug"]}" data-place="{place}">{u["details"]}</a>'
-            f'<a class="svc-cta" href="#contact">{u["quote"]}</a></div></div>')
+    slug = s["slug"]
+    title, summary = {
+        "parts-manufacturing": {"fa": ("ساخت و مونتاژ طبق نقشه","از تأمین قطعه تا تحویل مجموعه‌ی مونتاژشده و آزموده."), "en": ("Build-to-print assembly","From sourcing parts to delivering a tested assembly.")},
+        "custom-machines": {"fa": ("ماشین‌آلات و ربات‌های سفارشی","طراحی و ساخت دستگاه متناسب با فرایند تولید شما."), "en": ("Custom machines and robots","Machines designed and built for your production process.")},
+        "automation": {"fa": ("اتوماسیون خط تولید","کنترل حرکت و خودکارسازی خط با سنسور، PLC و HMI."), "en": ("Production line automation","Motion control, sensors, PLC programming and operator panels.")}
+    }[slug].get(L, SERVICES_AR[slug][:2])
+    action = {"fa":"جزئیات و نمونه‌کارها ←","en":"Explore projects →","ar":"التفاصيل والمشاريع ←"}[L]
+    return f"""<a class="visual-service" href="{url(slug,L)}" data-service="{slug}" data-place="{place}">
+      <img src="/assets/{slug}.webp" width="960" height="540" alt="" loading="lazy">
+      <h3>{title}</h3><p>{summary}</p><span>{action}</span></a>"""
+
+
+def project_strip(L, cards):
+    title, back, forward = {"fa":("پروژه‌های مرتبط","قبلی","بعدی"), "ar":("مشاريع ذات صلة","السابق","التالي"),
+                            "en":("Related projects","Previous","Next")}[L]
+    arrow = "→" if L == "en" else "←"
+    return f"""<section class="block alt svp"><div class="wrap">
+      <div class="strip-head"><h2 class="sv-h">{title}</h2>
+      <button type="button" aria-label="{back}" data-step="-1">{"←" if L == "en" else "→"}</button>
+      <button type="button" aria-label="{forward}" data-step="1">{arrow}</button></div>
+      <div class="project-strip" role="region" aria-label="{title}" tabindex="0">{cards}</div>
+      {more(L, url("projects", L), "كل المشاريع" if L=="ar" else UI[L]["all_projects"])}</div></section>"""
 
 
 def member_card(k, L):
@@ -438,18 +464,18 @@ def write(path, content, sitemap=True):
 
 # ---------------------------------------------------------------- صفحه‌ی اصلی
 def featured_project(item, L):
-    title, summary = item[L]
     slug, clip = item["slug"], item["clip"]
+    title, summary = (PROJECTS_AR[slug][0], FEATURES_AR[slug]) if L == "ar" else item[L]
     return f"""
   <article class="feature-card">
     <video muted loop playsinline controls preload="none" poster="/{clip}.webp" src="/{clip}.mp4" aria-label="{esc(title)}"></video>
     <div class="feature-copy">
-      <span>{"پروژه‌ی منتخب" if L == "fa" else "Featured project"}</span>
+      <span>{"مشروع مختار" if L=="ar" else "پروژه‌ی منتخب" if L == "fa" else "Featured project"}</span>
       <h2>{title}</h2>
       <p>{summary}</p>
       <a class="btn btn-gold" data-project="{slug}" data-place="banner" href="{url('project', L, slug)}">
-        {"مشاهده‌ی جزئیات پروژه" if L == "fa" else "View project details"}
-        <span aria-hidden="true">{"←" if L == "fa" else "→"}</span>
+        {"تفاصيل المشروع" if L=="ar" else "مشاهده‌ی جزئیات پروژه" if L == "fa" else "View project details"}
+        <span aria-hidden="true">{"→" if L == "en" else "←"}</span>
       </a>
     </div>
   </article>"""
@@ -621,12 +647,8 @@ def build_service(s, L):
   <h2 class="sv-h">{u["process"]}</h2>
   <ol class="sv-steps">{steps}</ol>
 </div></section>
-<section class="block alt"><div class="wrap">
-  <h2 class="sv-h">{u["work"]}</h2>
-  <div class="sv-pjs">{pjs}</div>
+{project_strip(L, pjs)}
 {more(L, url("projects", L) + "#workshop", PACKAGE[L]["work"]) if slug == "parts-manufacturing" else ""}
-  {more(L, url("projects", L), u["all_projects"])}
-</div></section>
 <section class="block"><div class="wrap sv-two">
   <div><h2 class="sv-h">{u["why"]}</h2><ul class="why-list">{why}</ul></div>
   <div><h2 class="sv-h">{u["industries"]}</h2><ul class="inds">{inds}</ul>
@@ -911,10 +933,11 @@ def build_extras():
     # sitemap
     rows = []
     for pth in PAGES:
-        if pth.startswith("/fa/"): fa_p, en_p = pth, (pth[3:] or "/")
-        else: en_p, fa_p = pth, "/fa" + pth
+        en_p = re.sub(r"^/(fa|ar)/", "/", pth)
+        fa_p = "/fa" + en_p
         rows.append(f'  <url><loc>{absu(pth)}</loc>\n'
                     f'    <xhtml:link rel="alternate" hreflang="en" href="{absu(en_p)}"/><xhtml:link rel="alternate" hreflang="fa" href="{absu(fa_p)}"/>'
+                    f'<xhtml:link rel="alternate" hreflang="ar" href="{BASE}/ar{en_p}"/>'
                     f'<xhtml:link rel="alternate" hreflang="x-default" href="{absu(en_p)}"/></url>')
     for f in RESUME.values():
         rows.append(f"  <url><loc>{BASE}/{f}</loc></url>")
@@ -960,6 +983,7 @@ def build_extras():
            "## Contact", "", f"- Phone: {PHONE_TXT['en']}", f"- Email: {EMAIL}", f"- Instagram: {INSTAGRAM}",
            f"- Contact form: {absu(url('index', E))}#contact", "", "## Optional", "",
            f"- [Company resume (English, PDF)]({BASE}/{RESUME['en']})", f"- [رزومه‌ی گروه (فارسی، PDF)]({BASE}/{RESUME['fa']})", ""]
+    L_ += ["## العربية", ""] + [f"- [{label}]({absu(url(slug,'ar'))})" for slug,label in [("index",NAME["ar"]),*UI["ar"]["nav"],(SUBCONTRACT,"المقاولات الميكانيكية")]+[(s["slug"],s["ar"]["nav"]) for s in SERVICES]]
     open(os.path.join(ROOT, "llms.txt"), "w", encoding="utf-8").write("\n".join(L_))
 
 
@@ -993,7 +1017,7 @@ def check():
     for pth in PAGES + ["/404.html"]:
         s = open(out_path(pth), encoding="utf-8").read()
         for ch, n in bad.items():
-            if ch in s: problems.append(f"{pth}: forbidden character {n}")
+            if not pth.startswith("/ar/") and ch in s.replace(">العربية</a>", "</a>"): problems.append(f"{pth}: forbidden character {n}")
         for ref in re.findall(r'(?:src|href|data-full|poster|srcset)="(/[^"#?\s]*)', s):
             if ref.endswith("/") or ref.startswith("//"): continue
             if not os.path.exists(os.path.join(ROOT, ref.lstrip("/"))): problems.append(f"{pth}: missing file {ref}")
@@ -1007,6 +1031,103 @@ def check():
         print("\n".join(problems)); sys.exit(1)
 
 
+def ar_project_card(slug):
+    title, summary, _ = PROJECTS_AR[slug]
+    img = PROJ[slug]["imgs"][0][0]
+    return (f'<a class="sv-pj" href="{url("project","ar",slug)}" data-project="{slug}">'
+            f'<img src="/{img}" loading="lazy" alt=""><div><h3>{title}</h3><p>{summary}</p></div></a>')
+
+
+def ar_page(key, title, lead, body, parent=None, image="/og-image.jpg"):
+    path = url("project","ar",key) if key in PROJ else url(key,"ar")
+    en = path[3:]
+    crumbs = [("الرئيسية","/ar/")]
+    if parent:
+        crumbs.append(("المشاريع" if parent == "projects" else "الخدمات",url(parent,"ar")))
+    if key != "index":
+        crumbs.append((title,path))
+    seo = title + " | " + NAME["ar"]
+    org = org_ref()
+    if key == "index":
+        org.update(alternateName=NAME["ar"], description=lead, email=EMAIL, telephone=PHONE,
+                   logo=BASE+"/logo.png", sameAs=[INSTAGRAM])
+    nodes = [org, website_node(), breadcrumbs(path,crumbs)]
+    page = webpage("ar",path,seo,lead,about={"@id":ORG_ID})
+    if key in SVC or key == SUBCONTRACT:
+        service_id = absu(path)+"#service"
+        nodes.append({"@type":"Service","@id":service_id,"name":title,"description":lead,
+                      "provider":{"@id":ORG_ID},"url":absu(path)})
+        page["mainEntity"] = {"@id":service_id}
+    if key in PROJ:
+        page["mainEntity"] = {"@type":"CreativeWork","name":title,"description":lead,
+                              "image":BASE+"/"+PROJ[key]["imgs"][0][0],"inLanguage":"ar"}
+    nodes.append(page)
+    btns = '<div class="btns"><a class="btn btn-gold" href="#contact">اطلب عرض سعر</a>'
+    if key == "index":
+        btns += '<a class="btn btn-ghost" href="/ar/mechanical-subcontracting.html">تعهيد الأعمال الميكانيكية</a>'
+    intro = page_hero("ar", NAME["ar"], title, [lead], crumbs=crumbs[:-1], btns=btns+"</div>")
+    write(path, head("ar",seo,lead,path,en,nodes,og_img=image) + nav("ar",parent or key,en)
+          + intro + body + contact_section("ar",path) + footer("ar"))
+
+
+def ar_section(title, rows):
+    items = "".join(f'<li><h3>{t}</h3><p>{p}</p></li>' for t,p in rows)
+    return f'<section class="block svp"><div class="wrap"><h2 class="sv-h">{title}</h2><ul class="sv-what">{items}</ul></div></section>'
+
+
+def build_arabic():
+    cards = "".join(service_card(s,"ar","services") for s in SERVICES)
+    grid = f'<section class="block"><div class="wrap">{head_block("خدماتنا","ما الذي تحتاج إلى تصنيعه؟")}<div class="svc-grid">{cards}</div></div></section>'
+    package = more("ar",url(SUBCONTRACT,"ar"),"تعهيد التصنيع والتجميع لمقاول فرعي")
+    featured = "".join(ar_project_card(k) for k in ("postal-sorting-robots","rail-guided-test-platform","dmd-powder-feeder","industrial-3d-printers"))
+    iraq = ar_section("كيف تطلب عرض سعر من العراق؟", [
+        ("أرسل المخططات والكمية","أرسل ملفات PDF أو STEP بالبريد الإلكتروني. إذا لم تتوفر الرسومات، أرسل صورة مع الأبعاد الأساسية ووظيفة القطعة."),
+        ("حدّد مكان التسليم","اذكر المدينة في العراق وموعد الحاجة إلى القطع. نراجع معك طريقة التسليم والتغليف وتكلفة النقل قبل الاتفاق."),
+        ("اتفق على الفحص","حدّد الأبعاد الحرجة وطريقة اختبار التشغيل والمستندات التي تحتاج إليها عند الاستلام."),
+        ("راجع نطاق العرض","نحدد ما يشمله السعر من مواد وتصنيع وتجميع. نتفق على أي أعمال تصميم أو تركيب بشكل منفصل.")])
+    demos = '<div class="wrap feature-pair">' + "".join(featured_project(item, "ar") for item in HOME_FEATURES) + "</div>"
+    ar_page("index","تصنيع وتجميع المعدات الصناعية حسب الطلب",
+            "ننفذ مشاريع التصنيع الميكانيكي في طهران وأصفهان ونستقبل طلبات الشركات في العراق. نتولى شراء المواد وإدارة الورش وتجميع المعدات واختبارها وفق مخططاتك.",
+            grid+demos+iraq)
+    ar_page("services","خدمات التصنيع والهندسة","اختر التصنيع وفق رسومات جاهزة أو تصميم آلة جديدة أو أتمتة خط قائم.",grid+package+iraq)
+    for s in SERVICES:
+        slug = s["slug"]
+        title, lead, rows, brief = SERVICES_AR[slug]
+        related = "".join(ar_project_card(r[0]) for r in s["en"]["projects"])
+        ar_page(slug,title,lead,ar_section("نطاق العمل",rows)+package+project_strip("ar",related)
+                +f'<section class="block"><div class="wrap"><h2>ما المعلومات المطلوبة للتسعير؟</h2><p>{brief}</p></div></section>',
+                "services",f"/og/service-{slug}.jpg")
+    ar_page(SUBCONTRACT,"مقاول فرعي للتصنيع والتجميع الميكانيكي","سلّمنا جزءاً محدداً من المشروع بعقد واحد. ننسق الخراطة والقص واللحام والفحص حتى تستلم مجموعة جاهزة للدمج في نظامك.",
+            ar_section("لمن تناسب هذه الخدمة؟",[
+            ("المقاولون الرئيسيون","حددوا نطاق المجموعة الفرعية على الرسومات وأرسلوا قائمة المواد ومواصفات الاستلام. نتابع التوريد والتصنيع بين الورش."),
+            ("شركات الكهرباء والتحكم","نصنع الهياكل وقواعد التثبيت والأغلفة وفق أبعاد الأجهزة ومسارات الكابلات والمساحة المطلوبة للصيانة."),
+            ("أقسام المشتريات","يمكن جمع التوريد والتجميع والاختبار في عرض واحد يبيّن حدود مسؤولية كل طرف."),
+            ("المصانع","للطلبات المتكررة نتفق على اعتماد أول قطعة ثم طريقة الفحص ومواعيد تسليم كل دفعة.")])+project_strip("ar",featured)+iraq,"services")
+    team = "".join(f'<article class="member"><img class="ph" src="/{PEOPLE[k]["por"]}" alt="" width="124" height="124"><h3>{name}</h3><p>{role}</p></article>'
+                   for k,name,role in [("h","حسن نصيري خونساري","الإدارة الفنية والتصميم"),("a","علي رضا بيرحاجي","التصنيع وضبط الجودة"),("m","سيد مصطفى بني هاشمي","إدارة المشاريع والبحث والتطوير")])
+    ar_page("about","فريق انتها الهندسي","يقود الفريق ثلاثة مهندسين ميكانيكيين يعملون مع شبكة من الورش المتخصصة في طهران وأصفهان. نختار الورشة حسب متطلبات كل عملية ونتابع الجودة حتى التجميع النهائي.",
+            f'<section class="block"><div class="wrap t-grid">{team}</div></section>'+project_strip("ar",featured))
+    catalogue = "".join(ar_project_card(k) for k in PROJECTS_AR)
+    ar_page("projects","مشاريع الفريق","تعرّف على أمثلة من الروبوتات الصناعية ومعدات الاختبار والتصنيع حسب المخططات.",
+            f'<section class="block svp"><div class="wrap sv-pjs">{catalogue}</div></section>'+work_samples("ar")+package)
+    for slug,(title,summary,detail) in PROJECTS_AR.items():
+        p = PROJ[slug]
+        gallery_data = dict(p, ar={"title":title}, loops=[dict(v,ar=title+" · "+str(i+1)) for i,v in enumerate(p.get("loops",[]))],
+                            imgs=[(*im[:4],title+" · "+str(i+1)) for i,im in enumerate(p["imgs"])])
+        gallery = motion_gallery(gallery_data,"ar")
+        body = f'<section class="block"><div class="wrap pp">{gallery}<div><h2>تفاصيل المشروع</h2><p>{detail}</p>'
+        body += more("ar",url(p["service"],"ar"),SERVICES_AR[p["service"]][0])+"</div></div></section>"
+        if slug in PROJECT_DOCUMENTS:
+            body += more("ar","/downloads/"+PROJECT_DOCUMENTS[slug]["files"]["en"],"كتالوج الجهاز بالإنجليزية (PDF)")
+        videos = p.get("videos",[]) + p.get("process_videos",[])
+        if videos:
+            body += '<section class="block alt"><div class="wrap"><h2>فيديوهات توضيحية</h2><div class="pv-grid">'
+            for v in videos:
+                body += f'<div><video style="width:100%;max-height:440px" controls playsinline preload="none" data-id="{slug}" poster="/{v["poster"]}" src="/{v["file"]}"></video><h3>{FILMS[v["file"]]}</h3></div>'
+            body += '</div></div></section>'
+        ar_page(slug,title,summary,body,"projects",f"/og/{slug}.jpg")
+
+
 if __name__ == "__main__":
     os.makedirs(os.path.join(ROOT, "assets"), exist_ok=True)
     shutil.copy(os.path.join(SRC, "site.css"), os.path.join(ROOT, "assets", "site.css"))
@@ -1017,6 +1138,7 @@ if __name__ == "__main__":
         build_package(L)
         for s in SERVICES: build_service(s, L)
         for i, p in enumerate(PROJECTS): build_project(p, i, L)
+    build_arabic()
     build_extras()
     check()
     print(f"built {len(PAGES)} pages")

@@ -70,3 +70,14 @@
 
 - [Company resume (English, PDF)](https://entehagroup.github.io/enteha-resume-en-v1.4.pdf)
 - [رزومه‌ی گروه (فارسی، PDF)](https://entehagroup.github.io/enteha-resume-fa-v1.4.pdf)
+
+## العربية
+
+- [مجموعة انتها الهندسية](https://entehagroup.github.io/ar/)
+- [الخدمات](https://entehagroup.github.io/ar/services.html)
+- [المشاريع](https://entehagroup.github.io/ar/projects.html)
+- [فريقنا](https://entehagroup.github.io/ar/about.html)
+- [المقاولات الميكانيكية](https://entehagroup.github.io/ar/mechanical-subcontracting.html)
+- [التصنيع والتجميع حسب المخططات](https://entehagroup.github.io/ar/parts-manufacturing.html)
+- [تصميم الآلات والروبوتات حسب الطلب](https://entehagroup.github.io/ar/custom-machines.html)
+- [أتمتة خطوط الإنتاج](https://entehagroup.github.io/ar/automation.html)

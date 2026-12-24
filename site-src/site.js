@@ -1,14 +1,16 @@
 /* رفتارهای مشترک همه‌ی صفحه‌های سایت انتها. محتوای صفحه در HTML ساخته شده است؛
    این فایل فقط نمایش تدریجی، گالری، فرم تماس و آمار را اضافه می‌کند. */
 (function(){
-  var L = document.documentElement.lang === 'fa' ? 'fa' : 'en';
+  var L = document.documentElement.lang;
   var T = {
+    ar: {close:'إغلاق', prev:'السابق', next:'التالي', send:'إرسال الطلب', sending:'جارٍ الإرسال…',
+         ok:'تم إرسال طلبك. سنتواصل معك قريباً.', err:'تعذر الإرسال. حاول مجدداً أو راسلنا بالبريد الإلكتروني.', net:'يرجى التحقق من الاتصال بالإنترنت.'},
     fa: {close:'بستن', prev:'قبلی', next:'بعدی', send:'ارسال پیام', sending:'در حال ارسال…',
          ok:'پیام شما ارسال شد. به‌زودی پاسخ می‌دهیم.', err:'ارسال انجام نشد. لطفاً دوباره تلاش کنید یا از ایمیل استفاده کنید.', net:'ارسال انجام نشد. اتصال اینترنت را بررسی کنید.'},
     en: {close:'Close', prev:'Previous', next:'Next', send:'Send message', sending:'Sending…',
          ok:"Your message has been sent. We'll get back to you soon.", err:'Sending failed. Please try again or use email.', net:'Sending failed. Please check your connection.'}
   }[L];
-  function fmt(n){ return L === 'en' ? String(n) : String(n).replace(/\d/g, function(d){ return '۰۱۲۳۴۵۶۷۸۹'[d]; }); }
+  function fmt(n){ return L === 'en' ? String(n) : String(n).replace(/\d/g, function(d){ return (L === 'ar' ? '٠١٢٣٤٥٦٧٨٩' : '۰۱۲۳۴۵۶۷۸۹')[d]; }); }
 
   /* آمار کلیک‌ها با شناسه‌ی ثابت انگلیسی (slug) در label.
      دانلود فایل‌ها و لینک‌های بیرونی را «Enhanced measurement» خود گوگل ثبت می‌کند. */
@@ -20,7 +22,7 @@
     var svc = a.closest('[data-service]');
     if(svc){ track('service_click', {label: svc.getAttribute('data-service'), place: svc.getAttribute('data-place') || 'page'}); return; }
     var href = a.getAttribute('href') || '';
-    if(a.classList.contains('lang')) track('lang_switch', {label: L === 'fa' ? 'en' : 'fa'});
+    if(a.classList.contains('lang')) track('lang_switch', {label: a.hreflang});
     else if(href.indexOf('tel:') === 0) track('contact_click', {label: 'phone'});
     else if(href.indexOf('mailto:') === 0){
       track('contact_click', {label: 'email'});
@@ -126,7 +128,7 @@ document.querySelectorAll('.feature-card video').forEach(function(video){
   }
   function sync(){
     toggle.classList.toggle('paused', video.paused);
-    toggle.setAttribute('aria-label', (video.paused ? (fa ? 'پخش' : 'Play') : (fa ? 'مکث' : 'Pause')) + ' · ' + video.getAttribute('aria-label'));
+    toggle.setAttribute('aria-label', (video.paused ? (fa ? 'پخش' : document.documentElement.lang === 'ar' ? 'تشغيل' : 'Play') : (fa ? 'مکث' : document.documentElement.lang === 'ar' ? 'إيقاف مؤقت' : 'Pause')) + ' · ' + video.getAttribute('aria-label'));
   }
   toggle.onclick = function(){
     resume = video.paused;
@@ -187,7 +189,7 @@ document.querySelectorAll('.motion-stage video').forEach(function(video){
   toggle.className = 'loop-toggle';
   function sync(){
     toggle.classList.toggle('is-paused', video.paused);
-    toggle.setAttribute('aria-label', video.paused ? (fa ? 'پخش' : 'Play') : (fa ? 'مکث' : 'Pause'));
+    toggle.setAttribute('aria-label', video.paused ? (fa ? 'پخش' : document.documentElement.lang === 'ar' ? 'تشغيل' : 'Play') : (fa ? 'مکث' : document.documentElement.lang === 'ar' ? 'إيقاف مؤقت' : 'Pause'));
   }
   toggle.onclick = function(){
     if (video.paused) video.play().catch(function(){ video.controls = true; toggle.hidden = true; });
@@ -201,4 +203,15 @@ document.querySelectorAll('.motion-stage video').forEach(function(video){
   new MutationObserver(update).observe(video, {attributes:true, attributeFilter:['hidden']});
   sync();
   update();
+});
+
+document.querySelectorAll('.strip-head').forEach(function(header){
+  var strip = header.nextElementSibling;
+  header.querySelectorAll('button').forEach(function(button){
+    button.addEventListener('click',function(){
+      var direction = getComputedStyle(strip).direction === 'rtl' ? -1 : 1;
+      var step = strip.firstElementChild.getBoundingClientRect().width + parseFloat(getComputedStyle(strip).columnGap);
+      strip.scrollBy({left: direction * Number(button.dataset.step) * step, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
+    });
+  });
 });
