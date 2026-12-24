@@ -508,3 +508,21 @@ html[lang=ar] .pp>*{min-width:0}
  .service-context{grid-template-columns:1fr;gap:12px}
 }
 .hero-visual [data-project-gallery="dmd-powder-feeder"] .thumbs{grid-template-columns:repeat(6,minmax(0,1fr))}
+
+.case-wrap{max-width:1220px}
+.case-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.case-grid.cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.case-title{text-align:center;font-size:clamp(26px,3vw,36px);line-height:1.4;margin-bottom:28px}
+.case-intro{max-width:740px;margin:0 auto 28px;color:var(--muted)}
+.case-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;transition:border-color .2s,box-shadow .2s}
+.case-card:hover,.case-card:focus-visible{border-color:var(--accent);box-shadow:0 12px 24px #25150812}
+.case-card img{display:block;width:100%;height:auto;aspect-ratio:1.42;object-fit:contain;border-bottom:1px solid var(--line)}
+.case-card:is([data-project="mechanism-frame-st37"],[data-project="rail-guided-test-platform"],[data-project="stainless-seal"]) img{object-fit:cover}
+.case-card h3{margin:19px 20px 8px;font-size:19px;line-height:1.5}
+.case-card p{margin:0 20px 18px;font-size:14.5px;color:var(--muted)}
+.case-card span{margin:auto 20px 18px;color:var(--accent-d);font-weight:700;font-size:14px}
+.case-more summary{cursor:pointer;width:fit-content;margin:30px auto;padding:10px 24px;color:var(--accent-d);font-weight:700;border-radius:12px;border:1px solid var(--accent)}
+.case-wrap .center{margin-top:30px}
+#equipment,#mobile,#more,#cooperation,#process,#workshop{scroll-margin-top:125px}
+@media(max-width:900px){.case-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:630px){.case-grid,.case-grid.cols-2{grid-template-columns:minmax(0,1fr)}}

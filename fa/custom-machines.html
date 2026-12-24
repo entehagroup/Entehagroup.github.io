@@ -44,12 +44,35 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=20261224-hero1">
+<link rel="stylesheet" href="/assets/site.css?v=20261224-catalog1">
 </head>
 <body>
 <nav><div class="wrap">
   <a href="/fa/" class="brand"><img class="mk" src="/logo-96.webp" width="34" height="34" alt="لوگوی گروه فنی مهندسی انتها">گروه فنی مهندسی انتها</a>
-  <div class="menu"><a href="/fa/services.html" class="active" aria-current="page">خدمات</a><a href="/fa/projects.html">نمونه‌کارها</a><a href="/fa/about.html">درباره و تیم</a><a href="#contact" class="nav-cta">تماس</a></div>
+  <button type="button" class="nav-burger" aria-controls="main-menu" aria-expanded="false" aria-label="منو">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <div class="menu" id="main-menu"><div class="nav-group">
+          <a href="/fa/services.html" class="active">خدمات و همکاری</a>
+          <button type="button" class="nav-expand" aria-label="زیرمنوی خدمات و همکاری" aria-expanded="false" aria-controls="sub-services"></button>
+          <div class="nav-sub" id="sub-services" hidden><a href="/fa/services.html">همه‌ی خدمات</a><a href="/fa/parts-manufacturing.html">ساخت و مونتاژ طبق نقشه</a><a href="/fa/mechanical-subcontracting.html">پیمانکاری فرعی مکانیک</a><a href="/fa/custom-machines.html">ماشین‌آلات و ربات‌های سفارشی</a><a href="/fa/automation.html">اتوماسیون خط تولید</a><a href="/fa/guide.html#cooperation">شیوه‌های همکاری</a></div>
+        </div><div class="nav-group">
+          <a href="/fa/products.html">محصولات</a>
+          <button type="button" class="nav-expand" aria-label="زیرمنوی محصولات" aria-expanded="false" aria-controls="sub-products"></button>
+          <div class="nav-sub" id="sub-products" hidden><a href="/fa/products.html">همه‌ی محصولات</a><a href="/fa/projects/knee-prosthesis-test-rig.html">دستگاه آزمون پروتز زانو</a><a href="/fa/projects/dmd-powder-feeder.html">دستگاه تغذیه‌ی پودر DMD</a><a href="/fa/products.html#mobile">ربات‌های متحرک</a><a href="/fa/projects/postal-sorting-robots.html">ربات‌های سورتر پستی</a><a href="/fa/projects/karnak.html">ربات کارناک</a></div>
+        </div><div class="nav-group">
+          <a href="/fa/projects.html">پروژه‌ها</a>
+          <button type="button" class="nav-expand" aria-label="زیرمنوی پروژه‌ها" aria-expanded="false" aria-controls="sub-projects"></button>
+          <div class="nav-sub" id="sub-projects" hidden><a href="/fa/projects.html">همه‌ی پروژه‌ها</a><a href="/fa/projects/stainless-seal.html">مجموعه‌ی آب‌بند استیل ۳۰۴</a><a href="/fa/projects/mechanism-frame-st37.html">فریم مکانیزم فولادی St37</a><a href="/fa/projects/rail-guided-test-platform.html">پلتفرم متحرک ریلی</a><a href="/fa/projects.html#more">پروژه‌های بیشتر</a></div>
+        </div><div class="nav-group">
+          <a href="/fa/guide.html">راهنما</a>
+          <button type="button" class="nav-expand" aria-label="زیرمنوی راهنما" aria-expanded="false" aria-controls="sub-guide"></button>
+          <div class="nav-sub" id="sub-guide" hidden><a href="/fa/guide.html">مراحل اجرای پروژه</a><a href="/fa/guide.html#cooperation">شیوه‌های همکاری</a></div>
+        </div><div class="nav-group">
+          <a href="/fa/about.html">درباره و تیم</a>
+          <button type="button" class="nav-expand" aria-label="زیرمنوی درباره و تیم" aria-expanded="false" aria-controls="sub-about"></button>
+          <div class="nav-sub" id="sub-about" hidden><a href="/fa/about.html">درباره‌ی انتها</a><a href="/fa/about.html#team">اعضای تیم</a><a href="/fa/about.html#honors">افتخارات</a><a href="/fa/about.html#experience">سوابق</a></div>
+        </div><a href="#contact" class="nav-cta">تماس</a></div>
   <div class="tools">
     <a class="lang" href="/ar/custom-machines.html" hreflang="ar" lang="ar">العربية</a><a class="lang" href="/custom-machines.html" hreflang="en" lang="en">EN</a>
     <a href="tel:+989962233898" class="nav-phone" aria-label="تماس تلفنی"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
@@ -81,7 +104,7 @@
       <button type="button" aria-label="قبلی" data-step="-1">→</button>
       <button type="button" aria-label="بعدی" data-step="1">←</button></div>
       <div class="project-strip" role="region" aria-label="پروژه‌های مرتبط" tabindex="0"><a class="sv-pj" href="/fa/projects/postal-sorting-robots.html" data-project="postal-sorting-robots" data-place="service-page"><img src="/p-sorter-3-m.webp" alt="ربات‌های سورتر پستی (۱۳۹۹ تا ۱۴۰۴)" loading="lazy" width="640" height="480"><div><h3>ربات‌های سورتر پستی (۱۳۹۹ تا ۱۴۰۴)</h3><p>ربات‌های خودگردان تفکیک مرسولات برای شرکت ملی پست. ساخت و مونتاژ نسل‌های اول و دوم: ۵۰ دستگاه برای تهران و ۳۰ دستگاه برای کرمانشاه. طراحی نسل سوم (مکانیزم تخلیه‌ی بار، توزین، استراکچر و سیستم حرکت) در تیراژ ۲۰۰ دستگاه به تولید رسید. مقام دوم بیست‌وششمین جشنواره‌ی جوان خوارزمی.</p></div></a><a class="sv-pj" href="/fa/projects/knee-prosthesis-test-rig.html" data-project="knee-prosthesis-test-rig" data-place="service-page"><img src="/p-knee-m.webp" alt="دستگاه تست تقید و پایداری پروتز زانو (۱۴۰۰)" loading="lazy" width="640" height="480"><div><h3>دستگاه تست تقید و پایداری پروتز زانو (۱۴۰۰)</h3><p>آزمون پروتز کامل زانو در شش درجه‌ی آزادی مطابق استاندارد ASTM F1223؛ نخستین نمونه از این نوع در ایران، در حالی که معادل‌های تجاری را شرکت‌هایی مثل EndoLab و AMTI می‌سازند. طراحی مکانیکی، اتوماسیون، PLC و HMI. برگزیده‌ی جایزه‌ی البرز و جشنواره‌ی جوان خوارزمی.</p></div></a><a class="sv-pj" href="/fa/projects/industrial-3d-printers.html" data-project="industrial-3d-printers" data-place="service-page"><img src="/p-printer-3-m.webp" alt="پرینترهای سه‌بعدی FDM صنعتی (۱۳۹۹ تا ۱۴۰۲)" loading="lazy" width="640" height="480"><div><h3>پرینترهای سه‌بعدی FDM صنعتی (۱۳۹۹ تا ۱۴۰۲)</h3><p>پنج دستگاه که از صفر طراحی و ساخته شدند، تا ماشینی با حجم کاری ۵۰۰×۵۰۰×۴۰۰ میلی‌متر با بال‌اسکرو و ریل خطی صنعتی روی همه‌ی محورها؛ سازه، الکترونیک و فرم‌ور مستقل.</p></div></a><a class="sv-pj" href="/fa/projects/dual-purpose-cnc.html" data-project="dual-purpose-cnc" data-place="service-page"><img src="/p-cnc-m.webp" alt="CNC صنعتی دوکاره (۱۴۰۲)" loading="lazy" width="640" height="480"><div><h3>CNC صنعتی دوکاره (۱۴۰۲)</h3><p>CNC برای برش چوب و فلزات سبک با میز حدود ۱۰۰×۱۰۰ سانتی‌متر که با تعویض هد به پرینتر سه‌بعدی تبدیل می‌شود؛ برای کارگاه‌های کوچک و متوسط.</p></div></a><a class="sv-pj" href="/fa/projects/waiter-robots.html" data-project="waiter-robots" data-place="service-page"><img src="/p-waiter-m.webp" alt="ربات‌های گارسون (۱۴۰۰)" loading="lazy" width="640" height="480"><div><h3>ربات‌های گارسون (۱۴۰۰)</h3><p>ناوگانی هفت‌تایی از ربات‌های حمل و سرو غذا؛ شاسی و سیستم حرکت برای کار پایدار روی کف ناهموار رستوران.</p></div></a><a class="sv-pj" href="/fa/projects/dmd-powder-feeder.html" data-project="dmd-powder-feeder" data-place="service-page"><img src="/p-dmd-m.webp" alt="سامانه‌ی تغذیه‌ی پودر DMD (۱۳۹۸)" loading="lazy" width="640" height="480"><div><h3>سامانه‌ی تغذیه‌ی پودر DMD (۱۳۹۸)</h3><p>تغذیه‌کننده‌ی پودر برای لایه‌نشانی مستقیم فلز با لیزر، با کنترل نرخ تغذیه در بازه‌ی ۱ تا ۱۰۰ گرم بر دقیقه.</p></div></a></div>
-      <div class="center"><a class="more-link" href="/fa/projects.html">همه‌ی نمونه‌کارها ←</a></div></div></section>
+      <div class="center"><a class="more-link" href="/fa/projects.html">همه‌ی پروژه‌ها ←</a></div></div></section>
 
 <section class="block"><div class="wrap sv-two">
   <div><h2 class="sv-h">چرا انتها؟</h2><ul class="why-list"><li><strong>یک مسئول برای ساخت و مونتاژ.</strong> حتی وقتی طراحی با تیم شماست، هماهنگی بین کارگاه‌ها، بررسی جفت‌شدن قطعات و مونتاژ مجموعه را ما بر عهده می‌گیریم.</li><li><strong>هسته‌ی مهندسی و شبکه‌ی همکاران.</strong> سه مهندس مکانیک دانش‌آموخته‌ی دانشگاه‌های صنعتی شریف، علم و صنعت، خواجه نصیر و تربیت مدرس، همراه با کارگاه‌های صنعتی و مهندسان متخصص تحلیل، کنترل کیفی و مشاوره.</li><li><strong>کارنامه‌ی قابل‌بررسی.</strong> ساخت ۸۰ ربات سورتر برای شرکت ملی پست، نخستین دستگاه تست پروتز زانو از این نوع در ایران، برگزیده‌ی جایزه‌ی البرز و دو بار جشنواره‌ی جوان خوارزمی، و مقاله در مجله‌های Scientific Reports و International Journal of Mechanical Sciences.</li><li><strong>کنترل کیفیت پیش از تحویل.</strong> بازرسی ابعادی و جوش و تست عملکرد را خودمان پیش از تحویل انجام می‌دهیم.</li></ul></div>
@@ -124,10 +147,10 @@
 </div></section>
 </main>
 <footer>
-  <div class="f-links"><a href="/fa/services.html">خدمات</a><a href="/fa/projects.html">نمونه‌کارها</a><a href="/fa/about.html">درباره و تیم</a><a href="/fa/parts-manufacturing.html" data-service="parts-manufacturing" data-place="footer">ساخت قطعات و مونتاژ مکانیکی</a><a href="/fa/custom-machines.html" data-service="custom-machines" data-place="footer">دستگاه و ربات سفارشی</a><a href="/fa/automation.html" data-service="automation" data-place="footer">اتوماسیون خط تولید</a></div>
+  <div class="f-links"><a href="/fa/services.html">خدمات و همکاری</a><a href="/fa/projects.html">پروژه‌ها</a><a href="/fa/about.html">درباره و تیم</a><a href="/fa/products.html">محصولات</a><a href="/fa/guide.html">راهنمای سفارش و همکاری</a><a href="/fa/parts-manufacturing.html" data-service="parts-manufacturing" data-place="footer">ساخت قطعات و مونتاژ مکانیکی</a><a href="/fa/custom-machines.html" data-service="custom-machines" data-place="footer">دستگاه و ربات سفارشی</a><a href="/fa/automation.html" data-service="automation" data-place="footer">اتوماسیون خط تولید</a></div>
   © ۱۴۰۵ گروه فنی مهندسی انتها — همه‌ی حقوق محفوظ است.
 </footer>
 <a href="tel:+989962233898" class="fab-phone" aria-label="تماس تلفنی"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
-<script src="/assets/site.js?v=20261224-tri" defer></script>
+<script src="/assets/site.js?v=20261224-catalog1" defer></script>
 </body>
 </html>

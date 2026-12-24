@@ -215,3 +215,11 @@ document.querySelectorAll('.strip-head').forEach(function(header){
     });
   });
 });
+
+// Deep links from the project menu open the secondary portfolio.
+function showAdditionalProjects(){
+  const target = document.querySelector('details.case-more');
+  if (target && location.hash === '#more') target.open = true;
+}
+window.addEventListener('hashchange', showAdditionalProjects);
+showAdditionalProjects();

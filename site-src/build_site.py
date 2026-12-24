@@ -9,6 +9,8 @@ import datetime, html, json, os, re, shutil, sys
 SRC = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(SRC)
 sys.path.insert(0, SRC)
+from navigation import menu
+from catalog import PRIMARY, VISIBLE, EQUIPMENT, ROBOTS, LABELS
 from arabic import FEATURES_AR, WORK_AR, PROJECTS_AR, SERVICES_AR, FILMS
 from content_site import *  # noqa
 
@@ -188,7 +190,7 @@ def head(L, title, desc, path, alt_path, nodes, og_img="/og-image.jpg", og_type=
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v={v}-hero1">
+<link rel="stylesheet" href="/assets/site.css?v={v}-catalog1">
 </head>
 <body>
 """
@@ -196,13 +198,12 @@ def head(L, title, desc, path, alt_path, nodes, og_img="/og-image.jpg", og_type=
 
 def nav(L, active, alt_path):
     u = UI[L]
-    links = "".join(f'<a href="{url(p, L)}"{" class=\"active\" aria-current=\"page\"" if p == active else ""}>{t}</a>' for p, t in u["nav"])
     en_path = re.sub(r"^/(ar|fa)/", "/", alt_path)
     langs = "".join(f'<a class="lang" href="{prefix}{en_path}" hreflang="{lang}" lang="{lang}">{label}</a>'
                     for lang, prefix, label in [("ar","/ar","العربية"),("fa","/fa","فارسی"),("en","","EN")] if lang != L)
     return f"""<nav><div class="wrap">
   <a href="{url("index", L)}" class="brand"><img class="mk" src="/logo-96.webp" width="34" height="34" alt="{esc(u["logo_alt"])}">{NAME[L]}</a>
-  <div class="menu">{links}<a href="#contact" class="nav-cta">{u["contact"]}</a></div>
+  {menu(L,active)}
   <div class="tools">
     {langs}
     <a href="tel:{PHONE}" class="nav-phone" aria-label="{u["call"]}">{svg(ICON["phone"], 17)}</a>
@@ -246,6 +247,8 @@ def work_samples(L):
     d = {"work":"نماذج من أعمال التصنيع والتجميع","caption":"أعمال الفريق والورش المتعاونة"} if L == "ar" else PACKAGE[L]
     cards = []
     for stem, fa, en in WORK_SAMPLES:
+        if stem in ("work-frame-welding","flange-pt"):
+            continue
         title, text = WORK_AR[stem] if L == "ar" else fa if L == "fa" else en
         cards.append(f"""<article class="sv-pj">
           <button type="button" style="border:0;padding:0;cursor:zoom-in" data-full="/{stem}.webp" data-alt="{title}">
@@ -279,7 +282,7 @@ def build_package(L):
 <section class="block"><div class="wrap"><h2 class="sv-h">{d["steps_h"]}</h2>
   <ol class="sv-steps">{items(d["steps"])}</ol>
   {more(L, url("parts-manufacturing", L), SVC["parts-manufacturing"][L]["h1"])}</div></section>
-</div>{work_samples(L)}"""
+</div><div class="wrap case-wrap">{card_grid(L,PRIMARY,"subcontracting")}</div>{work_samples(L)}"""
     write(path, head(L, d["title"], d["desc"], path, alt, nodes) + nav(L, "services", alt)
           + body + contact_section(L, path, d["brief"]) + footer(L))
 
@@ -319,6 +322,7 @@ def footer(L):
     u = UI[L]
     yr = fa_num(jalali_year(TODAY)) if L == "fa" else str(TODAY.year)
     links = "".join(f'<a href="{url(p, L)}">{t}</a>' for p, t in u["nav"])
+    links += "".join(f'<a href="{url(k,L)}">{LABELS[L][k]}</a>' for k in ("products","guide"))
     links += "".join(f'<a href="{url(s["slug"], L)}" data-service="{s["slug"]}" data-place="footer">{s[L]["nav"]}</a>' for s in SERVICES)
     return f"""</main>
 <footer>
@@ -326,7 +330,7 @@ def footer(L):
   © {yr} {NAME[L]} — {u["rights"]}
 </footer>
 <a href="tel:{PHONE}" class="fab-phone" aria-label="{u["call"]}">{svg(ICON["phone"], 23)}</a>
-<script src="/assets/site.js?v={TODAY.strftime('%Y%m%d')}-tri" defer></script>
+<script src="/assets/site.js?v={TODAY.strftime('%Y%m%d')}-catalog1" defer></script>
 </body>
 </html>
 """
@@ -336,11 +340,11 @@ def hero_art(key):
     if key == "about":
         portraits = "".join(f'<img src="/{PEOPLE[k]["por"]}" width="420" height="420" alt="">' for k in ("h","a","m"))
         return f'<div class="trio">{portraits}</div>'
-    if key == "projects":
+    if key in ("projects","products"):
         return ('<div class="hero-scenes">' + "".join(f'<img src="/{pic}.webp" alt="">' for pic in
-                ("p-platform-m", "knee-motion", "sorter-clean")) + '</div>')
+                (("p-seal-3", "p-frame-st37", "p-platform-m") if key=="projects" else ("knee-motion","dmd-motion","sorter-clean"))) + '</div>')
     src = f"assets/{key}.webp" if key in SVC else {
-        SUBCONTRACT: "work-frame-welding.webp", "services": "cover.webp", "index": "cover.webp"
+        SUBCONTRACT: "work-frame-welding.webp", "guide": "assets/parts-manufacturing.webp", "services": "cover.webp", "index": "cover.webp"
     }[key]
     return f'<img class="hero-art" src="/{src}" fetchpriority="high" alt="">'
 
@@ -375,22 +379,72 @@ def avs(who, L, size=56):
     return "".join(f'<img class="av" src="/{PEOPLE[k]["av"]}" alt="{esc(PEOPLE[k]["name"][L])}" title="{esc(PEOPLE[k]["name"][L])}" width="{size}" height="{size}" loading="lazy">' for k in who)
 
 
-def project_row(p, i, L, place):
-    d, im = p[L], p["imgs"][0]
-    yr = p["year"][L]
-    n = len(p["imgs"])
-    sub = []
-    if yr: sub.append((UI[L]["year"] + " " + yr) if L == "fa" else yr)
-    if n > 1: sub.append(f'{fa_num(n) if L == "fa" else n} {UI[L]["photos"]}')
-    if p.get("videos"):
-        sub.append("دارای ویدیو" if L == "fa" else "Video available")
-    subh = f'<div class="pt-sub">{("، " if L == "fa" else " · ").join(sub)}</div>' if sub else ""
-    num = fa_num(f"{i + 1:02d}") if L == "fa" else f"{i + 1:02d}"
-    return (f'<li class="pli"><a class="prow" href="{url("project", L, p["slug"])}" data-project="{p["slug"]}" data-place="{place}">'
-            f'<span class="pn">{num}</span>'
-            f'<img class="pthumb" src="/{thumb(im[0])}" alt="{esc(plain(d["title"]))}" loading="lazy" width="{im[1]}" height="{im[2]}">'
-            f'<div class="pinfo"><div class="pt-title">{d["title"]}</div>{subh}</div>'
-            f'<span class="who">{avs(p["who"], L)}</span><span class="pchev">{UI[L]["view"]}</span></a></li>')
+def cover(slug):
+    if slug == "cnc-kettle-spinning":
+        return "kettle-machine.webp"
+    src = PROJ[slug]["imgs"][0][0]
+    medium = src.replace(".webp", "-m.webp")
+    return medium if os.path.isfile(os.path.join(ROOT,medium)) else src
+
+
+def card_grid(L, slugs, place, columns=3):
+    cards = []
+    for slug in slugs:
+        p = PROJ[slug]
+        title, summary = PROJECTS_AR[slug][:2] if L == "ar" else (p[L]["title"],p[L]["short"])
+        action = LABELS[L]["view"]
+        if place == "products" and slug in EQUIPMENT:
+            action = {"fa":"معرفی محصول ←", "en":"Product details →", "ar":"تفاصيل المنتج ←"}[L]
+        cards.append(f"""<a class="case-card" href="{url('project',L,slug)}" data-project="{slug}" data-place="{place}">
+          <img width="640" height="450" loading="lazy" src="/{cover(slug)}" alt="">
+          <h3>{title}</h3><p>{summary}</p><span>{action}</span></a>""")
+    return f'<div class="case-grid cols-{columns}">'+"".join(cards)+'</div>'
+
+
+def showcase(L):
+    d = LABELS[L]
+    return f"""<section class="block" id="projects"><div class="wrap case-wrap">
+      <h2 class="case-title">{d["selected"]}</h2>
+      {card_grid(L,PRIMARY,"home")}
+      <div class="center"><a class="btn btn-gold" href="{url("projects",L)}">{d["all"]}</a></div>
+    </div></section>"""
+
+
+def gallery_index(L):
+    rest = [slug for slug in PROJ if slug not in VISIBLE]
+    return f"""<section class="block"><div class="wrap case-wrap">
+      {card_grid(L,VISIBLE,"projects")}
+      <details class="case-more" id="more"><summary>{LABELS[L]["more"]}</summary>
+        {card_grid(L,rest,"archive")}
+      </details>
+    </div></section>{work_samples(L)}"""
+
+
+def build_catalog(L, key):
+    d = LABELS[L]
+    path = url(key,L)
+    alt = url(key,OTHER.get(L,"en"))
+    title = d[key]
+    products = key == "products"
+    lead = d["intro" if products else "guide_intro"]
+    seo = title + " | " + NAME[L]
+    crumbs = [(UI[L].get("home","الرئيسية"),url("index",L)), (title,path)]
+    nodes = [org_ref(), website_node(), webpage(L,path,seo,lead),breadcrumbs(path,crumbs)]
+    buttons = f'<div class="btns"><a class="btn btn-gold" href="#contact">{d["start"]}</a></div>'
+    body = page_hero(L,NAME[L],title,[lead],crumbs=crumbs[:1]+[(title,None)],btns=buttons,visual=key)
+    if products:
+        body += f"""<section class="block" id="equipment"><div class="wrap">
+          <h2 class="case-title">{d["equipment"]}</h2>{card_grid(L,EQUIPMENT,"products",2)}</div></section>
+          <section class="block alt" id="mobile"><div class="wrap"><h2 class="case-title">{d["mobile"]}</h2>
+          <p class="case-intro">{d["robot"]}</p>{card_grid(L,ROBOTS,"products",2)}</div></section>"""
+    else:
+        steps = "".join(f'<li><h3>{name}</h3><p>{desc}</p></li>' for name,desc in d["steps"])
+        body += f"""<section class="block svp" id="process"><div class="wrap">
+          <ol class="sv-steps">{steps}</ol>{more(L,url(SUBCONTRACT,L),PACKAGE[L]["nav"] if L!="ar" else "تعهيد التصنيع والتجميع")}</div></section>
+          <section class="block alt" id="cooperation"><div class="wrap">
+          <h2 class="case-title">{d["cooperation"]}</h2><p class="case-intro">{d["terms"]}</p>
+          {more(L,url("services",L),UI[L]["nav"][0][1])}</div></section>"""
+    write(path,head(L,seo,lead,path,alt,nodes)+nav(L,key,alt)+body+contact_section(L,path)+footer(L))
 
 
 def service_card(s, L, place):
@@ -511,7 +565,6 @@ def build_home(L):
                  "\n<script>if(/[?&]lang=fa\\b/.test(location.search))location.replace('/fa/');</script>")
     trio = "".join(f'<img src="/{PEOPLE[k]["por"]}" width="420" height="420" alt="{esc(PEOPLE[k]["name"][L])}">' for k in ("h", "a", "m"))
     svcs = "".join(service_card(s, L, "home") for s in SERVICES)
-    rows = "".join(project_row(p, i, L, "home") for i, p in enumerate(PROJECTS))
     clips = "".join(clip_card(c, L) for c in CLIPS)
     team = "".join(member_card(k, L) for k in ("h", "a", "m"))
     hons = "".join(honor_card(x, L) for x in HONORS if x["top"])
@@ -535,9 +588,7 @@ def build_home(L):
     <div class="trio">{trio}</div>
   </div>
 </header>
-<div class="wrap feature-pair">
-{"".join(featured_project(item, L) for item in HOME_FEATURES)}
-</div>
+{showcase(L)}
 <section class="block" id="services"><div class="wrap">
   {head_block(h["svc_kk"], h["svc_h"], h["svc_p"])}
   <div class="svc-grid">{svcs}</div>
@@ -549,10 +600,9 @@ def build_home(L):
   {about_block(L)}
   {more(L, url("about", L), u["more_about"])}
 </div></section>
-<section class="block" id="projects"><div class="wrap">
-  {head_block(h["proj_kk"], h["proj_h"], h["proj_p"])}
-  <ol class="p-list reveal">{rows}</ol>
-</div></section>
+<div class="wrap feature-pair">
+{"".join(featured_project(item, L) for item in HOME_FEATURES)}
+</div>
 <section class="block clips" id="clips"><div class="wrap">
   {head_block(h["clip_kk"], h["clip_h"])}
   <div class="m-grid">{clips}</div>
@@ -592,6 +642,7 @@ def build_services(L):
   {head_block(s["kk"], s["svc_h"])}
   <div class="svc-grid">{svcs}</div>
   {more(L, url(SUBCONTRACT, L), PACKAGE[L]["h1"])}
+  {more(L, url("guide",L)+"#cooperation", LABELS[L]["cooperation"])}
 </div></section>
 <section class="block" id="process"><div class="wrap">
   {head_block(s["kk"], s["steps_h"])}
@@ -695,10 +746,8 @@ def build_projects_index(L):
              webpage(L, path, s["title"], s["desc"], kind="CollectionPage", about={"@id": ORG_ID}, mainEntity={"@type": "ItemList", "itemListElement": [
                  {"@type": "ListItem", "position": i + 1, "url": absu(url("project", L, p["slug"])), "name": plain(p[L]["title"])} for i, p in enumerate(PROJECTS)]}),
              breadcrumbs(path, [(u["home"], url("index", L)), (s["h1"], path)])]
-    rows = "".join(project_row(p, i, L, "projects") for i, p in enumerate(PROJECTS))
     body = page_hero(L, s["kk"], s["h1"], [s["lead"]], crumbs=[(u["home"], url("index", L)), (s["h1"], None)], visual="projects") + f"""
-<section class="block"><div class="wrap"><ol class="p-list reveal">{rows}</ol></div></section>
-{work_samples(L)}
+{gallery_index(L)}
 <div class="wrap">{more(L, url(SUBCONTRACT, L), PACKAGE[L]["h1"])}</div>
 """
     write(path, head(L, s["title"], s["desc"], path, alt, nodes) + nav(L, "projects", alt) + body + contact_section(L, path) + footer(L))
@@ -771,6 +820,12 @@ def build_project(p, i, L):
             "keywords": ", ".join(plain(t) for t in d["tags"]), "image": [BASE + "/" + im[0] for im in p["imgs"]],
             "creator": [{"@id": person_node(k, L)["@id"], "@type": "Person", "name": PEOPLE[k]["name"]["en"]} for k in p["who"]],
             "producer": {"@id": ORG_ID}, "about": {"@id": absu(url(svc["slug"], L)) + "#service"}}
+    if not p["who"]:
+        work.pop("creator")
+    if p.get("network"):
+        work.pop("producer")
+    elif p.get("producer"):
+        work["producer"] = {"@type":"Organization","name":p["producer"]}
     if p["date"]: work["dateCreated"] = p["date"]
     nodes = [org_ref(), work,
              webpage(L, path, title, desc, mainEntity={"@id": absu(path) + "#work"}, primaryImageOfPage=BASE + "/" + p["imgs"][0][0]),
@@ -793,7 +848,7 @@ def build_project(p, i, L):
     who = "".join(f'<a href="{url("about", L)}#member-{k}"><img src="/{PEOPLE[k]["av"]}" alt="" width="30" height="30">{PEOPLE[k]["name"][L]}</a>' for k in p["who"])
     rows = []
     if p["year"][L]: rows.append((u["year"], p["year"][L]))
-    rows.append((u["team_role"], f'<div class="pp-who">{who}</div>'))
+    if who: rows.append((u["team_role"], f'<div class="pp-who">{who}</div>'))
     rows.append((u["field"], "، ".join(d["tags"]) if L == "fa" else ", ".join(d["tags"])))
     rows.append((u["service"], f'<a href="{url(svc["slug"], L)}" data-service="{svc["slug"]}" data-place="project">{svc[L]["nav"]}</a>'))
     facts = "".join(f"<tr><th>{a}</th><td>{b}</td></tr>" for a, b in rows)
@@ -841,7 +896,9 @@ def build_project(p, i, L):
                           "about": {"@id": absu(path) + "#work"}})
         vids = ('\n<section id="videos" class="block alt" style="padding-top:44px"><div class="wrap">'
                 f'\n  <h2 class="pv-h">{u["videos"]}</h2>\n  <div class="pv-grid">{cards}</div>\n</div></section>')
-    prev_p, next_p = PROJECTS[i - 1], PROJECTS[(i + 1) % len(PROJECTS)]
+    sequence = VISIBLE if p["slug"] in VISIBLE else tuple(sl for sl in PROJ if sl not in VISIBLE)
+    pos = sequence.index(p["slug"])
+    prev_p, next_p = PROJ[sequence[pos - 1]], PROJ[sequence[(pos + 1) % len(sequence)]]
     meta = ([f'<span class="yr">{p["year"][L]}</span>'] if p["year"][L] else []) + [f"<span>{t}</span>" for t in d["tags"]]
     watch = "تماشای ویدیوهای پروژه" if L == "fa" else "Watch project videos"
     jump = f'<div class="btns"><a class="btn btn-gold" href="#videos">▶ {watch}</a></div>' if vids else ""
@@ -1024,7 +1081,7 @@ def build_og_images():
         out.save(dst, quality=82, optimize=True, progressive=True)
     fit(os.path.join(ROOT, "cover.jpg"), os.path.join(ROOT, "og-image.jpg"), cover=True)
     for p in PROJECTS:
-        fit(os.path.join(ROOT, p["imgs"][0][0]), os.path.join(ROOT, "og", p["slug"] + ".jpg"))
+        fit(os.path.join(ROOT, "kettle-machine.webp" if p["slug"] == "cnc-kettle-spinning" else p["imgs"][0][0]), os.path.join(ROOT, "og", p["slug"] + ".jpg"))
     for s in SERVICES:
         fit(os.path.join(ROOT, s["img"]), os.path.join(ROOT, "og", "service-" + s["slug"] + ".jpg"))
 
@@ -1051,7 +1108,7 @@ def check():
 
 def ar_project_card(slug):
     title, summary, _ = PROJECTS_AR[slug]
-    img = PROJ[slug]["imgs"][0][0]
+    img = cover(slug)
     return (f'<a class="sv-pj" href="{url("project","ar",slug)}" data-project="{slug}">'
             f'<img src="/{img}" loading="lazy" alt=""><div><h3>{title}</h3><p>{summary}</p></div></a>')
 
@@ -1097,7 +1154,7 @@ def build_arabic():
     cards = "".join(service_card(s,"ar","services") for s in SERVICES)
     grid = f'<section class="block"><div class="wrap">{head_block("خدماتنا","ما الذي تحتاج إلى تصنيعه؟")}<div class="svc-grid">{cards}</div></div></section>'
     package = more("ar",url(SUBCONTRACT,"ar"),"تعهيد التصنيع والتجميع لمقاول فرعي")
-    featured = "".join(ar_project_card(k) for k in ("postal-sorting-robots","rail-guided-test-platform","dmd-powder-feeder","industrial-3d-printers"))
+    featured = "".join(ar_project_card(k) for k in PRIMARY + EQUIPMENT)
     iraq = ar_section("كيف تطلب عرض سعر من العراق؟", [
         ("أرسل المخططات والكمية","أرسل ملفات PDF أو STEP بالبريد الإلكتروني. إذا لم تتوفر الرسومات، أرسل صورة مع الأبعاد الأساسية ووظيفة القطعة."),
         ("حدّد مكان التسليم","اذكر المدينة في العراق وموعد الحاجة إلى القطع. نراجع معك طريقة التسليم والتغليف وتكلفة النقل قبل الاتفاق."),
@@ -1106,8 +1163,8 @@ def build_arabic():
     demos = '<div class="wrap feature-pair">' + "".join(featured_project(item, "ar") for item in HOME_FEATURES) + "</div>"
     ar_page("index","تصنيع وتجميع المعدات الصناعية حسب الطلب",
             "ننفذ مشاريع التصنيع الميكانيكي في طهران وأصفهان ونستقبل طلبات الشركات في العراق. نتولى شراء المواد وإدارة الورش وتجميع المعدات واختبارها وفق مخططاتك.",
-            grid+demos+iraq)
-    ar_page("services","خدمات التصنيع والهندسة","اختر التصنيع وفق رسومات جاهزة أو تصميم آلة جديدة أو أتمتة خط قائم.",grid+package+iraq)
+            showcase("ar")+grid+demos+iraq)
+    ar_page("services","خدمات التصنيع والهندسة","اختر التصنيع وفق رسومات جاهزة أو تصميم آلة جديدة أو أتمتة خط قائم.",grid+package+more("ar","/ar/guide.html#cooperation","التعاون الهندسي")+iraq)
     for s in SERVICES:
         slug = s["slug"]
         title, lead, rows, brief = SERVICES_AR[slug]
@@ -1125,9 +1182,8 @@ def build_arabic():
                    for k,name,role in [("h","حسن نصيري خونساري","الإدارة الفنية والتصميم"),("a","علي رضا بيرحاجي","التصنيع وضبط الجودة"),("m","سيد مصطفى بني هاشمي","إدارة المشاريع والبحث والتطوير")])
     ar_page("about","فريق انتها الهندسي","يقود الفريق ثلاثة مهندسين ميكانيكيين يعملون مع شبكة من الورش المتخصصة في طهران وأصفهان. نختار الورشة حسب متطلبات كل عملية ونتابع الجودة حتى التجميع النهائي.",
             f'<section class="block"><div class="wrap t-grid">{team}</div></section>'+project_strip("ar",featured))
-    catalogue = "".join(ar_project_card(k) for k in PROJECTS_AR)
     ar_page("projects","مشاريع الفريق","تعرّف على أمثلة من الروبوتات الصناعية ومعدات الاختبار والتصنيع حسب المخططات.",
-            f'<section class="block svp"><div class="wrap sv-pjs">{catalogue}</div></section>'+work_samples("ar")+package)
+            gallery_index("ar")+package)
     for slug,(title,summary,detail) in PROJECTS_AR.items():
         p = PROJ[slug]
         gallery_data = dict(p, ar={"title":title}, loops=[dict(v,ar=title+" · "+str(i+1)) for i,v in enumerate(p.get("loops",[]))],
@@ -1148,8 +1204,11 @@ def build_arabic():
 
 if __name__ == "__main__":
     os.makedirs(os.path.join(ROOT, "assets"), exist_ok=True)
-    shutil.copy(os.path.join(SRC, "site.css"), os.path.join(ROOT, "assets", "site.css"))
-    shutil.copy(os.path.join(SRC, "site.js"), os.path.join(ROOT, "assets", "site.js"))
+    for extension in ("css","js"):
+        with open(os.path.join(ROOT,"assets","site."+extension),"w",encoding="utf-8") as bundled:
+            for source in ("site","navigation"):
+                with open(os.path.join(SRC,source+"."+extension),encoding="utf-8") as code:
+                    bundled.write(code.read().rstrip()+"\n")
     build_og_images()
     for L in LANGS:
         build_home(L); build_services(L); build_projects_index(L); build_about(L)
@@ -1157,6 +1216,8 @@ if __name__ == "__main__":
         for s in SERVICES: build_service(s, L)
         for i, p in enumerate(PROJECTS): build_project(p, i, L)
     build_arabic()
+    for L in (*LANGS,"ar"):
+        for key in ("products","guide"): build_catalog(L,key)
     build_extras()
     check()
     print(f"built {len(PAGES)} pages")

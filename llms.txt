@@ -33,12 +33,15 @@
 
 ## Projects
 
+- [304 stainless steel sealing assembly](https://entehagroup.github.io/projects/stainless-seal.html): Machining, TIG welding and weld surface inspection for a sealing assembly intended for pressurised service.
+- [St37 steel mechanism frame](https://entehagroup.github.io/projects/mechanism-frame-st37.html): A lightweight frame combining steel tubing, folded sheet and threaded mounting points for a bolted mechanism.
+- [Rail-guided platform over a test pool](https://entehagroup.github.io/projects/rail-guided-test-platform.html): A rail-guided platform and cabin over a water-treatment test pool: structural design, fabrication and on-site installation.
 - [Postal sorting robots](https://entehagroup.github.io/projects/postal-sorting-robots.html): 80 autonomous parcel-sorting robots built for Iran Post; the third-generation design went into production as a 200-unit series.
 - [Knee prosthesis constraint & stability test rig](https://entehagroup.github.io/projects/knee-prosthesis-test-rig.html): A six-degree-of-freedom test rig for total knee prostheses to ASTM F1223 — the first of its kind in Iran.
 - [CNC spinning of kettle bodies](https://entehagroup.github.io/projects/cnc-kettle-spinning.html): Step-by-step forming toolpaths designed in SolidCAM and tested on the workshop's CNC machine, to automate kettle-body forming that used to be done by hand.
 - [DMD powder feeder](https://entehagroup.github.io/projects/dmd-powder-feeder.html): A powder feeder for laser direct metal deposition, controlling the feed rate between 1 and 100 g/min.
+- [Karnak omnidirectional mobile robot](https://entehagroup.github.io/projects/karnak.html): Development of the Kach and Karnak service robot platforms at LeaMech, including an automatic charging dock prototype.
 - [Industrial FDM 3D printers](https://entehagroup.github.io/projects/industrial-3d-printers.html): Five FDM printers designed and built from scratch, up to an industrial machine with a 500 × 500 × 400 mm build volume.
-- [Rail-guided platform over a test pool](https://entehagroup.github.io/projects/rail-guided-test-platform.html): A rail-guided platform and cabin over a water-treatment test pool: structural design, fabrication and on-site installation.
 - [Cable-driven rehabilitation robot](https://entehagroup.github.io/projects/cable-rehabilitation-robot.html): A cable-driven robot to improve postural alignment in children with cerebral palsy: design, fabrication and control.
 - [Waiter robots](https://entehagroup.github.io/projects/waiter-robots.html): A fleet of seven food delivery and serving robots that stay stable on uneven restaurant floors.
 - [Dual-purpose industrial CNC](https://entehagroup.github.io/projects/dual-purpose-cnc.html): A modular CNC with a bed of about 100 × 100 cm for wood and light metals that becomes a 3D printer with a head swap.

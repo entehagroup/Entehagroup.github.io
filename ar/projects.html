@@ -44,12 +44,31 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v=20261224-hero1">
+<link rel="stylesheet" href="/assets/site.css?v=20261224-catalog1">
 </head>
 <body>
 <nav><div class="wrap">
   <a href="/ar/" class="brand"><img class="mk" src="/logo-96.webp" width="34" height="34" alt="انتها">مجموعة انتها الهندسية</a>
-  <div class="menu"><a href="/ar/services.html">الخدمات</a><a href="/ar/projects.html" class="active" aria-current="page">المشاريع</a><a href="/ar/about.html">فريقنا</a><a href="#contact" class="nav-cta">اطلب عرض سعر</a></div>
+  <button type="button" class="nav-burger" aria-controls="main-menu" aria-expanded="false" aria-label="القائمة">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+      </button>
+      <div class="menu" id="main-menu"><div class="nav-group">
+          <a href="/ar/services.html">الخدمات والتعاون</a>
+          <button type="button" class="nav-expand" aria-label="القائمة الفرعية لقسم الخدمات والتعاون" aria-expanded="false" aria-controls="sub-services"></button>
+          <div class="nav-sub" id="sub-services" hidden><a href="/ar/services.html">كل الخدمات</a><a href="/ar/parts-manufacturing.html">التصنيع حسب المخططات</a><a href="/ar/mechanical-subcontracting.html">المقاولات الميكانيكية</a><a href="/ar/custom-machines.html">الآلات والروبوتات حسب الطلب</a><a href="/ar/automation.html">أتمتة خطوط الإنتاج</a><a href="/ar/guide.html#cooperation">طرق التعاون</a></div>
+        </div><div class="nav-group">
+          <a href="/ar/products.html">المنتجات</a>
+          <button type="button" class="nav-expand" aria-label="القائمة الفرعية لقسم المنتجات" aria-expanded="false" aria-controls="sub-products"></button>
+          <div class="nav-sub" id="sub-products" hidden><a href="/ar/products.html">كل المنتجات</a><a href="/ar/projects/knee-prosthesis-test-rig.html">جهاز اختبار مفصل الركبة</a><a href="/ar/projects/dmd-powder-feeder.html">جهاز تغذية المسحوق DMD</a><a href="/ar/products.html#mobile">الروبوتات المتحركة</a><a href="/ar/projects/postal-sorting-robots.html">روبوتات فرز الطرود</a><a href="/ar/projects/karnak.html">روبوت كارناك</a></div>
+        </div><div class="nav-group">
+          <a href="/ar/projects.html" class="active">المشاريع</a>
+          <button type="button" class="nav-expand" aria-label="القائمة الفرعية لقسم المشاريع" aria-expanded="false" aria-controls="sub-projects"></button>
+          <div class="nav-sub" id="sub-projects" hidden><a href="/ar/projects.html">كل المشاريع</a><a href="/ar/projects/stainless-seal.html">مجموعة إحكام من الفولاذ 304</a><a href="/ar/projects/mechanism-frame-st37.html">هيكل الآلية من فولاذ St37</a><a href="/ar/projects/rail-guided-test-platform.html">منصة متحركة على سكك</a><a href="/ar/projects.html#more">المزيد من المشاريع</a></div>
+        </div><div class="nav-group">
+          <a href="/ar/guide.html">الدليل</a>
+          <button type="button" class="nav-expand" aria-label="القائمة الفرعية لقسم الدليل" aria-expanded="false" aria-controls="sub-guide"></button>
+          <div class="nav-sub" id="sub-guide" hidden><a href="/ar/guide.html">مراحل تنفيذ المشروع</a><a href="/ar/guide.html#cooperation">خيارات التعاون</a></div>
+        </div><a href="/ar/about.html">عن الفريق</a><a href="#contact" class="nav-cta">تواصل معنا</a></div>
   <div class="tools">
     <a class="lang" href="/fa/projects.html" hreflang="fa" lang="fa">فارسی</a><a class="lang" href="/projects.html" hreflang="en" lang="en">EN</a>
     <a href="tel:+989962233898" class="nav-phone" aria-label="اتصل بنا"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
@@ -58,17 +77,50 @@
 <main>
 <header class="page-hero illustrated"><div class="wrap">
           <div class="hero-heading"><div class="crumbs"><a href="/ar/">الرئيسية</a></div><div class="kk">مجموعة انتها الهندسية</div><h1>مشاريع الفريق</h1></div>
-          <div class="hero-visual"><div class="hero-scenes"><img src="/p-platform-m.webp" alt=""><img src="/knee-motion.webp" alt=""><img src="/sorter-clean.webp" alt=""></div></div>
+          <div class="hero-visual"><div class="hero-scenes"><img src="/p-seal-3.webp" alt=""><img src="/p-frame-st37.webp" alt=""><img src="/p-platform-m.webp" alt=""></div></div>
           <div class="hero-details"><p class="lead">تعرّف على أمثلة من الروبوتات الصناعية ومعدات الاختبار والتصنيع حسب المخططات.</p><div class="btns"><a class="btn btn-gold" href="#contact">اطلب عرض سعر</a></div></div>
-        </div></header><section class="block svp"><div class="wrap sv-pjs"><a class="sv-pj" href="/ar/projects/postal-sorting-robots.html" data-project="postal-sorting-robots"><img src="/p-sorter-1.webp" loading="lazy" alt=""><div><h3>روبوتات فرز الطرود البريدية</h3><p>صنع الفريق وجمّع ٨٠ روبوتاً ذاتي الحركة للبريد الإيراني. دخل تصميم الجيل الثالث مرحلة الإنتاج بدفعة من ٢٠٠ روبوت.</p></div></a><a class="sv-pj" href="/ar/projects/knee-prosthesis-test-rig.html" data-project="knee-prosthesis-test-rig"><img src="/p-knee.webp" loading="lazy" alt=""><div><h3>جهاز اختبار مفصل الركبة الاصطناعي</h3><p>جهاز بست درجات حرية لاختبار ثبات مفصل الركبة واستجابته للحركة وفق ASTM F1223.</p></div></a><a class="sv-pj" href="/ar/projects/cnc-kettle-spinning.html" data-project="cnc-kettle-spinning"><img src="/p-kettle-1.webp" loading="lazy" alt=""><div><h3>تشكيل أجسام الغلايات بالدوران</h3><p>أتمتة تشكيل صفيحة بسماكة ٠٫٧ مم على قالب دوّار باستخدام آلة CNC.</p></div></a><a class="sv-pj" href="/ar/projects/dmd-powder-feeder.html" data-project="dmd-powder-feeder"><img src="/p-dmd.webp" loading="lazy" alt=""><div><h3>جهاز تغذية المسحوق المعدني</h3><p>جهاز لضبط تدفق المسحوق بمعدل من ١ إلى ١٠٠ غرام في الدقيقة أثناء الترسيب المباشر للمعادن بالليزر.</p></div></a><a class="sv-pj" href="/ar/projects/industrial-3d-printers.html" data-project="industrial-3d-printers"><img src="/p-printer-1.webp" loading="lazy" alt=""><div><h3>طابعات صناعية ثلاثية الأبعاد</h3><p>تصميم وتصنيع خمس طابعات بتقنية الترسيب المنصهر FDM.</p></div></a><a class="sv-pj" href="/ar/projects/rail-guided-test-platform.html" data-project="rail-guided-test-platform"><img src="/p-platform.webp" loading="lazy" alt=""><div><h3>منصة متحركة فوق حوض اختبار</h3><p>تصميم وتصنيع منصة ومقصورة تتحركان على سكك فوق حوض لاختبارات معالجة المياه.</p></div></a><a class="sv-pj" href="/ar/projects/cable-rehabilitation-robot.html" data-project="cable-rehabilitation-robot"><img src="/p-rehab.webp" loading="lazy" alt=""><div><h3>روبوت تأهيل يعمل بالكابلات</h3><p>منظومة روبوتية لدراسة تحسين وضعية الجسم لدى الأطفال المصابين بالشلل الدماغي.</p></div></a><a class="sv-pj" href="/ar/projects/waiter-robots.html" data-project="waiter-robots"><img src="/p-waiter.webp" loading="lazy" alt=""><div><h3>روبوتات تقديم الطعام</h3><p>تصميم وتصنيع وتجميع سبعة روبوتات لنقل الطعام وتقديمه في المطاعم.</p></div></a><a class="sv-pj" href="/ar/projects/dual-purpose-cnc.html" data-project="dual-purpose-cnc"><img src="/p-cnc.webp" loading="lazy" alt=""><div><h3>آلة CNC مزدوجة الاستخدام</h3><p>آلة لتشغيل الخشب والمعادن الخفيفة بطاولة تقارب متراً في متر.</p></div></a><a class="sv-pj" href="/ar/projects/dental-aligners.html" data-project="dental-aligners"><img src="/p-dental.webp" loading="lazy" alt=""><div><h3>قوالب تقويم الأسنان والقشور المتحركة</h3><p>دراسة قابلية إنتاج قوالب تقويم الأسنان والقشور المتحركة بالطباعة ثلاثية الأبعاد.</p></div></a><a class="sv-pj" href="/ar/projects/conveyor-3d-printer.html" data-project="conveyor-3d-printer"><img src="/p-conveyor.webp" loading="lazy" alt=""><div><h3>طابعة ثلاثية الأبعاد بسير ناقل</h3><p>طابعة FDM تستخدم سيراً ناقلاً بدلاً من منصة طباعة ثابتة.</p></div></a><a class="sv-pj" href="/ar/projects/injection-mould.html" data-project="injection-mould"><img src="/p-mold.webp" loading="lazy" alt=""><div><h3>قالب حقن البلاستيك</h3><p>تصميم وتصنيع قالب لإنتاج قطع بلاستيكية بالحقن.</p></div></a><a class="sv-pj" href="/ar/projects/jet-engine-model.html" data-project="jet-engine-model"><img src="/p-maquette.webp" loading="lazy" alt=""><div><h3>نموذج مقطعي لمحرك نفاث</h3><p>نموذج تعليمي لمحرك نفاث مصنوع بالطباعة ثلاثية الأبعاد.</p></div></a><a class="sv-pj" href="/ar/projects/cable-drawing-robot.html" data-project="cable-drawing-robot"><img src="/p-painter.webp" loading="lazy" alt=""><div><h3>روبوت رسم بالكابلات</h3><p>روبوت يحوّل الصورة إلى خطوط ويرسمها بالقلم على لوحة.</p></div></a></div></section><section class="block alt svp" id="workshop"><div class="wrap">
+        </div></header><section class="block"><div class="wrap case-wrap">
+      <div class="case-grid cols-3"><a class="case-card" href="/ar/projects/stainless-seal.html" data-project="stainless-seal" data-place="projects">
+          <img width="640" height="450" loading="lazy" src="/p-seal-3.webp" alt="">
+          <h3>مجموعة إحكام من الفولاذ المقاوم للصدأ 304</h3><p>تصنيع جسم المجموعة والفلنجات لتطبيق صناعي تحت الضغط باستخدام الخراطة والثقب واللحام بالأرغون.</p><span>تفاصيل المشروع ←</span></a><a class="case-card" href="/ar/projects/mechanism-frame-st37.html" data-project="mechanism-frame-st37" data-place="projects">
+          <img width="640" height="450" loading="lazy" src="/p-frame-st37.webp" alt="">
+          <h3>هيكل آلية من فولاذ St37</h3><p>هيكل خفيف يجمع بين الأنابيب الفولاذية والصفائح المطوية مع نقاط تثبيت قابلة للفك.</p><span>تفاصيل المشروع ←</span></a><a class="case-card" href="/ar/projects/rail-guided-test-platform.html" data-project="rail-guided-test-platform" data-place="projects">
+          <img width="640" height="450" loading="lazy" src="/p-platform-m.webp" alt="">
+          <h3>منصة متحركة فوق حوض اختبار</h3><p>تصميم وتصنيع منصة ومقصورة تتحركان على سكك فوق حوض لاختبارات معالجة المياه.</p><span>تفاصيل المشروع ←</span></a><a class="case-card" href="/ar/projects/knee-prosthesis-test-rig.html" data-project="knee-prosthesis-test-rig" data-place="projects">
+          <img width="640" height="450" loading="lazy" src="/p-knee-m.webp" alt="">
+          <h3>جهاز اختبار مفصل الركبة الاصطناعي</h3><p>جهاز بست درجات حرية لاختبار ثبات مفصل الركبة واستجابته للحركة وفق ASTM F1223.</p><span>تفاصيل المشروع ←</span></a><a class="case-card" href="/ar/projects/dmd-powder-feeder.html" data-project="dmd-powder-feeder" data-place="projects">
+          <img width="640" height="450" loading="lazy" src="/p-dmd-m.webp" alt="">
+          <h3>جهاز تغذية المسحوق المعدني</h3><p>جهاز لضبط تدفق المسحوق بمعدل من ١ إلى ١٠٠ غرام في الدقيقة أثناء الترسيب المباشر للمعادن بالليزر.</p><span>تفاصيل المشروع ←</span></a><a class="case-card" href="/ar/projects/postal-sorting-robots.html" data-project="postal-sorting-robots" data-place="projects">
+          <img width="640" height="450" loading="lazy" src="/p-sorter-1-m.webp" alt="">
+          <h3>روبوتات فرز الطرود البريدية</h3><p>صنع الفريق وجمّع ٨٠ روبوتاً ذاتي الحركة للبريد الإيراني. دخل تصميم الجيل الثالث مرحلة الإنتاج بدفعة من ٢٠٠ روبوت.</p><span>تفاصيل المشروع ←</span></a><a class="case-card" href="/ar/projects/karnak.html" data-project="karnak" data-place="projects">
+          <img width="640" height="450" loading="lazy" src="/p-karnak-1.webp" alt="">
+          <h3>روبوت كارناك متعدد الاتجاهات</h3><p>طوّر حسن نصيري خونساري في فريق LeaMech الأجزاء الميكانيكية لروبوتي كاتش وكارناك لدراسة نقل الأحمال والخدمات المتنقلة.</p><span>تفاصيل المشروع ←</span></a><a class="case-card" href="/ar/projects/cnc-kettle-spinning.html" data-project="cnc-kettle-spinning" data-place="projects">
+          <img width="640" height="450" loading="lazy" src="/kettle-machine.webp" alt="">
+          <h3>تشكيل أجسام الغلايات بالدوران</h3><p>أتمتة تشكيل صفيحة بسماكة ٠٫٧ مم على قالب دوّار باستخدام آلة CNC.</p><span>تفاصيل المشروع ←</span></a><a class="case-card" href="/ar/projects/injection-mould.html" data-project="injection-mould" data-place="projects">
+          <img width="640" height="450" loading="lazy" src="/p-mold-m.webp" alt="">
+          <h3>قالب حقن البلاستيك</h3><p>تصميم وتصنيع قالب لإنتاج قطع بلاستيكية بالحقن.</p><span>تفاصيل المشروع ←</span></a></div>
+      <details class="case-more" id="more"><summary>عرض المزيد من المشاريع</summary>
+        <div class="case-grid cols-3"><a class="case-card" href="/ar/projects/industrial-3d-printers.html" data-project="industrial-3d-printers" data-place="archive">
+          <img width="640" height="450" loading="lazy" src="/p-printer-1.webp" alt="">
+          <h3>طابعات صناعية ثلاثية الأبعاد</h3><p>تصميم وتصنيع خمس طابعات بتقنية الترسيب المنصهر FDM.</p><span>تفاصيل المشروع ←</span></a><a class="case-card" href="/ar/projects/cable-rehabilitation-robot.html" data-project="cable-rehabilitation-robot" data-place="archive">
+          <img width="640" height="450" loading="lazy" src="/p-rehab.webp" alt="">
+          <h3>روبوت تأهيل يعمل بالكابلات</h3><p>منظومة روبوتية لدراسة تحسين وضعية الجسم لدى الأطفال المصابين بالشلل الدماغي.</p><span>تفاصيل المشروع ←</span></a><a class="case-card" href="/ar/projects/waiter-robots.html" data-project="waiter-robots" data-place="archive">
+          <img width="640" height="450" loading="lazy" src="/p-waiter-m.webp" alt="">
+          <h3>روبوتات تقديم الطعام</h3><p>تصميم وتصنيع وتجميع سبعة روبوتات لنقل الطعام وتقديمه في المطاعم.</p><span>تفاصيل المشروع ←</span></a><a class="case-card" href="/ar/projects/dual-purpose-cnc.html" data-project="dual-purpose-cnc" data-place="archive">
+          <img width="640" height="450" loading="lazy" src="/p-cnc-m.webp" alt="">
+          <h3>آلة CNC مزدوجة الاستخدام</h3><p>آلة لتشغيل الخشب والمعادن الخفيفة بطاولة تقارب متراً في متر.</p><span>تفاصيل المشروع ←</span></a><a class="case-card" href="/ar/projects/dental-aligners.html" data-project="dental-aligners" data-place="archive">
+          <img width="640" height="450" loading="lazy" src="/p-dental-m.webp" alt="">
+          <h3>قوالب تقويم الأسنان والقشور المتحركة</h3><p>دراسة قابلية إنتاج قوالب تقويم الأسنان والقشور المتحركة بالطباعة ثلاثية الأبعاد.</p><span>تفاصيل المشروع ←</span></a><a class="case-card" href="/ar/projects/conveyor-3d-printer.html" data-project="conveyor-3d-printer" data-place="archive">
+          <img width="640" height="450" loading="lazy" src="/p-conveyor.webp" alt="">
+          <h3>طابعة ثلاثية الأبعاد بسير ناقل</h3><p>طابعة FDM تستخدم سيراً ناقلاً بدلاً من منصة طباعة ثابتة.</p><span>تفاصيل المشروع ←</span></a><a class="case-card" href="/ar/projects/jet-engine-model.html" data-project="jet-engine-model" data-place="archive">
+          <img width="640" height="450" loading="lazy" src="/p-maquette-m.webp" alt="">
+          <h3>نموذج مقطعي لمحرك نفاث</h3><p>نموذج تعليمي لمحرك نفاث مصنوع بالطباعة ثلاثية الأبعاد.</p><span>تفاصيل المشروع ←</span></a><a class="case-card" href="/ar/projects/cable-drawing-robot.html" data-project="cable-drawing-robot" data-place="archive">
+          <img width="640" height="450" loading="lazy" src="/p-painter.webp" alt="">
+          <h3>روبوت رسم بالكابلات</h3><p>روبوت يحوّل الصورة إلى خطوط ويرسمها بالقلم على لوحة.</p><span>تفاصيل المشروع ←</span></a></div>
+      </details>
+    </div></section><section class="block alt svp" id="workshop"><div class="wrap">
       <h2 class="sv-h">نماذج من أعمال التصنيع والتجميع</h2><p style="margin-bottom:20px">أعمال الفريق والورش المتعاونة</p>
       <div class="sv-what" data-lb><article class="sv-pj">
-          <button type="button" style="border:0;padding:0;cursor:zoom-in" data-full="/work-frame-welding.webp" data-alt="هيكل من فولاذ St37">
-            <img src="/work-frame-welding.webp" loading="lazy" alt="هيكل من فولاذ St37"></button>
-          <div><h3>هيكل من فولاذ St37</h3><p>قص الأنابيب والصفائح بالليزر ثم الثني واللحام بالأرغون وتركيب الصواميل البرشامية.</p></div></article><article class="sv-pj">
-          <button type="button" style="border:0;padding:0;cursor:zoom-in" data-full="/flange-pt.webp" data-alt="مجموعة إحكام من الفولاذ المقاوم للصدأ 304">
-            <img src="/flange-pt.webp" loading="lazy" alt="مجموعة إحكام من الفولاذ المقاوم للصدأ 304"></button>
-          <div><h3>مجموعة إحكام من الفولاذ المقاوم للصدأ 304</h3><p>الخراطة والثقب واللحام، ثم فحص اللحام بالسوائل المتغلغلة ومراجعة الأبعاد النهائية.</p></div></article><article class="sv-pj">
           <button type="button" style="border:0;padding:0;cursor:zoom-in" data-full="/ptfe-part-1.webp" data-alt="إنتاج حلقات إحكام من التفلون">
             <img src="/ptfe-part-1.webp" loading="lazy" alt="إنتاج حلقات إحكام من التفلون"></button>
           <div><h3>إنتاج حلقات إحكام من التفلون</h3><p>خراطة قطع PTFE على دفعات للاستخدام في بيئة مسببة للتآكل مع ضبط أبعاد أسطح الإحكام.</p></div></article><article class="sv-pj">
@@ -99,10 +151,10 @@
 </div></section>
 </main>
 <footer>
-  <div class="f-links"><a href="/ar/services.html">الخدمات</a><a href="/ar/projects.html">المشاريع</a><a href="/ar/about.html">فريقنا</a><a href="/ar/parts-manufacturing.html" data-service="parts-manufacturing" data-place="footer">التصنيع والتجميع حسب المخططات</a><a href="/ar/custom-machines.html" data-service="custom-machines" data-place="footer">تصميم الآلات والروبوتات حسب الطلب</a><a href="/ar/automation.html" data-service="automation" data-place="footer">أتمتة خطوط الإنتاج</a></div>
+  <div class="f-links"><a href="/ar/services.html">الخدمات</a><a href="/ar/projects.html">المشاريع</a><a href="/ar/about.html">فريقنا</a><a href="/ar/products.html">المنتجات</a><a href="/ar/guide.html">دليل الطلب والتعاون</a><a href="/ar/parts-manufacturing.html" data-service="parts-manufacturing" data-place="footer">التصنيع والتجميع حسب المخططات</a><a href="/ar/custom-machines.html" data-service="custom-machines" data-place="footer">تصميم الآلات والروبوتات حسب الطلب</a><a href="/ar/automation.html" data-service="automation" data-place="footer">أتمتة خطوط الإنتاج</a></div>
   © 2026 مجموعة انتها الهندسية — جميع الحقوق محفوظة
 </footer>
 <a href="tel:+989962233898" class="fab-phone" aria-label="اتصل بنا"><svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8.1 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></a>
-<script src="/assets/site.js?v=20261224-tri" defer></script>
+<script src="/assets/site.js?v=20261224-catalog1" defer></script>
 </body>
 </html>

@@ -26,11 +26,11 @@ DISAMBIG = {
 # ---------------------------------------------------------------- متن‌های کوتاه رابط
 UI = {
  "fa": {
-  "nav": [("services", "خدمات"), ("projects", "نمونه‌کارها"), ("about", "درباره و تیم")],
+  "nav": [("services", "خدمات و همکاری"), ("projects", "پروژه‌ها"), ("about", "درباره و تیم")],
   "contact": "تماس", "lang_label": "English", "call": "تماس تلفنی", "home": "خانه",
   "year": "سال", "view": "مشاهده ›", "photos": "تصویر", "who": "انجام‌دهنده",
   "examples": "نمونه‌ها:", "details": "جزئیات و پرسش‌های متداول ←", "quote": "درخواست برآورد قیمت ←",
-  "all_projects": "همه‌ی نمونه‌کارها ←", "all_services": "همه‌ی خدمات ←", "more_about": "درباره‌ی گروه و تیم ←",
+  "all_projects": "همه‌ی پروژه‌ها ←", "all_services": "همه‌ی خدمات ←", "more_about": "درباره‌ی گروه و تیم ←",
   "all_honors": "همه‌ی افتخارات ←",
   "key_facts": "در یک نگاه", "team_role": "انجام‌دهنده", "field": "حوزه", "service": "خدمت مرتبط",
   "awards": "افتخارات این پروژه", "similar": "پروژه‌ی مشابهی دارید؟",
@@ -96,7 +96,7 @@ HOME = {
  "fa": {
   "title": "گروه فنی مهندسی انتها | پیمانکار ساخت و مونتاژ ماشین‌آلات صنعتی",
   "desc": "پیمانکاری ساخت و مونتاژ مکانیکی طبق نقشه در تهران و اصفهان. انتها خرید مواد اولیه و قطعات استاندارد، ساخت، کنترل کیفیت و آزمون عملکرد مجموعه را بر عهده می‌گیرد.",
-  "cta1": "ساخت و مونتاژ طبق نقشه", "cta2": "نمونه‌کارها",
+  "cta1": "ساخت و مونتاژ طبق نقشه", "cta2": "پروژه‌ها",
   "about_kk": "معرفی", "about_h": "درباره‌ی گروه",
   "numbers": "در کارنامه‌ی اعضای گروه: ساخت ۸۰ ربات سورتر برای شرکت ملی پست و طراحی نسل سومی که در تیراژ ۲۰۰ دستگاه به تولید رسید، نخستین دستگاه تست پروتز زانو از این نوع در ایران، پنج پرینتر سه‌بعدی صنعتی، و جوایزی از جمله جایزه‌ی البرز نخبگانی و دو بار مقام دوم جشنواره‌ی جوان خوارزمی.",
   "svc_kk": "حوزه‌های کاری", "svc_h": "خدمات ما", "svc_p": "سه حوزه‌ی کاری؛ هر کدام با نمونه‌کار واقعی و صفحه‌ای با جزئیات و پرسش‌های متداول.",
@@ -181,14 +181,14 @@ FAQ = {
 
 # ---------------------------------------------------------------- صفحه‌ی نمونه‌کارها و درباره
 PROJECTS_PAGE = {
- "fa": {"title": "نمونه‌کارهای گروه فنی مهندسی انتها: ربات، دستگاه خاص‌منظوره، اتوماسیون و ساخت",
-        "desc": "۱۴ پروژه‌ی طراحی و ساخت اعضای گروه انتها: ربات‌های سورتر پستی، دستگاه تست پروتز زانو، شکل‌دهی چرخشی CNC بدنه‌ی کتری، پرینترهای سه‌بعدی صنعتی، CNC، ربات‌های گارسون، سازه‌ی ریلی و قالب تزریق.",
-        "kk": "نمونه‌کارها", "h1": "نمونه‌کارها",
-        "lead": "پروژه‌هایی که اعضای گروه طراحی کرده و ساخته‌اند؛ هر کدام صفحه‌ای با تصویرها، جزئیات فنی و انجام‌دهنده‌ی کار دارد."},
- "en": {"title": "Enteha Group projects: robots, special-purpose machines, automation and fabrication",
-        "desc": "14 design-and-build projects by Enteha's members: postal sorting robots, a knee prosthesis test rig, CNC spinning of kettle bodies, industrial 3D printers, a CNC, waiter robots, a rail-guided structure and an injection mould.",
-        "kk": "Projects", "h1": "Projects",
-        "lead": "Projects our members have designed and built; each has a page with photos, technical details and who did the work."},
+ "fa": {"title": "پروژه‌های ساخت و مونتاژ صنعتی | گروه فنی مهندسی انتها",
+        "desc": "پروژه‌های صنعتی تیم و کارگاه‌های همکار، از ساخت مجموعه‌ی آب‌بند استیل و فریم مکانیزم تا نصب پلتفرم ریلی، تجهیزات آزمون و ربات‌های متحرک.",
+        "kk": "پروژه‌ها", "h1": "پروژه‌های ساخت و مونتاژ صنعتی",
+        "lead": "در هر پروژه، تصاویر اجرا، جزئیات فنی و مراحل ساخت را ببینید."},
+ "en": {"title": "Industrial fabrication and assembly projects | Enteha Group",
+        "desc": "Explore steel assemblies, machine frames, a rail-guided platform, testing equipment and mobile robots from our team and workshop network.",
+        "kk": "Projects", "h1": "Industrial fabrication and assembly projects",
+        "lead": "See how the team and its workshop partners turn drawings into working assemblies."},
 }
 
 ABOUT_PAGE = {
@@ -956,6 +956,8 @@ SERVICES = [
     ["تحویل", "پس از بازرسی، مجموعه را مونتاژشده تحویل می‌دهیم. اگر نصب در محل هم می‌خواهید، هنگام استعلام اعلام کنید."],
    ],
    "projects": [
+    ["stainless-seal", "p-seal-3.webp", "مجموعه‌ی آب‌بند استیل ۳۰۴", "تراشکاری و سوراخ‌کاری CNC، جوش آرگون، آزمون مایع نافذ و کنترل ابعادی."],
+    ["mechanism-frame-st37", "p-frame-st37.webp", "فریم مکانیزم از فولاد St37", "برش لیزر قوطی و ورق، خم‌کاری، جوش آرگون و نصب مهره‌پرچ."],
     [
      "rail-guided-test-platform",
      "p-platform-m.webp",
@@ -968,18 +970,6 @@ SERVICES = [
      "p-sorter-1-m.webp",
      "تولید سری ربات‌های سورتر پستی",
      "ساخت و مونتاژ ۸۰ ربات برای شرکت ملی پست (۵۰ دستگاه برای تهران و ۳۰ دستگاه برای کرمانشاه).",
-    ],
-    [
-     "dental-aligners",
-     "p-dental-m.webp",
-     "الاینر ارتودنسی و لمینت دندان (۱۴۰۳)",
-     "امکان‌سنجی و تولید الاینر ارتودنسی و لمینت متحرک دندان با چاپ سه‌بعدی رزینی (DLP).",
-    ],
-    [
-     "jet-engine-model",
-     "p-maquette-m.webp",
-     "ماکت برش‌خورده‌ی موتور جت",
-     "ماکت آموزشی و نمایشی موتور جت، ساخته‌شده با چاپ سه‌بعدی.",
     ],
    ],
    "faq": [
@@ -1099,6 +1089,8 @@ SERVICES = [
     ["Delivery", "We deliver the assembled unit after inspection. If you also need on-site installation, mention it when requesting a quote."],
    ],
    "projects": [
+    ["stainless-seal", "p-seal-3.webp", "304 stainless steel sealing assembly", "CNC turning and drilling, TIG welding, liquid penetrant testing and dimensional inspection."],
+    ["mechanism-frame-st37", "p-frame-st37.webp", "St37 mechanism frame", "Laser cutting, bending, TIG welding and rivet nut installation."],
     [
      "rail-guided-test-platform",
      "p-platform-m.webp",
@@ -1116,18 +1108,6 @@ SERVICES = [
      "p-sorter-1-m.webp",
      "Series production of postal sorting robots",
      "Fabrication and assembly of 80 robots for Iran Post (50 units for Tehran and 30 for Kermanshah).",
-    ],
-    [
-     "dental-aligners",
-     "p-dental-m.webp",
-     "Dental aligners & veneers (2024)",
-     "Feasibility study and production of orthodontic aligners and removable veneers by resin (DLP) 3D printing.",
-    ],
-    [
-     "jet-engine-model",
-     "p-maquette-m.webp",
-     "Jet engine cutaway model",
-     "A jet engine cutaway model for display and training, made by 3D printing.",
     ],
    ],
    "faq": [
@@ -1324,6 +1304,105 @@ WHY = {
 # videos (اختیاری): ویدیوهای روی خود سایت؛ MP4 با H.264 و -movflags +faststart، پوستر JPG، w و h ابعاد ویدیو.
 PROJECTS = [
  {
+  "slug": "stainless-seal", "date": "", "year": {"fa": "", "en": ""},
+  "service": "parts-manufacturing", "who": [], "network": True,
+  "imgs": [
+   ["p-seal-3.webp", 1156, 868, "مجموعه‌ی آب‌بند و قطعات آن در کنار نقشه‌های ساخت", "Sealing assembly and components with fabrication drawings"],
+   ["p-seal-2.webp", 1156, 868, "مرور مدل، نقشه‌ها و قطعات", "Reviewing the model, drawings and parts"],
+   ["p-seal-1.webp", 868, 1156, "کنترل قطعه هنگام ماشین‌کاری", "Checking the part during machining"],
+   ["p-seal-4.webp", 868, 1156, "تراش بدنه‌ی استیل", "Turning the stainless steel body"],
+   ["p-seal-8.webp", 868, 1156, "ماشین‌کاری فلنج", "Machining a flange"],
+   ["p-seal-5.webp", 868, 1156, "جوش آرگون مجموعه", "TIG welding the assembly"],
+   ["flange-pt.webp", 721, 960, "آزمون مایع نافذ روی جوش", "Liquid penetrant inspection of the weld"],
+   ["p-seal-7.webp", 868, 1156, "اندازه‌گیری با کولیس", "Dimensional check with a caliper"],
+  ],
+  "fa": {
+   "title": "مجموعه‌ی آب‌بند استیل ۳۰۴",
+   "short": "ساخت مجموعه برای کار تحت فشار، از ماشین‌کاری قطعات تا جوش آرگون و بازرسی سطح جوش.",
+   "tags": ["استیل ۳۰۴", "ماشین‌کاری CNC", "جوش TIG", "آزمون PT"],
+   "desc": [
+    "در این پروژه، بدنه و فلنج‌های مجموعه‌ی آب‌بند از استیل ۳۰۴ ساخته شدند. نقشه‌ی ساخت مبنای تراشکاری، سوراخ‌کاری و کنترل ابعاد قطعات بود.",
+    "پس از آماده‌سازی قطعات و قرار دادن آن‌ها در موقعیت مونتاژ، نوبت به جوش آرگون رسید. برای بررسی عیوبی که به سطح جوش راه دارند، از آزمون مایع نافذ (PT) استفاده شد. در پایان، ابعاد مجموعه را دوباره با نقشه تطبیق دادند.",
+    "برای سفارش مجموعه‌ی مشابه، نقشه‌ی قطعات و مونتاژ، نوع سیال، فشار و دمای کار و معیار پذیرش جوش را مشخص کنید. اگر آزمون فشار یا نشتی لازم است، روش و شرایط آن را هم در درخواست بیاورید.",
+   ],
+  },
+  "en": {
+   "title": "304 stainless steel sealing assembly",
+   "short": "Machining, TIG welding and weld surface inspection for a sealing assembly intended for pressurised service.",
+   "tags": ["304 stainless steel", "CNC machining", "TIG welding", "Penetrant testing"],
+   "desc": [
+    "The body and flanges were made from 304 stainless steel. The team used the fabrication drawings to turn, drill and inspect the individual components.",
+    "After fit-up and TIG welding, the team used liquid penetrant testing (PT) to check for surface-breaking weld defects. Final inspection compared the dimensions of the assembled unit with the drawings.",
+    "For a similar assembly, send the part and assembly drawings, working fluid, operating pressure and temperature, and weld acceptance criteria. Specify any pressure or leak test procedure separately.",
+   ],
+  },
+ },
+ {
+  "slug": "mechanism-frame-st37", "date": "", "year": {"fa": "", "en": ""},
+  "service": "parts-manufacturing", "who": [], "network": True,
+  "imgs": [
+   ["p-frame-st37.webp", 1280, 720, "فریم مکانیزم روی میز مونتاژ", "Mechanism frame on the assembly table"],
+   ["work-tube-laser.webp", 540, 960, "برش لیزر پروفیل", "Tube laser cutting"],
+   ["work-frame-welding.webp", 960, 540, "جوش آرگون فریم", "TIG welding the frame"],
+   ["work-rivet-nut.webp", 540, 960, "نصب مهره‌پرچ", "Fitting rivet nuts"],
+  ],
+  "videos": [
+   dict(id="tube-laser", file="work-tube-laser.mp4", poster="work-tube-laser.webp", w=540, h=960, date="2024-07-14", duration="PT51S",
+        fa=dict(title="برش لیزر قوطی", desc="برش سر پروفیل و سوراخ‌ها از روی فایل طراحی."),
+        en=dict(title="Laser cutting the tubing", desc="Cutting the end profiles and holes from the design file.")),
+   dict(id="frame-welding", file="work-frame-welding.mp4", poster="work-frame-welding.webp", w=1280, h=720, date="2024-10-09", duration="PT8S",
+        fa=dict(title="جوشکاری فریم", desc="اتصال پروفیل‌ها به ورق‌های خم‌شده با جوش آرگون."),
+        en=dict(title="Frame welding", desc="TIG welding the tubes to the bent panels.")),
+   dict(id="rivet-nut", file="work-rivet-nut.mp4", poster="work-rivet-nut.webp", w=540, h=960, date="2024-10-09", duration="PT13S",
+        fa=dict(title="نصب مهره‌پرچ", desc="ایجاد محل اتصال پیچی روی ورق نازک."),
+        en=dict(title="Setting a rivet nut", desc="Adding a threaded mounting point to thin sheet.")),
+  ],
+  "fa": {
+   "title": "فریم مکانیزم از فولاد St37",
+   "short": "طراحی و ساخت فریم سبک از قوطی و ورق خم‌شده، با محل اتصال پیچی برای اجزای مکانیزم.",
+   "tags": ["برش لیزر", "خم‌کاری", "جوش آرگون", "مهره‌پرچ"],
+   "desc": [
+    "کارفرما به فریمی نیاز داشت که اجزای مکانیزم روی آن پیچ شوند و در عین استحکام کافی، سبک و کم‌هزینه باشد. برای اسکلت از قوطی فولادی St37 و برای صفحات نصب از ورق نازک همان جنس استفاده شد.",
+    "دستگاه لیزر لوله، سر قوطی‌ها و سوراخ‌های آن‌ها را در یک مرحله برش داد. ورق‌ها هم پس از برش لیزر، خم شدند تا لبه‌های خم‌شده به صفحات سفتی بدهند. قطعات روی میز مونتاژ کنار هم قرار گرفتند و با جوش آرگون به هم متصل شدند.",
+    "ضخامت کم ورق برای ایجاد رزوه‌ی مطمئن کافی نبود. با نصب مهره‌پرچ از یک سمت ورق، امکان باز و بسته کردن پیچ‌های مکانیزم فراهم شد، بدون آنکه وزن همه‌ی صفحات افزایش پیدا کند.",
+   ],
+  },
+  "en": {
+   "title": "St37 steel mechanism frame",
+   "short": "A lightweight frame combining steel tubing, folded sheet and threaded mounting points for a bolted mechanism.",
+   "tags": ["Laser cutting", "Sheet bending", "TIG welding", "Rivet nuts"],
+   "desc": [
+    "The client needed a stiff mounting frame with low weight and material cost. The design combined St37 steel tubing with thin mounting panels of the same steel grade.",
+    "A tube laser cut the end profiles and holes in one operation. Bending the laser-cut panels added stiffness along the edges. The fabricator positioned the components on the assembly table and TIG-welded them together.",
+    "The panels were too thin for reliable tapped threads. Rivet nuts installed from one side provided reusable threaded joints without increasing the thickness of every panel.",
+   ],
+  },
+ },
+ {
+  "slug": "rail-guided-test-platform",
+  "date": "2024",
+  "service": "parts-manufacturing",
+  "who": ["h", "a", "m"],
+  "year": {"fa": "۱۴۰۳", "en": "2024"},
+  "imgs": [["p-platform.webp", 586, 780, "", ""]],
+  "fa": {
+   "title": "پلتفرم متحرک ریلی روی استخر",
+   "short": "سکو و اتاقک متحرک ریلی روی استخر آزمون تصفیه‌ی آب: طراحی سازه، ساخت و نصب در محل.",
+   "desc": [
+    "برای استخر آزمون کیفیت تصفیه‌ی آب، سازه‌ی یک سکو و اتاقک متحرک ریلی را طراحی کردیم و ساختیم. پس از ساخت، مجموعه را به محل کارفرما بردیم و روی استخر نصب کردیم.",
+   ],
+   "tags": ["سازه‌ی جوشی", "ساخت", "نصب"],
+  },
+  "en": {
+   "title": "Rail-guided platform over a test pool",
+   "short": "A rail-guided platform and cabin over a water-treatment test pool: structural design, fabrication and on-site installation.",
+   "desc": [
+    "We designed and built the structure for a rail-guided platform and cabin for a water treatment test pool. We then transported the assembly to the client’s site and installed it over the pool.",
+   ],
+   "tags": ["Welded structure", "Fabrication", "Installation"],
+  },
+ },
+ {
   "slug": "postal-sorting-robots",
   "loops": [
    {"file": "sorter-rotation.mp4", "poster": "sorter-rotation.webp", "fa": "نمای چرخشی ربات", "en": "Rotating view"},
@@ -1500,6 +1579,41 @@ PROJECTS = [
   },
  },
  {
+  "slug": "karnak", "date": "2021", "year": {"fa": "۱۴۰۰ تا ۱۴۰۳", "en": "2021–2024"},
+  "service": "custom-machines", "who": ["h"], "producer": "LeaMech",
+  "imgs": [
+   ["p-karnak-1.webp", 1400, 1000, "کارناک با چرخ‌های مکانوم", "Karnak with mecanum wheels"],
+   ["p-karnak-2.webp", 1400, 867, "نمای جلو و کنتاکت‌های شارژ خودکار", "Front view and automatic charging contacts"],
+  ],
+  "videos": [
+   dict(id="karnak-mission", file="v-karnak-mission.mp4", poster="v-karnak-mission.jpg", w=1280, h=720, date="2026-11-04", duration="PT32S",
+        fa=dict(title="مأموریت کارناک", desc="خروج از ایستگاه شارژ، حرکت در جهت‌های مختلف بدون چرخاندن بدنه و بازگشت خودکار به ایستگاه."),
+        en=dict(title="Karnak on a test mission", desc="The robot leaves its charging station, changes direction without turning its chassis and docks automatically.")),
+  ],
+  "fa": {
+   "title": "ربات متحرک همه‌جهته‌ی کارناک",
+   "short": "توسعه‌ی بستر ربات‌های خدماتی کاچ و کارناک در لیمک و آزمون بازگشت خودکار کارناک به ایستگاه شارژ.",
+   "tags": ["ربات متحرک", "چرخ مکانوم", "شارژ خودکار", "لیمک"],
+   "desc": [
+    "حسن نصیری خونساری در تیم بین‌المللی لیمک (LeaMech) مسئول طراحی، ساخت و راه‌اندازی مکانیک دو ربات خدماتی بود. هدف، ساخت نمونه‌ی اولیه برای جابه‌جایی بار در صنعت و بررسی امکان دنبال‌کردن کاربر در مسیرهای ناهموار، از کمپینگ تا حمل تجهیزات امدادی در مناطق دور از دسترس خودرو بود.",
+    "کاچ، نمونه‌ی اول، با چهار چرخ و موتورهای استپر و نرم‌افزار مبتنی بر ROS مسیرهای مشخص را با کنترل موقعیت طی می‌کرد. در کارناک، چرخ‌های مکانوم امکان حرکت جانبی و مورب را بدون چرخش بدنه فراهم کردند. برای این نمونه چرخ‌ها از چین تأمین شدند و روی شاسی صلب نصب شدند.",
+    "کنترل کارناک با Raspberry Pi و Arduino Mega انجام می‌شد. حسن نصیری برای آزمون مسیرهای دایره‌ای و مربعی یک اپلیکیشن موبایل نوشت و سامانه‌ی شارژ خودکار مفهومی را طراحی کرد و ساخت. در آزمون اولیه، ربات از ایستگاه خارج شد، مأموریتش را انجام داد و دوباره به کنتاکت‌های شارژ متصل شد.",
+    "برای طراحی ربات متحرک متناسب با کار شما، وزن بار، وضعیت کف، عرض مسیر، جهت‌های حرکت و روش شارژ را بررسی می‌کنیم. مشخصات هر ربات بر اساس محیط کار و مأموریت آن تعیین می‌شود.",
+   ],
+  },
+  "en": {
+   "title": "Karnak omnidirectional mobile robot",
+   "short": "Development of the Kach and Karnak service robot platforms at LeaMech, including an automatic charging dock prototype.",
+   "tags": ["Mobile robotics", "Mecanum wheels", "Automatic docking", "LeaMech"],
+   "desc": [
+    "Hassan Nasiri Khonsari designed, built and commissioned the mechanics of two early service robots at LeaMech. The international team explored industrial load handling and person-following on uneven terrain for camping and transporting relief equipment beyond vehicle access.",
+    "Kach, the first prototype, followed programmed paths with four wheels, stepper motors, position control and ROS software. Karnak combined a rigid chassis with stepper motors and mecanum wheels sourced from China, allowing lateral and diagonal motion without rotating the chassis.",
+    "A Raspberry Pi and Arduino Mega controlled Karnak. Hassan developed a mobile app for testing circular and square paths and built a proof-of-concept charging dock. In the initial test, Karnak left the station, completed its mission and returned to engage the charging contacts.",
+    "For custom mobile robots, we review payload, floor conditions, aisle width, required directions of motion and charging method before specifying a platform.",
+   ],
+  },
+ },
+ {
   "slug": "industrial-3d-printers",
   "date": "2020",
   "service": "custom-machines",
@@ -1527,30 +1641,6 @@ PROJECTS = [
     "Frame, mechanism, motor selection, electronics, firmware and slicer tuning were all done independently.",
    ],
    "tags": ["3D printing", "Mechanism design", "Electronics & firmware"],
-  },
- },
- {
-  "slug": "rail-guided-test-platform",
-  "date": "2024",
-  "service": "parts-manufacturing",
-  "who": ["h", "a", "m"],
-  "year": {"fa": "۱۴۰۳", "en": "2024"},
-  "imgs": [["p-platform.webp", 586, 780, "", ""]],
-  "fa": {
-   "title": "پلتفرم متحرک ریلی روی استخر",
-   "short": "سکو و اتاقک متحرک ریلی روی استخر آزمون تصفیه‌ی آب: طراحی سازه، ساخت و نصب در محل.",
-   "desc": [
-    "برای استخر آزمون کیفیت تصفیه‌ی آب، سازه‌ی یک سکو و اتاقک متحرک ریلی را طراحی کردیم و ساختیم. پس از ساخت، مجموعه را به محل کارفرما بردیم و روی استخر نصب کردیم.",
-   ],
-   "tags": ["سازه‌ی جوشی", "ساخت", "نصب"],
-  },
-  "en": {
-   "title": "Rail-guided platform over a test pool",
-   "short": "A rail-guided platform and cabin over a water-treatment test pool: structural design, fabrication and on-site installation.",
-   "desc": [
-    "We designed and built the structure for a rail-guided platform and cabin for a water treatment test pool. We then transported the assembly to the client’s site and installed it over the pool.",
-   ],
-   "tags": ["Welded structure", "Fabrication", "Installation"],
   },
  },
  {
