@@ -471,3 +471,40 @@ html[lang=ar] .pp>*{min-width:0}
 @media(min-width:861px) and (max-width:1100px){nav .wrap{flex-wrap:wrap}.menu{order:3;width:100%;justify-content:center}}
 @media(max-width:980px){.visual-service{max-width:540px;width:100%;margin:auto}}
 @media(max-width:560px){nav .brand{font-size:13px}.tools{gap:4px}.lang{padding:5px 8px}nav .wrap{gap:6px}.strip-head h2.sv-h{font-size:21px}}
+
+/* Page introductions: copy and artwork share the first screen. */
+.illustrated{background:radial-gradient(ellipse at 30% 100%,#323337 0,transparent 58%),linear-gradient(125deg,#15191d,#282e34);padding:clamp(28px,4vw,60px) 0}
+.illustrated .wrap{display:grid;max-width:1220px;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(28px,4vw,64px);grid-template-areas:"heading art" "details art";grid-template-rows:auto auto}
+.hero-heading{grid-area:heading;align-self:end}
+.hero-details{grid-area:details;align-self:start}
+.illustrated h1{font-size:clamp(27px,2.7vw,39px);line-height:1.42;text-wrap:balance}
+.illustrated .kk{display:flex;gap:10px;align-items:center}
+.illustrated .kk::before{content:"";width:30px;height:2px;background:currentColor}
+.illustrated .crumbs{color:#b4bac2;margin-bottom:14px}
+.illustrated .lead{color:#dde0e3}
+.hero-visual{grid-area:art;align-self:center;min-width:0}
+.hero-art,.hero-scenes{display:block;width:100%;border-radius:20px;box-shadow:0 20px 48px -16px #0009,0 0 0 1px #ffffff24}
+.hero-art{object-fit:cover;aspect-ratio:16/9}
+.hero-art[src="/cover.webp"]{aspect-ratio:3/1}
+.hero-scenes{display:grid;grid-template-columns:1.3fr 1fr;grid-template-rows:1fr 1fr;aspect-ratio:1.8;gap:5px;overflow:hidden}
+.hero-scenes img{display:block;width:100%;height:100%;min-height:0;object-fit:cover}
+.hero-scenes img:first-child{grid-row:span 2}
+.hero-visual .pp-gal .cap{color:#d1d5da}
+.hero-visual .thumbs button{background:white}
+.hero-visual .trio{max-width:420px;margin:auto}
+.hero-visual .trio img{width:37%;height:auto;aspect-ratio:1}
+.hero-details .btn{font-size:14px;padding:11px 16px}
+.hero-details .btn-gold ~ .btn-gold{background:transparent;color:#ffc99e;padding-inline:0}
+.hero-details .btn-gold ~ .btn-gold:hover{text-decoration:underline}
+.service-context{display:grid;grid-template-columns:1fr 1fr;gap:24px;color:var(--muted);margin-bottom:26px}
+.pp>.pp-box{margin:0}
+@media(max-width:860px){
+ .illustrated .wrap{max-width:660px;grid-template-columns:minmax(0,1fr);grid-template-areas:"heading" "art" "details";gap:16px}
+ .illustrated h1{margin-bottom:0}
+ .illustrated .lead{font-size:15px}
+ .illustrated .btns{justify-content:flex-start;margin-top:12px}
+ .hero-visual .trio{max-width:340px}
+ .hero-visual .pp-gal{max-width:500px;margin:auto}
+ .service-context{grid-template-columns:1fr;gap:12px}
+}
+.hero-visual [data-project-gallery="dmd-powder-feeder"] .thumbs{grid-template-columns:repeat(6,minmax(0,1fr))}

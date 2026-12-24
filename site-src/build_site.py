@@ -188,7 +188,7 @@ def head(L, title, desc, path, alt_path, nodes, og_img="/og-image.jpg", og_type=
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v={v}-tri">
+<link rel="stylesheet" href="/assets/site.css?v={v}-hero1">
 </head>
 <body>
 """
@@ -267,7 +267,7 @@ def build_package(L):
     nodes = [org_ref(), breadcrumbs(path, crumbs), service,
              webpage(L, path, d["title"], d["desc"], mainEntity={"@id": service["@id"]})]
     actions = f'<div class="btns">{quote_email(L, path)}<a class="btn btn-ghost" href="#contact">{UI[L]["start"]}</a></div>'
-    body = page_hero(L, SERVICES_PAGE[L]["kk"], d["h1"], [d["lead"]], crumbs=crumbs[:2]+[(d["nav"], None)], btns=actions)
+    body = page_hero(L, SERVICES_PAGE[L]["kk"], d["h1"], [d["lead"]], crumbs=crumbs[:2]+[(d["nav"], None)], btns=actions, visual=SUBCONTRACT)
     def items(rows):
         return "".join(f"<li><h3>{t}</h3><p>{p}</p></li>" for t, p in rows)
     body += f"""
@@ -332,17 +332,34 @@ def footer(L):
 """
 
 
-def page_hero(L, kk, h1, leads=(), crumbs=None, meta=None, btns=""):
+def hero_art(key):
+    if key == "about":
+        portraits = "".join(f'<img src="/{PEOPLE[k]["por"]}" width="420" height="420" alt="">' for k in ("h","a","m"))
+        return f'<div class="trio">{portraits}</div>'
+    if key == "projects":
+        return ('<div class="hero-scenes">' + "".join(f'<img src="/{pic}.webp" alt="">' for pic in
+                ("p-platform-m", "knee-motion", "sorter-clean")) + '</div>')
+    src = f"assets/{key}.webp" if key in SVC else {
+        SUBCONTRACT: "work-frame-welding.webp", "services": "cover.webp", "index": "cover.webp"
+    }[key]
+    return f'<img class="hero-art" src="/{src}" fetchpriority="high" alt="">'
+
+
+def page_hero(L, kk, h1, leads=(), crumbs=None, meta=None, btns="", visual="", gallery=""):
     c = ""
     if crumbs:
         c = '<div class="crumbs">' + '<span class="sep">/</span>'.join(
             f'<a href="{p}">{n}</a>' if p else f'<span aria-current="page">{n}</span>' for n, p in crumbs) + "</div>"
     m = ('<div class="ph-meta">' + "".join(meta) + "</div>") if meta else ""
     ls = "".join(f'<p class="lead">{x}</p>' for x in leads)
-    return f"""<header class="page-hero"><div class="wrap">
-  {c}<div class="kk">{kk}</div><h1>{h1}</h1>{ls}{m}{btns}
-</div></header>
-"""
+    art = gallery or (hero_art(visual) if visual else "")
+    if art:
+        return f"""<header class="page-hero illustrated"><div class="wrap">
+          <div class="hero-heading">{c}<div class="kk">{kk}</div><h1>{h1}</h1></div>
+          <div class="hero-visual">{art}</div>
+          <div class="hero-details">{ls}{m}{btns}</div>
+        </div></header>"""
+    return f'<header class="page-hero"><div class="wrap">{c}<div class="kk">{kk}</div><h1>{h1}</h1>{ls}{m}{btns}</div></header>'
 
 
 def head_block(kk, h, p=""):
@@ -570,7 +587,7 @@ def build_services(L):
     inds = "".join(f"<li>{x}</li>" for x in WHY[L]["industry_list"])
     faq = "".join(f'<details class="reveal"><summary>{q}</summary><p>{a}</p></details>' for q, a in FAQ[L])
     btns = f'<div class="btns"><a class="btn btn-gold" href="#contact">{u["start"]}</a></div>'
-    body = page_hero(L, s["kk"], s["h1"], [s["lead"]], crumbs=[(u["home"], url("index", L)), (s["kk"], None)], btns=btns) + f"""
+    body = page_hero(L, s["kk"], s["h1"], [s["lead"]], crumbs=[(u["home"], url("index", L)), (s["kk"], None)], btns=btns, visual="services") + f"""
 <section class="block alt" id="lines"><div class="wrap">
   {head_block(s["kk"], s["svc_h"])}
   <div class="svc-grid">{svcs}</div>
@@ -632,7 +649,7 @@ def build_service(s, L):
             f'<a class="btn btn-ghost" href="tel:{PHONE}">{svg(ICON["phone"], 17)}<span class="ltr">{PHONE_TXT[L]}</span></a></div>')
     if slug == "parts-manufacturing":
         btns = btns.replace("</div>", quote_email(L, path) + "</div>")
-    body = page_hero(L, sp["kk"], d["h1"], d["lead"], crumbs=[(n, p if i < 2 else None) for i, (n, p) in enumerate(crumbs)], btns=btns) + f"""
+    body = page_hero(L, sp["kk"], d["h1"], [d["card_p"]], visual=slug, crumbs=[(n, p if i < 2 else None) for i, (n, p) in enumerate(crumbs)], btns=btns) + f"""
 <div class="svp">
 <section class="block"><div class="wrap">
   <h2 class="sv-h">{u["glance"]}</h2>
@@ -641,6 +658,7 @@ def build_service(s, L):
 </div></section>
 <section class="block alt"><div class="wrap">
   <h2 class="sv-h">{d["what_h"]}</h2>
+  <div class="service-context">{"".join(f"<p>{line}</p>" for line in d["lead"])}</div>
   <ul class="sv-what">{what}</ul>
 </div></section>
 <section class="block"><div class="wrap">
@@ -678,7 +696,7 @@ def build_projects_index(L):
                  {"@type": "ListItem", "position": i + 1, "url": absu(url("project", L, p["slug"])), "name": plain(p[L]["title"])} for i, p in enumerate(PROJECTS)]}),
              breadcrumbs(path, [(u["home"], url("index", L)), (s["h1"], path)])]
     rows = "".join(project_row(p, i, L, "projects") for i, p in enumerate(PROJECTS))
-    body = page_hero(L, s["kk"], s["h1"], [s["lead"]], crumbs=[(u["home"], url("index", L)), (s["h1"], None)]) + f"""
+    body = page_hero(L, s["kk"], s["h1"], [s["lead"]], crumbs=[(u["home"], url("index", L)), (s["h1"], None)], visual="projects") + f"""
 <section class="block"><div class="wrap"><ol class="p-list reveal">{rows}</ol></div></section>
 {work_samples(L)}
 <div class="wrap">{more(L, url(SUBCONTRACT, L), PACKAGE[L]["h1"])}</div>
@@ -827,15 +845,15 @@ def build_project(p, i, L):
     meta = ([f'<span class="yr">{p["year"][L]}</span>'] if p["year"][L] else []) + [f"<span>{t}</span>" for t in d["tags"]]
     watch = "تماشای ویدیوهای پروژه" if L == "fa" else "Watch project videos"
     jump = f'<div class="btns"><a class="btn btn-gold" href="#videos">▶ {watch}</a></div>' if vids else ""
-    body = page_hero(L, PROJECTS_PAGE[L]["kk"], d["title"], [d["short"]], btns=jump,
+    body = page_hero(L, PROJECTS_PAGE[L]["kk"], d["title"], [d["short"]], btns=jump, gallery=gallery,
                      crumbs=[(u["home"], url("index", L)), (PROJECTS_PAGE[L]["h1"], url("projects", L)), (d["title"], None)], meta=meta) + f"""
 <section class="block"><div class="wrap">
   <div class="pp">
-    <div class="reveal">{gallery}{project_documents(p["slug"], L)}</div>
     <div class="pp-txt reveal">
       {"".join(f"<p>{x}</p>" for x in d["desc"])}
-      <div class="pp-box"><h2>{u["key_facts"]}</h2><table class="pp-facts">{facts}</table></div>
+{project_documents(p["slug"], L)}
     </div>
+    <div class="pp-box reveal"><h2>{u["key_facts"]}</h2><table class="pp-facts">{facts}</table></div>
   </div>
 </div></section>{vids}
 <section class="block" style="padding-top:{"44px" if vids else "10px"}"><div class="wrap">
@@ -868,7 +886,7 @@ def build_about(L):
     tl = "".join(f'<div class="tl reveal{" team" if e["team"] else ""}"><div class="row"><span class="when">{e[L][0]}</span><span class="who">{avs(e["who"], L)}</span></div>'
                  f'<h3>{e[L][1]}</h3><div class="org">{e[L][2]}</div><p class="d">{e[L][3]}</p></div>' for e in EXPERIENCE)
     yr = fa_num(pm["year"]) if L == "fa" else pm["year"]
-    body = page_hero(L, a["kk"], a["h1"], crumbs=[(u["home"], url("index", L)), (a["kk"], None)]) + f"""
+    body = page_hero(L, a["kk"], a["h1"], crumbs=[(u["home"], url("index", L)), (a["kk"], None)], visual="about") + f"""
 <section class="block" id="about"><div class="wrap">
   {about_block(L)}
 </div></section>
@@ -1038,7 +1056,7 @@ def ar_project_card(slug):
             f'<img src="/{img}" loading="lazy" alt=""><div><h3>{title}</h3><p>{summary}</p></div></a>')
 
 
-def ar_page(key, title, lead, body, parent=None, image="/og-image.jpg"):
+def ar_page(key, title, lead, body, parent=None, image="/og-image.jpg", gallery=""):
     path = url("project","ar",key) if key in PROJ else url(key,"ar")
     en = path[3:]
     crumbs = [("الرئيسية","/ar/")]
@@ -1065,7 +1083,7 @@ def ar_page(key, title, lead, body, parent=None, image="/og-image.jpg"):
     btns = '<div class="btns"><a class="btn btn-gold" href="#contact">اطلب عرض سعر</a>'
     if key == "index":
         btns += '<a class="btn btn-ghost" href="/ar/mechanical-subcontracting.html">تعهيد الأعمال الميكانيكية</a>'
-    intro = page_hero("ar", NAME["ar"], title, [lead], crumbs=crumbs[:-1], btns=btns+"</div>")
+    intro = page_hero("ar", NAME["ar"], title, [lead], crumbs=crumbs[:-1], btns=btns+"</div>", visual=key, gallery=gallery)
     write(path, head("ar",seo,lead,path,en,nodes,og_img=image) + nav("ar",parent or key,en)
           + intro + body + contact_section("ar",path) + footer("ar"))
 
@@ -1115,7 +1133,7 @@ def build_arabic():
         gallery_data = dict(p, ar={"title":title}, loops=[dict(v,ar=title+" · "+str(i+1)) for i,v in enumerate(p.get("loops",[]))],
                             imgs=[(*im[:4],title+" · "+str(i+1)) for i,im in enumerate(p["imgs"])])
         gallery = motion_gallery(gallery_data,"ar")
-        body = f'<section class="block"><div class="wrap pp">{gallery}<div><h2>تفاصيل المشروع</h2><p>{detail}</p>'
+        body = f'<section class="block"><div class="wrap"><div><h2>تفاصيل المشروع</h2><p>{detail}</p>'
         body += more("ar",url(p["service"],"ar"),SERVICES_AR[p["service"]][0])+"</div></div></section>"
         if slug in PROJECT_DOCUMENTS:
             body += more("ar","/downloads/"+PROJECT_DOCUMENTS[slug]["files"]["en"],"كتالوج الجهاز بالإنجليزية (PDF)")
@@ -1125,7 +1143,7 @@ def build_arabic():
             for v in videos:
                 body += f'<div><video style="width:100%;max-height:440px" controls playsinline preload="none" data-id="{slug}" poster="/{v["poster"]}" src="/{v["file"]}"></video><h3>{FILMS[v["file"]]}</h3></div>'
             body += '</div></div></section>'
-        ar_page(slug,title,summary,body,"projects",f"/og/{slug}.jpg")
+        ar_page(slug,title,summary,body,"projects",f"/og/{slug}.jpg",gallery=gallery)
 
 
 if __name__ == "__main__":
