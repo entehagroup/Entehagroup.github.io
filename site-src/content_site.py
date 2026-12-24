@@ -220,8 +220,8 @@ HERO = {
   "en": "<b>Mechanical fabrication and assembly</b> to your drawings",
  },
  "lead": {
-  "fa": "نقشه‌های ساخت و مونتاژ را بفرستید. مواد اولیه و قطعات استاندارد را می‌خریم، قطعات سفارشی را می‌سازیم و مجموعه‌ی مونتاژشده را پس از کنترل کیفیت و آزمون عملکرد تحویل می‌دهیم.",
-  "en": "Send us your part and assembly drawings. We source materials and standard components, fabricate custom parts and deliver the assembled unit after inspection and functional testing.",
+  "fa": "برای یک پروژه لازم نیست تیم مکانیک دائمی تشکیل دهید. نقشه‌ها را به ما بسپارید تا خرید، ماشین‌کاری، برش لیزر و جوشکاری را هماهنگ کنیم و مجموعه را پس از مونتاژ و آزمون تحویل دهیم.",
+  "en": "Need a mechanical team for one project? Send your drawings. We coordinate sourcing, machining, laser cutting and welding, then assemble and test the unit before delivery.",
  },
  "eyebrow": {"fa": "تهران و اصفهان · پذیرش سفارش از سراسر ایران", "en": "Tehran & Isfahan · Serving all of Iran"},
 }
@@ -932,7 +932,7 @@ SERVICES = [
     ["مونتاژ مکانیکی طبق نقشه‌ی کارفرما", "شاسی و قطعات را طبق نقشه‌های ساخت آماده می‌کنیم و هنگام مونتاژ، نحوه‌ی قرارگیری و جفت‌شدن قطعات را بررسی می‌کنیم."],
     ["خرید مواد اولیه و قطعات استاندارد", "طبق مشخصات سفارش، مواد اولیه، بلبرینگ، موتور، گیربکس، ریل و واگن، پیچ و مهره و تجهیزات پنوماتیک را تأمین می‌کنیم."],
     ["عملیات حرارتی و پوشش سطحی", "در صورت نیاز قطعه، کارگاه مناسب را انتخاب می‌کنیم و عملیات حرارتی و پوشش سطحی را طبق مشخصات نقشه پیگیری می‌کنیم."],
-    ["ماشین‌کاری CNC", "تراش و فرز CNC قطعه‌های دقیق طبق نقشه و تلرانس‌های شما."],
+    ["ماشین‌کاری CNC", "تراش و فرز CNC طبق نقشه و تلرانس‌های شما، با امکان ماشین‌کاری چهارمحور."],
     ["برش لیزر، خم‌کاری و نورد ورق", "ساخت قطعه‌های ورقی، بدنه و پوشش دستگاه‌ها."],
     [
      "سازه‌های جوشی فولادی و استیل ۳۱۶",
@@ -940,7 +940,7 @@ SERVICES = [
     ],
     ["محفظه و مخزن تحت فشار", "برای یکی از کارفرمایان، محفظه‌ی تحت فشار را طبق نقشه ساختیم."],
     ["قالب تزریق پلاستیک", "طراحی و ماشین‌کاری قالب تزریق پلاستیک."],
-    ["چاپ سه‌بعدی قطعه و نمونه", "نمونه‌ی اولیه، ماکت و قطعه با چاپ سه‌بعدی FDM و رزینی (DLP)."],
+    ["چاپ سه‌بعدی قطعه و نمونه", "برای نمونه‌سازی چهار چاپگر FDM در اختیار داریم که یکی از آن‌ها چندرنگ است. چاپ رزینی (DLP) هم امکان‌پذیر است."],
     ["بازرسی ابعادی و جوش (GD&amp;T)", "کنترل ابعاد، تلرانس‌های هندسی و کیفیت جوش پیش از تحویل."],
     ["مهندسی معکوس", "تهیه‌ی نقشه از روی قطعه‌ی موجود، وقتی نقشه در دست نیست."],
    ],
@@ -1066,7 +1066,7 @@ SERVICES = [
     ["Build-to-print mechanical assembly", "We fabricate frames and parts to your drawings and check how the components align and fit together during assembly."],
     ["Materials and standard components", "We source raw materials, bearings, motors, gearboxes, linear rails and carriages, fasteners and pneumatic components to your specifications."],
     ["Heat treatment and surface coatings", "Where specified, we select the workshops and manage heat treatment and coating to the requirements on your drawings."],
-    ["CNC machining", "CNC turning and milling of precision parts to your drawings and tolerances."],
+    ["CNC machining", "CNC turning and milling to your drawings and tolerances, including four-axis machining."],
     ["Laser cutting, bending and rolling", "Sheet-metal parts, machine frames, housings and covers."],
     [
      "Welded structures in steel and 316 stainless",
@@ -1074,7 +1074,7 @@ SERVICES = [
     ],
     ["Pressure vessels and enclosures", "Our past work includes a pressure chamber built to a customer’s drawings."],
     ["Plastic injection moulds", "Design and machining of plastic injection moulds."],
-    ["3D-printed parts and prototypes", "Prototypes, models and parts by FDM and resin (DLP) 3D printing."],
+    ["3D-printed parts and prototypes", "Four FDM printers are available for prototyping, including one multicolour printer. We also offer resin printing (DLP)."],
     [
      "Dimensional and weld inspection (GD&amp;T)",
      "Checking dimensions, geometric tolerances and weld quality before delivery.",
@@ -2228,3 +2228,60 @@ PROJECT_DOCUMENTS = {
         "covers": {lang: f"Enteha-PSM-Catalogue-{lang}-v4.0.jpg" for lang in ("fa", "en")},
     },
 }
+
+# واگذاری بخش مکانیکی پروژه به پیمانکار فرعی
+SUBCONTRACT = "mechanical-subcontracting"
+PACKAGE = {
+ "fa": {
+  "title": "پیمانکار فرعی ساخت و مونتاژ مکانیکی برای شرکت‌های مهندسی | انتها",
+  "nav": "واگذاری بخش مکانیکی پروژه",
+  "h1": "پیمانکار فرعی ساخت و مونتاژ مکانیکی پروژه‌های صنعتی",
+  "desc": "بخش مکانیکی پروژه را با یک قرارداد به انتها بسپارید. از بررسی نقشه و تأمین قطعات تا مدیریت کارگاه‌ها، مونتاژ و آزمون در تهران و اصفهان برای سراسر ایران.",
+  "lead": "اگر قرارداد اصلی را گرفته‌اید و برای اجرای بخشی از آن به تیم مکانیک نیاز دارید، می‌توانید همان بخش را به انتها بسپارید. شما مشخصات و معیار تحویل را تعیین می‌کنید. ما ساخت را پیگیری می‌کنیم و مجموعه را پس از مونتاژ و آزمون تحویل می‌دهیم.",
+  "who": "چه زمانی برون‌سپاری ساخت به‌صرفه است؟",
+  "cases": [
+   ("شرکت‌های مهندسی و پیمانکاران اصلی", "اگر نقشه‌ها آماده است، محدوده‌ی یک زیرمجموعه را مشخص کنید. تأمین مواد، تراشکاری، برش لیزر، جوشکاری و هماهنگی تحویل قطعات با ماست. تیم شما روی یکپارچه‌سازی پروژه تمرکز می‌کند."),
+   ("شرکت‌های برق، الکترونیک و اتوماسیون", "برای ساخت بدنه، شاسی یا پایه‌ی نصب تجهیزات، ابعاد قطعات برقی، محل اتصال‌ها و فضای لازم برای کابل‌کشی و دسترسی را بفرستید. اگر نقشه ندارید، طراحی مکانیکی را جداگانه برآورد می‌کنیم."),
+   ("شرکت‌های دولتی و واحدهای تدارکات", "برای استعلام یک مجموعه‌ی کامل، مشخصات فنی، اقلامی که خودتان تأمین می‌کنید و مدارک لازم برای تحویل را اعلام کنید. به این ترتیب می‌توان هزینه‌ی ساخت، مونتاژ و آزمون را در یک پیشنهاد بررسی کرد."),
+   ("کارخانه‌ها و خطوط تولید", "برای تعویض یک مجموعه یا سفارش دوره‌ای قطعات، نقشه‌ی آخرین نسخه، تعداد هر سری و فرصت توقف خط را مشخص کنید. اگر قطعه باید با تجهیزات موجود جفت شود، ابعاد محل نصب را هم بررسی می‌کنیم.")],
+  "example": "یک تجربه از واگذاری ساخت طبق نقشه",
+  "story": "یک شرکت نقشه‌های مجموعه را کامل کرده بود، ولی فقط در دوره‌ی ساخت به نیروی پیگیری کارگاه‌ها نیاز داشت. به‌جای استخدام نیرو برای همین دوره، ساخت و مونتاژ را به ما سپرد. تیم ما کار تراشکار، لیزرکار و جوشکار را هماهنگ کرد، قطعات را کنترل کرد و مجموعه را پس از مونتاژ و آزمون تحویل داد.",
+  "steps_h": "قبل از شروع درباره‌ی چه چیزهایی توافق می‌کنیم؟",
+  "steps": [
+   ("مرز مسئولیت‌ها", "روی فهرست قطعات مشخص می‌کنیم چه اقلامی با کارفرماست، ما چه می‌سازیم و نصب و راه‌اندازی تا کجا در قرارداد است."),
+   ("نقشه و نمونه‌ی اول", "نسخه‌ی نقشه، تلرانس‌های حساس و محل اتصال به سایر اجزا را بررسی می‌کنیم. برای تولید سری، روش تأیید نمونه‌ی اول را پیش از شروع تیراژ تعیین می‌کنیم."),
+   ("کنترل و تحویل", "درباره‌ی ابعاد کنترلی، آزمون عملکرد و مدارک تحویل توافق می‌کنیم. در سفارش‌های تکراری، در صورت نیاز گیج یا فیکسچر آزمون می‌سازیم.")],
+  "brief": "نام شرکت، شرح بخش واگذارشده، تعداد نمونه و تیراژ هر سری، شهر، موعد تحویل و معیار قبولی را بفرستید. اگر طراحی یا تحقیق و توسعه لازم است، آن را جدا از ساخت قیمت‌گذاری می‌کنیم.",
+  "work": "تجربه‌های ساخت قطعات و مجموعه‌های صنعتی",
+  "caption": "نمونه‌هایی از کار تیم و کارگاه‌های همکار در ساخت تک‌مجموعه و تولید سری",
+ },
+ "en": {
+  "title": "Mechanical Subcontractor for Engineering Projects in Iran | Enteha",
+  "nav": "Mechanical subcontracting",
+  "h1": "Mechanical fabrication and assembly for prime contractors",
+  "desc": "Outsource a mechanical work package to Enteha in Iran. We coordinate sourcing, fabrication, assembly and testing through teams in Tehran and Isfahan.",
+  "lead": "If you have won a contract and need a mechanical team for one phase, assign us a subassembly. You define the interfaces and acceptance criteria. We manage the workshops and deliver the assembled, tested unit.",
+  "who": "When does it make sense to outsource?",
+  "cases": [
+   ("Engineering firms and prime contractors", "Define the subassembly on your drawings. We manage materials, machining, laser cutting, welding and part deliveries while your engineers focus on system integration."),
+   ("Electrical and automation teams", "For equipment housings, frames or mounts, share component dimensions, mounting points, cable routes and service clearances. We can quote mechanical design separately if drawings are unavailable."),
+   ("Public-sector procurement teams", "Specify the technical requirements, customer-supplied items and handover documents. This lets you review fabrication, assembly and testing in one proposal."),
+   ("Factories and production lines", "For replacement assemblies or repeat batches, specify drawing revisions, lot sizes and downtime windows. We review mounting dimensions where parts must fit existing equipment.")],
+  "example": "A build-to-print handover",
+  "story": "A company had finished its assembly drawings and needed someone to supervise suppliers only during fabrication. It outsourced the assembly to us instead of hiring for that phase. We coordinated turning, laser cutting and welding, inspected the parts and delivered the assembled unit after testing.",
+  "steps_h": "What we agree before fabrication",
+  "steps": [
+   ("Scope", "Mark customer-supplied items on the bill of materials. Determine who builds each part and whether installation and commissioning are included."),
+   ("Drawings and first article", "Review revisions, critical tolerances and mating interfaces. For batch orders, agree on first-article approval before production."),
+   ("Inspection and delivery", "Define measurements, functional tests and handover documents. We build gauges or test fixtures for repeat orders when needed.")],
+  "brief": "Include your company, scope, prototype and batch quantities, delivery city, deadline and acceptance criteria. We quote design and R&D separately from fabrication.",
+  "work": "Industrial parts and assemblies from our workshop network",
+  "caption": "Examples of single assemblies and batch production by our team and partner workshops",
+ },
+}
+WORK_SAMPLES = [
+ ("work-frame-welding", ("فریم مکانیزم از فولاد St37", "قوطی و ورق را با لیزر برش دادیم. پس از خم‌کاری ورق، قطعات را با جوش آرگون به هم متصل کردیم و مهره‌پرچ‌ها را نصب کردیم."), ("St37 steel mechanism frame", "We laser-cut the tubing and sheet, bent the panels, TIG-welded the frame and installed rivet nuts.")),
+ ("flange-pt", ("مجموعه‌ی آب‌بند استیل ۳۰۴", "پس از تراشکاری و سوراخ‌کاری CNC و جوش آرگون، سطح جوش را با آزمون مایع نافذ (PT) بررسی کردیم و ابعاد نهایی را با نقشه تطبیق دادیم."), ("304 stainless sealing assembly", "After CNC turning, drilling and TIG welding, we used liquid penetrant testing on the weld and checked final dimensions against the drawing.")),
+ ("ptfe-part-1", ("تولید سری قطعه و واشر تفلون", "برای آب‌بندی در محیط خورنده، قطعات PTFE را با تراش CNC در تیراژ ساختیم. ابعاد محل آب‌بندی در هر سری اهمیت داشت."), ("Batch production of PTFE seals", "We CNC-turned PTFE parts and washers for use in a corrosive environment, paying particular attention to sealing dimensions across the batch.")),
+ ("spline-shaft-1", ("شفت فولادی با دو سر هزارخار", "برای انتقال گشتاور، هر دو سر شفت را ماشین‌کاری کردیم. نحوه‌ی درگیری هزارخار با قطعه‌ی مقابل در هر دو سمت اهمیت داشت."), ("Double-ended splined shaft", "We machined splines at both ends of a steel shaft to transmit torque. Each end needed to engage its mating component correctly.")),
+]

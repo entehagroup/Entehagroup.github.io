@@ -24,6 +24,7 @@
 
 - [Home](https://entehagroup.github.io/): overview
 - [Services](https://entehagroup.github.io/services.html): service lines, process and FAQ
+- [Mechanical fabrication and assembly for prime contractors](https://entehagroup.github.io/mechanical-subcontracting.html): Outsource a mechanical work package to Enteha in Iran. We coordinate sourcing, fabrication, assembly and testing through teams in Tehran and Isfahan.
 - [Build-to-print fabrication and mechanical assembly](https://entehagroup.github.io/parts-manufacturing.html): We can handle purchasing, workshop selection, fabrication, assembly and functional testing under one contract.
 - [Custom special-purpose machines and industrial robots](https://entehagroup.github.io/custom-machines.html): A machine built for your process — from requirements and concept design to fabrication, assembly and commissioning.
 - [Production line automation and control system design](https://entehagroup.github.io/automation.html): Automating the manual and semi-automatic steps of your line: control design, PLC programming, HMI and integration with existing equipment.
@@ -51,6 +52,7 @@
 
 - [صفحه‌ی اصلی](https://entehagroup.github.io/fa/)
 - [خدمات](https://entehagroup.github.io/fa/services.html)
+- [پیمانکار فرعی ساخت و مونتاژ مکانیکی پروژه‌های صنعتی](https://entehagroup.github.io/fa/mechanical-subcontracting.html): بخش مکانیکی پروژه را با یک قرارداد به انتها بسپارید. از بررسی نقشه و تأمین قطعات تا مدیریت کارگاه‌ها، مونتاژ و آزمون در تهران و اصفهان برای سراسر ایران.
 - [برون‌سپاری ساخت قطعات صنعتی و مونتاژ دستگاه طبق نقشه](https://entehagroup.github.io/fa/parts-manufacturing.html)
 - [طراحی و ساخت دستگاه خاص‌منظوره و ربات صنعتی سفارشی](https://entehagroup.github.io/fa/custom-machines.html)
 - [اتوماسیون خط تولید و طراحی سیستم کنترل](https://entehagroup.github.io/fa/automation.html)

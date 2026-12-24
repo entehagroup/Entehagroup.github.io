@@ -214,14 +214,68 @@ def quote_email(L, source):
         subject = "Project quotation request"
         fields = ["Scope", "Quantity", "Materials and specifications", "Delivery location and date", "Acceptance criteria", "Name and phone"]
         label = "Email drawings and specifications"
+    if source in (url(SUBCONTRACT, L), url("parts-manufacturing", L)):
+        fields = (["نام شرکت و تلفن", "محدوده‌ی کار و اقلام تأمینی کارفرما", "وضعیت نقشه‌ها", "تعداد نمونه و تیراژ هر سری", "آزمون و معیار پذیرش", "شهر و موعد تحویل"] if L == "fa" else
+                  ["Company and phone", "Scope and customer-supplied items", "Drawing status", "Prototype and batch quantities", "Tests and acceptance criteria", "Delivery city and deadline"])
     body = "\r\n".join(field + ": " for field in fields) + "\r\n\r\n" + absu(source)
     return f'<a class="btn btn-gold" href="mailto:{EMAIL}?subject={quote(subject)}&amp;body={quote(body)}">{label}</a>'
+
+
+def package_form(L):
+    labels = (["نام شرکت", "تلفن تماس", "تعداد نمونه و تیراژ هر سری", "شهر و موعد تحویل"] if L == "fa" else
+              ["Company", "Phone", "Prototype and batch quantities", "Delivery city and deadline"])
+    fields = [f'<input type="{kind}" name="{key}" aria-label="{label}" placeholder="{label}">'
+              for (key, kind), label in zip([("company", "text"), ("phone", "tel"), ("quantity", "text"), ("delivery", "text")], labels)]
+    return "".join('<div class="cf-row">' + "".join(fields[i:i+2]) + '</div>' for i in (0, 2))
+
+
+def work_samples(L):
+    d = PACKAGE[L]
+    cards = []
+    for stem, fa, en in WORK_SAMPLES:
+        title, text = fa if L == "fa" else en
+        cards.append(f"""<article class="sv-pj">
+          <button type="button" style="border:0;padding:0;cursor:zoom-in" data-full="/{stem}.webp" data-alt="{title}">
+            <img src="/{stem}.webp" loading="lazy" alt="{title}"></button>
+          <div><h3>{title}</h3><p>{text}</p></div></article>""")
+    return f"""<section class="block alt svp" id="workshop"><div class="wrap">
+      <h2 class="sv-h">{d["work"]}</h2><p style="margin-bottom:20px">{d["caption"]}</p>
+      <div class="sv-what" data-lb>{"".join(cards)}</div></div></section>"""
+
+
+def build_package(L):
+    d = PACKAGE[L]
+    path, alt = url(SUBCONTRACT, L), url(SUBCONTRACT, OTHER[L])
+    crumbs = [(UI[L]["home"], url("index", L)), (SERVICES_PAGE[L]["kk"], url("services", L)), (d["nav"], path)]
+    service = {"@type": "Service", "@id": absu(path) + "#service", "name": d["h1"],
+               "url": absu(path), "provider": {"@id": ORG_ID}, "description": d["lead"],
+               "areaServed": {"@type": "Country", "name": "Iran"},
+               "image": [BASE + "/" + row[0] + ".webp" for row in WORK_SAMPLES]}
+    nodes = [org_ref(), breadcrumbs(path, crumbs), service,
+             webpage(L, path, d["title"], d["desc"], mainEntity={"@id": service["@id"]})]
+    actions = f'<div class="btns">{quote_email(L, path)}<a class="btn btn-ghost" href="#contact">{UI[L]["start"]}</a></div>'
+    body = page_hero(L, SERVICES_PAGE[L]["kk"], d["h1"], [d["lead"]], crumbs=crumbs[:2]+[(d["nav"], None)], btns=actions)
+    def items(rows):
+        return "".join(f"<li><h3>{t}</h3><p>{p}</p></li>" for t, p in rows)
+    body += f"""
+<div class="svp">
+<section class="block"><div class="wrap"><h2 class="sv-h">{d["who"]}</h2>
+  <ul class="sv-what">{items(d["cases"])}</ul></div></section>
+<section class="block alt"><div class="wrap"><h2 class="sv-h">{d["example"]}</h2>
+  <p>{d["story"]}</p></div></section>
+<section class="block"><div class="wrap"><h2 class="sv-h">{d["steps_h"]}</h2>
+  <ol class="sv-steps">{items(d["steps"])}</ol>
+  {more(L, url("parts-manufacturing", L), SVC["parts-manufacturing"][L]["h1"])}</div></section>
+</div>{work_samples(L)}"""
+    write(path, head(L, d["title"], d["desc"], path, alt, nodes) + nav(L, "services", alt)
+          + body + contact_section(L, path, d["brief"]) + footer(L))
 
 
 def contact_section(L, source, brief=""):
     c = CONTACT[L]
     ext = ' target="_blank" rel="noopener"'
     brief_html = f"\n  <p>{esc(brief)}</p>" if brief else ""
+    fields = package_form(L) if source in (url(SUBCONTRACT, L), url("parts-manufacturing", L)) else ""
     return f"""<section class="block contact" id="contact"><div class="wrap">
   <h2 class="reveal">{c["h"]}</h2>
   <p class="reveal">{c["p"]}</p>{brief_html}
@@ -234,7 +288,7 @@ def contact_section(L, source, brief=""):
       <input type="text" name="name" placeholder="{c["name"]}" aria-label="{c["name"]}" required>
       <input type="email" name="email" placeholder="{c["email"]}" aria-label="{c["email"]}" required>
     </div>
-    <textarea name="message" rows="4" placeholder="{c["msg"]}" aria-label="{c["msg"]}" required></textarea>
+    {fields}<textarea name="message" rows="4" placeholder="{c["msg"]}" aria-label="{c["msg"]}" required></textarea>
     <button type="submit" class="cf-btn">{c["send"]}</button>
     <div class="cf-status" id="cfStatus" role="status" aria-live="polite"></div>
   </form>
@@ -429,7 +483,8 @@ def build_home(L):
       <p class="lead">{HERO["lead"][L]}</p>
       <div class="btns">
         <a class="btn btn-gold" href="{url(SERVICES[0]["slug"], L)}" data-service="{SERVICES[0]["slug"]}" data-place="hero">{h["cta1"]}</a>
-        <a class="btn btn-ghost" href="{url("projects", L)}">{h["cta2"]}</a>
+        <a class="btn btn-ghost" href="{url(SUBCONTRACT, L)}" data-service="{SUBCONTRACT}" data-place="hero">{PACKAGE[L]["nav"]}</a>
+        <a class="btn-link" href="{url("projects", L)}">{h["cta2"]}</a>
         <a class="btn-link" href="/{RESUME["en"]}" download>{u["resume_en"]}</a>
         <a class="btn-link" href="/{RESUME["fa"]}" download>{u["resume_fa"]}</a>
       </div>
@@ -443,6 +498,7 @@ def build_home(L):
 <section class="block" id="services"><div class="wrap">
   {head_block(h["svc_kk"], h["svc_h"], h["svc_p"])}
   <div class="svc-grid">{svcs}</div>
+  {more(L, url(SUBCONTRACT, L), PACKAGE[L]["h1"])}
   {more(L, url("services", L), u["all_services"])}
 </div></section>
 <section class="block alt" id="about"><div class="wrap">
@@ -492,6 +548,7 @@ def build_services(L):
 <section class="block alt" id="lines"><div class="wrap">
   {head_block(s["kk"], s["svc_h"])}
   <div class="svc-grid">{svcs}</div>
+  {more(L, url(SUBCONTRACT, L), PACKAGE[L]["h1"])}
 </div></section>
 <section class="block" id="process"><div class="wrap">
   {head_block(s["kk"], s["steps_h"])}
@@ -554,6 +611,7 @@ def build_service(s, L):
 <section class="block"><div class="wrap">
   <h2 class="sv-h">{u["glance"]}</h2>
   <dl class="sv-facts">{facts}</dl>
+{more(L, url(SUBCONTRACT, L), PACKAGE[L]["h1"]) if slug == "parts-manufacturing" else ""}
 </div></section>
 <section class="block alt"><div class="wrap">
   <h2 class="sv-h">{d["what_h"]}</h2>
@@ -566,6 +624,7 @@ def build_service(s, L):
 <section class="block alt"><div class="wrap">
   <h2 class="sv-h">{u["work"]}</h2>
   <div class="sv-pjs">{pjs}</div>
+{more(L, url("projects", L) + "#workshop", PACKAGE[L]["work"]) if slug == "parts-manufacturing" else ""}
   {more(L, url("projects", L), u["all_projects"])}
 </div></section>
 <section class="block"><div class="wrap sv-two">
@@ -599,6 +658,8 @@ def build_projects_index(L):
     rows = "".join(project_row(p, i, L, "projects") for i, p in enumerate(PROJECTS))
     body = page_hero(L, s["kk"], s["h1"], [s["lead"]], crumbs=[(u["home"], url("index", L)), (s["h1"], None)]) + f"""
 <section class="block"><div class="wrap"><ol class="p-list reveal">{rows}</ol></div></section>
+{work_samples(L)}
+<div class="wrap">{more(L, url(SUBCONTRACT, L), PACKAGE[L]["h1"])}</div>
 """
     write(path, head(L, s["title"], s["desc"], path, alt, nodes) + nav(L, "projects", alt) + body + contact_section(L, path) + footer(L))
 
@@ -887,11 +948,13 @@ def build_extras():
           f"- Publication: “{PUB_MAIN['title']}”, Scientific Reports, 2025 ({PUB_MAIN['doi']}).", "",
           "## Pages (English)", "",
           f"- [Home]({absu(url('index', E))}): overview", f"- [Services]({absu(url('services', E))}): service lines, process and FAQ"]
+    L_ += [f"- [{PACKAGE['en']['h1']}]({absu(url(SUBCONTRACT, 'en'))}): {PACKAGE['en']['desc']}"]
     L_ += [f"- [{plain(s['en']['h1'])}]({absu(url(s['slug'], E))}): {plain(s['en']['card_p'])}" for s in SERVICES]
     L_ += [f"- [Projects]({absu(url('projects', E))}): all projects", f"- [About]({absu(url('about', E))}): team, honors, publications, skills, experience", "",
            "## Projects", ""]
     L_ += [f"- [{plain(p['en']['title'])}]({absu(url('project', E, p['slug']))}): {plain(p['en']['short'])}" for p in PROJECTS]
     L_ += ["", "## صفحه‌ها (فارسی)", "", f"- [صفحه‌ی اصلی]({absu(url('index', 'fa'))})", f"- [خدمات]({absu(url('services', 'fa'))})"]
+    L_ += [f"- [{PACKAGE['fa']['h1']}]({absu(url(SUBCONTRACT, 'fa'))}): {PACKAGE['fa']['desc']}"]
     L_ += [f"- [{plain(s['fa']['h1'])}]({absu(url(s['slug'], 'fa'))})" for s in SERVICES]
     L_ += [f"- [نمونه‌کارها]({absu(url('projects', 'fa'))})", f"- [درباره و تیم]({absu(url('about', 'fa'))})", "",
            "## Contact", "", f"- Phone: {PHONE_TXT['en']}", f"- Email: {EMAIL}", f"- Instagram: {INSTAGRAM}",
@@ -951,6 +1014,7 @@ if __name__ == "__main__":
     build_og_images()
     for L in LANGS:
         build_home(L); build_services(L); build_projects_index(L); build_about(L)
+        build_package(L)
         for s in SERVICES: build_service(s, L)
         for i, p in enumerate(PROJECTS): build_project(p, i, L)
     build_extras()
