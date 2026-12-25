@@ -60,7 +60,7 @@
 - [طراحی و ساخت دستگاه خاص‌منظوره و ربات صنعتی سفارشی](https://entehagroup.github.io/fa/custom-machines.html)
 - [اتوماسیون خط تولید و طراحی سیستم کنترل](https://entehagroup.github.io/fa/automation.html)
 - [نمونه‌کارها](https://entehagroup.github.io/fa/projects.html)
-- [درباره و تیم](https://entehagroup.github.io/fa/about.html)
+- [درباره‌ی ما](https://entehagroup.github.io/fa/about.html)
 
 ## Contact
 

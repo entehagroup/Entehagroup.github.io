@@ -1127,7 +1127,7 @@ def build_extras():
     L_ += ["", "## صفحه‌ها (فارسی)", "", f"- [صفحه‌ی اصلی]({absu(url('index', 'fa'))})", f"- [خدمات]({absu(url('services', 'fa'))})"]
     L_ += [f"- [{PACKAGE['fa']['h1']}]({absu(url(SUBCONTRACT, 'fa'))}): {PACKAGE['fa']['desc']}"]
     L_ += [f"- [{plain(s['fa']['h1'])}]({absu(url(s['slug'], 'fa'))})" for s in SERVICES]
-    L_ += [f"- [نمونه‌کارها]({absu(url('projects', 'fa'))})", f"- [درباره و تیم]({absu(url('about', 'fa'))})", "",
+    L_ += [f"- [نمونه‌کارها]({absu(url('projects', 'fa'))})", f"- [درباره‌ی ما]({absu(url('about', 'fa'))})", "",
            "## Contact", "", f"- Phone: {PHONE_TXT['en']}", f"- Email: {EMAIL}", f"- Instagram: {INSTAGRAM}",
            f"- Contact form: {absu(url('index', E))}#contact", "", "## Optional", "",
            f"- [Company resume (English, PDF)]({BASE}/{RESUME['en']})", f"- [رزومه‌ی گروه (فارسی، PDF)]({BASE}/{RESUME['fa']})", ""]

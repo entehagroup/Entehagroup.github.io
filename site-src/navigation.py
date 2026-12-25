@@ -25,7 +25,7 @@ SECTIONS = (
         ("guide#cooperation", ("شیوه‌های همکاری", "Partnership options", "خيارات التعاون")),
     )),
     ("media", ("رسانه", "Media", "الإعلام"), ()),
-    ("about", ("درباره و تیم", "About & team", "عن الفريق"), (
+    ("about", ("درباره‌ی ما", "About & team", "عن الفريق"), (
         ("about#team", ("اعضای تیم", "Our team", "فريقنا")),
         ("about#honors", ("افتخارات", "Honors", "الجوائز")),
         ("about#experience", ("سوابق", "Experience", "الخبرات")),
