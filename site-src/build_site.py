@@ -849,7 +849,7 @@ def motion_gallery(p, L):
         if active:
             caption = label
         choices.append(f'<button type="button" aria-pressed="{str(active).lower()}" aria-label="{label}">{preview}</button>')
-    return (f'<div class="pp-gal motion-gallery" data-project-gallery="{p['slug']}" data-lb><div class="motion-stage">{"".join(panels)}</div>'
+    return (f'<div class="pp-gal motion-gallery" id="photos" data-project-gallery="{p['slug']}" data-lb><div class="motion-stage">{"".join(panels)}</div>'
             f'<div class="thumbs" role="group" aria-label="{esc(p[L]["title"])}">{"".join(choices)}</div>'
             f'<div class="cap" aria-live="polite">{caption}</div></div>')
 
@@ -983,7 +983,7 @@ def build_project(p, i, L):
       {"".join(f"<p>{x}</p>" for x in d["desc"])}
 {project_documents(p["slug"], L)}
     </div>
-    <div class="pp-box reveal"><h2>{u["key_facts"]}</h2><table class="pp-facts">{facts}</table></div>
+    <div class="pp-box reveal" id="specs"><h2>{u["key_facts"]}</h2><table class="pp-facts">{facts}</table></div>
   </div>
 </div></section>{vids}
 <section class="block" style="padding-top:{"44px" if vids else "10px"}"><div class="wrap">
@@ -1262,13 +1262,13 @@ def build_arabic():
         gallery_data = dict(p, ar={"title":title}, loops=[dict(v,ar=title+" · "+str(i+1)) for i,v in enumerate(p.get("loops",[]))],
                             imgs=[(*im[:4],title+" · "+str(i+1)) for i,im in enumerate(p["imgs"])])
         gallery = motion_gallery(gallery_data,"ar")
-        body = f'<section class="block"><div class="wrap"><div><h2>تفاصيل المشروع</h2><p>{detail}</p>'
+        body = f'<section class="block" id="specs"><div class="wrap"><div><h2>تفاصيل المشروع</h2><p>{detail}</p>'
         body += more("ar",url(p["service"],"ar"),SERVICES_AR[p["service"]][0])+"</div></div></section>"
         if slug in PROJECT_DOCUMENTS:
-            body += more("ar","/downloads/"+PROJECT_DOCUMENTS[slug]["files"]["en"],"كتالوج الجهاز بالإنجليزية (PDF)")
+            body += '<div id="catalogue">' + more("ar","/downloads/"+PROJECT_DOCUMENTS[slug]["files"]["en"],"كتالوج الجهاز بالإنجليزية (PDF)") + "</div>"
         videos = p.get("videos",[]) + p.get("process_videos",[])
         if videos:
-            body += '<section class="block alt"><div class="wrap"><h2>فيديوهات توضيحية</h2><div class="pv-grid">'
+            body += '<section class="block alt" id="videos"><div class="wrap"><h2>فيديوهات توضيحية</h2><div class="pv-grid">'
             for v in videos:
                 body += f'<div><video style="width:100%;max-height:440px" controls playsinline preload="none" data-id="{slug}" poster="/{v["poster"]}" src="/{v["file"]}"></video><h3>{FILMS[v["file"]]}</h3></div>'
             body += '</div></div></section>'

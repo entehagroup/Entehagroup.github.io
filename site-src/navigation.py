@@ -60,7 +60,16 @@ def menu(L, active):
             "guide": ("مراحل اجرای پروژه", "Project workflow", "مراحل تنفيذ المشروع"),
             "about": ("درباره‌ی انتها", "About Enteha", "عن انتها"),
         }[section]
-        sublinks = "".join(f'<a href="{href(key)}">{escape(text[i])}</a>' for key, text in ((section, overview), *items))
+        sublinks = ""
+        for key, text in ((section, overview), *items):
+            entry = f'<a href="{href(key)}">{escape(text[i])}</a>'
+            if section == "products" and key.startswith("projects/"):
+                doc = ("catalogue", ("کاتالوگ PDF", "PDF catalogue", "كتالوج PDF")) if key.endswith("dmd-powder-feeder") else (
+                    "specs", ("مشخصات فنی", "Specifications", "التفاصيل"))
+                resources = (doc, ("photos", ("تصاویر", "Photos", "الصور")), ("videos", ("ویدیوها", "Videos", "الفيديوهات")))
+                shortcuts = "".join(f'<a href="{href(key)}#{anchor}">{name[i]}</a>' for anchor, name in resources)
+                entry = f'<div class="nav-product" role="group" aria-label="{escape(text[i])}">{entry}<div class="nav-resources">{shortcuts}</div></div>'
+            sublinks += entry
         groups.append(f"""<div class="nav-group">
           {link}
           <button type="button" class="nav-expand" aria-label="{submenu} {title}" aria-expanded="false" aria-controls="sub-{section}"></button>

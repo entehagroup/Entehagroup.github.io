@@ -166,6 +166,13 @@ document.querySelectorAll('.motion-gallery').forEach(function(gallery){
       play();
     });
   });
+  function showPhoto(){
+    if (location.hash !== '#photos') return;
+    var index = Array.from(panels).findIndex(panel => panel.matches('[data-full]'));
+    if (choices[index]) choices[index].click();
+  }
+  showPhoto();
+  window.addEventListener('hashchange', showPhoto);
   if ('IntersectionObserver' in window) {
     var resume = true;
     active.autoplay = false;
