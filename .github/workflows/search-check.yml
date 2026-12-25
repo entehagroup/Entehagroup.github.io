@@ -1,0 +1,23 @@
+name: Check search metadata and published sitemap
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 4 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 site-src/check_search.py
+      - name: Compare sitemap after Pages deployment
+        run: |
+          for attempt in 1 2 3 4 5; do
+            python3 site-src/check_search.py --live && exit 0
+            sleep 35
+          done
+          exit 1

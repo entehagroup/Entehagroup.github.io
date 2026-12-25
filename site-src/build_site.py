@@ -10,6 +10,9 @@ SRC = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(SRC)
 sys.path.insert(0, SRC)
 from navigation import menu
+# Initialise the menu before the hero can paint, even if the main bundle is delayed.
+with open(os.path.join(SRC, "navigation.js"), encoding="utf-8") as nav_file:
+    NAV_SCRIPT = nav_file.read()
 from catalog import PRIMARY, VISIBLE, EQUIPMENT, ROBOTS, LABELS
 DESKTOP_MACHINES = ("dual-purpose-cnc", "cable-drawing-robot")
 from arabic import FEATURES_AR, WORK_AR, PROJECTS_AR, SERVICES_AR, FILMS
@@ -113,7 +116,7 @@ def website_node():
 
 def webpage(L, path, name, desc, kind="WebPage", **kw):
     n = {"@type": kind, "@id": absu(path) + "#page", "url": absu(path), "name": name, "description": desc, "inLanguage": L,
-         "isPartOf": {"@id": SITE_ID}, "dateModified": TODAY.isoformat(), "breadcrumb": {"@id": absu(path) + "#bc"}}
+         "isPartOf": {"@id": SITE_ID}, "breadcrumb": {"@id": absu(path) + "#bc"}}
     n.update(kw)
     return n
 
@@ -191,7 +194,7 @@ def head(L, title, desc, path, alt_path, nodes, og_img="/og-image.jpg", og_type=
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v={v}-dock1">
+<link rel="stylesheet" href="/assets/site.css?v={v}-nav2">
 </head>
 <body>
 """
@@ -232,6 +235,7 @@ def nav(L, active, alt_path):
     <a href="tel:{PHONE}" class="nav-phone" aria-label="{u["call"]}">{svg(ICON["phone"], 17)}</a>
   </div>
 </div></nav>
+<script>{NAV_SCRIPT}</script>
 {mobile_dock(L, active)}
 <main>
 """
@@ -264,7 +268,14 @@ def package_form(L):
         labels = ["اسم الشركة", "رقم الهاتف", "الكمية المطلوبة", "مدينة التسليم والموعد"]
     fields = [f'<input type="{kind}" name="{key}" aria-label="{label}" placeholder="{label}">'
               for (key, kind), label in zip([("company", "text"), ("phone", "tel"), ("quantity", "text"), ("delivery", "text")], labels)]
-    return "".join('<div class="cf-row">' + "".join(fields[i:i+2]) + '</div>' for i in (0, 2))
+    assembly, drawings = {
+        "fa": ("نوع قطعه یا مجموعه", "وضعیت نقشه (آماده، اولیه یا بدون نقشه)"),
+        "ar": ("نوع القطعة أو المجموعة", "حالة المخططات (جاهزة، أولية أو غير متوفرة)"),
+        "en": ("Part or assembly type", "Drawings (ready, draft or none)"),
+    }[L]
+    fields += [f'<input type="text" name="{key}" aria-label="{label}" placeholder="{label}">'
+               for key, label in (("assembly",assembly), ("drawings",drawings))]
+    return "".join('<div class="cf-row">' + "".join(fields[i:i+2]) + '</div>' for i in range(0,len(fields),2))
 
 
 def work_samples(L):
@@ -302,7 +313,8 @@ def build_package(L):
 <section class="block"><div class="wrap"><h2 class="sv-h">{d["who"]}</h2>
   <ul class="sv-what">{items(d["cases"])}</ul></div></section>
 <section class="block alt"><div class="wrap"><h2 class="sv-h">{d["example"]}</h2>
-  <p>{d["story"]}</p></div></section>
+  <p>{d["story"]}</p>
+  {'<p>برای واگذاری بخشی از یک پروژه‌ی بزرگ، روی نقشه مشخص کنید کدام قطعات را شما تأمین می‌کنید و اتصال مجموعه به دستگاه اصلی کجاست. پیش از قیمت‌گذاری، مسئولیت خرید، ساخت، مونتاژ و آزمون را تفکیک می‌کنیم تا هنگام تحویل، معیار پذیرش هر بخش روشن باشد.</p>' if L == 'fa' else ''}</div></section>
 <section class="block"><div class="wrap"><h2 class="sv-h">{d["steps_h"]}</h2>
   <ol class="sv-steps">{items(d["steps"])}</ol>
   {more(L, url("parts-manufacturing", L), SVC["parts-manufacturing"][L]["h1"])}</div></section>
@@ -315,7 +327,7 @@ def contact_section(L, source, brief=""):
     c = CONTACT[L]
     ext = ' target="_blank" rel="noopener"'
     brief_html = f"\n  <p>{esc(brief)}</p>" if brief else ""
-    fields = package_form(L) if L == "ar" or source in (url(SUBCONTRACT, L), url("parts-manufacturing", L)) else ""
+    fields = package_form(L) if L == "ar" or source in (url(SUBCONTRACT, L), url("parts-manufacturing", L), url("custom-machines", L)) else ""
     return f"""<section class="block contact" id="contact"><div class="wrap">
   <h2 class="reveal">{c["h"]}</h2>
   <p class="reveal">{c["p"]}</p>{brief_html}
@@ -354,7 +366,7 @@ def footer(L):
   © {yr} {NAME[L]} — {u["rights"]}
 </footer>
 <a href="tel:{PHONE}" class="fab-phone" aria-label="{u["call"]}">{svg(ICON["phone"], 23)}</a>
-<script src="/assets/site.js?v={TODAY.strftime('%Y%m%d')}-dock1" defer></script>
+<script src="/assets/site.js?v={TODAY.strftime('%Y%m%d')}-nav2" defer></script>
 </body>
 </html>
 """
@@ -773,6 +785,14 @@ def build_service(s, L):
     d, u = s[L], UI[L]
     slug = s["slug"]
     path, alt = url(slug, L), url(slug, OTHER[L])
+    if L == "fa" and slug in ("parts-manufacturing", "custom-machines"):
+        question = {
+            "parts-manufacturing": ("برای تحویل یک مجموعه‌ی مونتاژشده چه چیزهایی را روی نقشه مشخص کنیم؟",
+                "در یک فریم فلزی، فاصله‌ی سوراخ‌های نصب و تختی سطح اتصال را با تلرانس مشخص کنید. اگر کنترل ابعادی پس از جوشکاری یا گزارش اندازه‌گیری می‌خواهید، آن را در استعلام بنویسید تا زمان و هزینه‌ی بازرسی در برآورد لحاظ شود."),
+            "custom-machines": ("قبل از طراحی دستگاه، آزمون تحویل را چطور تعریف کنیم؟",
+                "برای مثال، در دستگاه تغذیه‌ی پودر، نوع پودر، دبی هدف و نوسان مجاز را مشخص کنید. سپس درباره‌ی مدت نمونه‌گیری، روش وزن‌کشی و تعداد دفعات آزمون توافق می‌کنیم تا نتیجه‌ی تحویل قابل اندازه‌گیری باشد."),
+        }[slug]
+        d = dict(d, faq=[question, *d["faq"]])
     sp = SERVICES_PAGE[L]
     crumbs = [(u["home"], url("index", L)), (sp["kk"], url("services", L)), (d["nav"], path)]
     svc_node = {"@type": "Service", "@id": absu(path) + "#service", "name": plain(d["h1"]), "serviceType": plain(d["nav"]),
@@ -1237,7 +1257,7 @@ def ar_page(key, title, lead, body, parent=None, image="/og-image.jpg", gallery=
     if key in SVC or key == SUBCONTRACT:
         service_id = absu(path)+"#service"
         nodes.append({"@type":"Service","@id":service_id,"name":title,"description":lead,
-                      "provider":{"@id":ORG_ID},"url":absu(path)})
+                      "provider":{"@id":ORG_ID},"url":absu(path),"areaServed":{"@type":"Country","name":"Iran"}})
         page["mainEntity"] = {"@id":service_id}
     if key in PROJ:
         page["mainEntity"] = {"@type":"CreativeWork","name":title,"description":lead,
@@ -1264,7 +1284,7 @@ def build_arabic():
     iraq = ar_section("كيف تطلب عرض سعر من العراق؟", [
         ("أرسل المخططات والكمية","أرسل ملفات PDF أو STEP بالبريد الإلكتروني. إذا لم تتوفر الرسومات، أرسل صورة مع الأبعاد الأساسية ووظيفة القطعة."),
         ("حدّد مكان التسليم","اذكر المدينة في العراق وموعد الحاجة إلى القطع. نراجع معك طريقة التسليم والتغليف وتكلفة النقل قبل الاتفاق."),
-        ("اتفق على الفحص","حدّد الأبعاد الحرجة وطريقة اختبار التشغيل والمستندات التي تحتاج إليها عند الاستلام."),
+        ("اتفق على الفحص قبل التصنيع","أشر في الرسم إلى الأبعاد الحرجة وحدود التفاوت. نحدّد معك طريقة الفحص وما إذا كنت تحتاج إلى تقرير قياسات أو فيديو لاختبار التجميع قبل التسليم."),
         ("راجع نطاق العرض","نحدد ما يشمله السعر من مواد وتصنيع وتجميع. نتفق على أي أعمال تصميم أو تركيب بشكل منفصل.")])
     demos = '<div class="wrap feature-pair">' + "".join(featured_project(item, "ar") for item in HOME_FEATURES) + "</div>"
     ar_page("index","تصنيع وتجميع المعدات الصناعية حسب الطلب",
@@ -1318,7 +1338,7 @@ if __name__ == "__main__":
     os.makedirs(os.path.join(ROOT, "assets"), exist_ok=True)
     for extension in ("css","js"):
         with open(os.path.join(ROOT,"assets","site."+extension),"w",encoding="utf-8") as bundled:
-            for source in ("site","navigation"):
+            for source in (("site","navigation") if extension == "css" else ("site",)):
                 with open(os.path.join(SRC,source+"."+extension),encoding="utf-8") as code:
                     bundled.write(code.read().rstrip()+"\n")
     build_og_images()
