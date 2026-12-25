@@ -509,13 +509,17 @@ def build_catalog(L, key):
     buttons = f'<div class="btns"><a class="btn btn-gold" href="#contact">{d["start"]}</a></div>'
     body = page_hero(L,NAME[L],title,[lead],crumbs=crumbs[:1]+[(title,None)],btns=buttons,visual=key)
     if products:
+        mobile_file = PROJECT_DOCUMENTS["postal-sorting-robots"]["files"]["fa"]
+        mobile_label = {"fa":"دانلود کاتالوگ ربات‌های حمل بار و رستورانی (PDF)", "en":"Cargo and restaurant robots (Persian PDF)", "ar":"كتالوج روبوتات نقل البضائع وخدمة المطاعم بالفارسية (PDF)"}[L]
         machining = {"fa":"ماشین‌کاری و ترسیم", "en":"Machining and drawing", "ar":"التشغيل والرسم"}[L]
         body += f"""<section class="block" id="equipment"><div class="wrap">
           <h2 class="case-title">{d["equipment"]}</h2>{card_grid(L,EQUIPMENT,"products",2)}</div></section>
           <section class="block" id="machining"><div class="wrap"><h2 class="case-title">{machining}</h2>
           {card_grid(L,DESKTOP_MACHINES,"products",2)}</div></section>
           <section class="block alt" id="mobile"><div class="wrap"><h2 class="case-title">{d["mobile"]}</h2>
-          <p class="case-intro">{d["robot"]}</p>{card_grid(L,ROBOTS,"products",2)}</div></section>"""
+          <p class="case-intro">{d["robot"]}</p>
+          <div class="case-intro"><a class="btn btn-gold" href="/downloads/{mobile_file}" download hreflang="fa">{mobile_label}</a></div>
+          {card_grid(L,ROBOTS,"products",2)}</div></section>"""
     else:
         steps = "".join(f'<li><h3>{name}</h3><p>{desc}</p></li>' for name,desc in d["steps"])
         body += f"""<section class="block svp" id="process"><div class="wrap">
@@ -881,7 +885,7 @@ def project_documents(slug, lang):
     return f"""
       <section id="catalogue" class="product-docs" aria-labelledby="docs-title">
         <img src="/downloads/{html.escape(doc["covers"][lang])}" alt="" width="90" height="127" loading="lazy">
-        <div><h2 id="docs-title">{heading}</h2><bdi>{html.escape(doc["models"])}</bdi>
+        <div><h2 id="docs-title">{heading}</h2><bdi>{html.escape(doc["labels"][lang] if "labels" in doc else doc["models"])}</bdi>
           <div class="doc-links">{''.join(links)}</div>
         </div>
       </section>"""
@@ -1273,7 +1277,11 @@ def build_arabic():
         if slug in PROJECT_DOCUMENTS:
             files = PROJECT_DOCUMENTS[slug]["files"]
             file, label = (files["en"], "كتالوج الجهاز بالإنجليزية (PDF)") if "en" in files else (files["fa"], "كتالوج الجهاز بالفارسية (PDF)")
-            body += '<div id="catalogue">' + more("ar","/downloads/"+file,label) + "</div>"
+            if slug == "dual-purpose-cnc":
+                label = "كتالوج بالفارسية مع مواصفات الإصدار السابق (PDF)"
+            elif slug == "postal-sorting-robots":
+                label = "كتالوج روبوتات نقل البضائع وخدمة المطاعم بالفارسية (PDF)"
+            body += '<div id="catalogue">'  + more("ar","/downloads/"+file,label) + "</div>"
         videos = p.get("videos",[]) + p.get("process_videos",[])
         if videos:
             body += '<section class="block alt" id="videos"><div class="wrap"><h2>فيديوهات توضيحية</h2><div class="pv-grid">'

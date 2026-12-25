@@ -2311,7 +2311,15 @@ HOME_FEATURES = [
 ]
 
 
+def persian_catalogue(name, fa, en):
+    return {"files": {"fa": f"Enteha-{name}-FA.pdf"},
+            "covers": dict.fromkeys(("fa", "en"), f"Enteha-{name}-FA.jpg"),
+            "labels": {"fa": fa, "en": en}}
+
 PROJECT_DOCUMENTS = {
+    "dual-purpose-cnc": persian_catalogue("CNC", "جدول فنی مربوط به نسخه‌ی پیشین دستگاه است.", "Specifications refer to the earlier machine version."),
+    "cable-drawing-robot": persian_catalogue("Farshchian", "ربات نقاش فرشچیان", "Farshchian drawing robot"),
+    "postal-sorting-robots": persian_catalogue("Mobile-Robots", "طراحی مکانیکی ربات‌های حمل بار و خدمات رستورانی", "Mechanical design of cargo and restaurant robots"),
     "knee-prosthesis-test-rig": {
         "models": "ASTM F1223",
         "files": {"fa": "Enteha-Knee-Catalogue-fa.pdf"},

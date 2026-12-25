@@ -66,14 +66,12 @@ def menu(L, active):
         for key, text in ((section, overview), *items):
             entry = f'<a href="{href(key)}">{escape(text[i])}</a>'
             if section == "products" and key.startswith("projects/"):
-                resources = []
-                documented = key.endswith(("dmd-powder-feeder", "knee-prosthesis-test-rig"))
-                if documented:
-                    resources.append(("catalogue", ("کاتالوگ PDF", "PDF catalogue", "كتالوج PDF")))
+                resources = [("catalogue", ("کاتالوگ PDF", "PDF catalogue", "كتالوج PDF"))]
+                has_videos = key.endswith(("dmd-powder-feeder", "knee-prosthesis-test-rig"))
                 if not key.endswith("dmd-powder-feeder"):
-                    resources.append(("specs", ("مشخصات فنی" if documented else "مشخصات", "Specifications" if documented else "Details", "التفاصيل")))
+                    resources.append(("specs", ("مشخصات فنی" if has_videos else "مشخصات", "Specifications" if has_videos else "Details", "التفاصيل")))
                 resources.append(("photos", ("تصاویر", "Photos", "الصور")))
-                if documented:
+                if has_videos:
                     resources.append(("videos", ("ویدیوها", "Videos", "الفيديوهات")))
                 shortcuts = "".join(f'<a href="{href(key)}#{anchor}">{name[i]}</a>' for anchor, name in resources)
                 panel = "resources-" + key.split("/")[-1]
