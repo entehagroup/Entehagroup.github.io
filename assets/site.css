@@ -610,3 +610,18 @@ nav .nav-sub a:hover,nav .nav-sub a:focus-visible{background:#ffffff17;color:whi
   .nav-resources{position:static;grid-column:1/-1;width:100%;min-width:0;background:var(--navy2);box-shadow:none;padding-inline-start:16px}
 }
 #photos,#specs,#catalogue,#videos{scroll-margin-top:96px}
+
+.mobile-dock{display:none}
+@media screen and (max-width:860px){
+  html{--dock-size:calc(68px + env(safe-area-inset-bottom,0px));scroll-padding-bottom:calc(var(--dock-size) + 10px)}
+  body{padding-bottom:var(--dock-size)}
+  .mobile-dock{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));position:fixed;inset:auto 0 0;z-index:55;min-height:var(--dock-size);padding:4px env(safe-area-inset-right,0px) calc(4px + env(safe-area-inset-bottom,0px)) env(safe-area-inset-left,0px);background:#1e232a;color:#d4d8de;border-top:1px solid #ffffff20;box-shadow:0 -4px 18px #13171c1c}
+  .mobile-dock a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:clamp(11px,3.2vw,13px);line-height:1.45;font-weight:550;color:inherit}
+  .mobile-dock span{display:grid;place-items:center;width:34px;height:32px;border-radius:11px}
+  .mobile-dock a[aria-current]{color:white;font-weight:750}
+  .mobile-dock a[aria-current] span,.mobile-dock a:active span{background:var(--accent-btn);color:white}
+  .mobile-dock a:focus-visible{outline:2px solid #ffbd89;outline-offset:-2px}
+  .fab-phone{bottom:calc(var(--dock-size) + 12px);height:48px;width:48px;inset-inline-end:14px;z-index:54}
+  body:has(.nav-burger[aria-expanded=true]) .fab-phone,body:has(input:focus,textarea:focus) :is(.mobile-dock,.fab-phone){display:none}
+  .nav-ready .menu{max-height:calc(100dvh - var(--dock-size) - 78px)}
+}

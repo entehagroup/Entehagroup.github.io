@@ -191,10 +191,32 @@ def head(L, title, desc, path, alt_path, nodes, og_img="/og-image.jpg", og_type=
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v={v}-catalog2">
+<link rel="stylesheet" href="/assets/site.css?v={v}-dock1">
 </head>
 <body>
 """
+
+
+def mobile_dock(L, active):
+    items = [
+        ("services", ("خدمات", "Services", "الخدمات"),
+         '<path d="M21 6.5 17 10l-3-3 3.5-4A6 6 0 0 0 10 10.5l-7 7a2.5 2.5 0 0 0 3.5 3.5l7-7A6 6 0 0 0 21 6.5Z"/>'),
+        ("projects", ("پروژه‌ها", "Projects", "المشاريع"),
+         '<rect x="2" y="7" width="20" height="14" rx="3"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M2 12q10 4 20 0M12 13v3"/>'),
+        ("products", ("محصولات", "Products", "المنتجات"),
+         '<path d="m12 2 9 5v10l-9 5-9-5V7zM3 7l9 5 9-5M12 12v10M7.5 4.5l9 5"/>'),
+        ("media", ("رسانه", "Media", "الإعلام"),
+         '<rect x="2" y="6" width="20" height="14" rx="3"/><path d="m8 2 4 4 4-4M7 20v2m10-2v2"/><path fill="currentColor" stroke="none" d="M10 9.5v7l6-3.5Z"/>'),
+        ("guide", ("راهنما", "Guide", "الدليل"),
+         '<path d="M12 6Q8 3 2 4v15q6-1 10 2 4-3 10-2V4q-6-1-10 2v15M6 9l2 .5M16 9.5l2-.5"/>'),
+    ]
+    i = ("fa", "en", "ar").index(L)
+    label = ("دسترسی سریع", "Quick links", "روابط سريعة")[i]
+    links = []
+    for key, names, icon in items:
+        state = ' aria-current="location"' if key == active else ""
+        links.append(f'<a href="{url(key,L)}"{state}><span>{svg(icon,22)}</span>{names[i]}</a>')
+    return f'<div role="navigation" aria-label="{label}" class="mobile-dock">{"".join(links)}</div>'
 
 
 def nav(L, active, alt_path):
@@ -210,6 +232,7 @@ def nav(L, active, alt_path):
     <a href="tel:{PHONE}" class="nav-phone" aria-label="{u["call"]}">{svg(ICON["phone"], 17)}</a>
   </div>
 </div></nav>
+{mobile_dock(L, active)}
 <main>
 """
 
@@ -331,7 +354,7 @@ def footer(L):
   © {yr} {NAME[L]} — {u["rights"]}
 </footer>
 <a href="tel:{PHONE}" class="fab-phone" aria-label="{u["call"]}">{svg(ICON["phone"], 23)}</a>
-<script src="/assets/site.js?v={TODAY.strftime('%Y%m%d')}-catalog2" defer></script>
+<script src="/assets/site.js?v={TODAY.strftime('%Y%m%d')}-dock1" defer></script>
 </body>
 </html>
 """
