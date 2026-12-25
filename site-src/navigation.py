@@ -64,9 +64,10 @@ def menu(L, active):
         for key, text in ((section, overview), *items):
             entry = f'<a href="{href(key)}">{escape(text[i])}</a>'
             if section == "products" and key.startswith("projects/"):
-                doc = ("catalogue", ("کاتالوگ PDF", "PDF catalogue", "كتالوج PDF")) if key.endswith("dmd-powder-feeder") else (
-                    "specs", ("مشخصات فنی", "Specifications", "التفاصيل"))
-                resources = (doc, ("photos", ("تصاویر", "Photos", "الصور")), ("videos", ("ویدیوها", "Videos", "الفيديوهات")))
+                resources = [("catalogue", ("کاتالوگ PDF", "PDF catalogue", "كتالوج PDF"))]
+                if key.endswith("knee-prosthesis-test-rig"):
+                    resources.append(("specs", ("مشخصات فنی", "Specifications", "التفاصيل")))
+                resources.extend([("photos", ("تصاویر", "Photos", "الصور")), ("videos", ("ویدیوها", "Videos", "الفيديوهات"))])
                 shortcuts = "".join(f'<a href="{href(key)}#{anchor}">{name[i]}</a>' for anchor, name in resources)
                 entry = f'<div class="nav-product" role="group" aria-label="{escape(text[i])}">{entry}<div class="nav-resources">{shortcuts}</div></div>'
             sublinks += entry

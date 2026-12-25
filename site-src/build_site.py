@@ -1265,7 +1265,9 @@ def build_arabic():
         body = f'<section class="block" id="specs"><div class="wrap"><div><h2>تفاصيل المشروع</h2><p>{detail}</p>'
         body += more("ar",url(p["service"],"ar"),SERVICES_AR[p["service"]][0])+"</div></div></section>"
         if slug in PROJECT_DOCUMENTS:
-            body += '<div id="catalogue">' + more("ar","/downloads/"+PROJECT_DOCUMENTS[slug]["files"]["en"],"كتالوج الجهاز بالإنجليزية (PDF)") + "</div>"
+            files = PROJECT_DOCUMENTS[slug]["files"]
+            file, label = (files["en"], "كتالوج الجهاز بالإنجليزية (PDF)") if "en" in files else (files["fa"], "كتالوج الجهاز بالفارسية (PDF)")
+            body += '<div id="catalogue">' + more("ar","/downloads/"+file,label) + "</div>"
         videos = p.get("videos",[]) + p.get("process_videos",[])
         if videos:
             body += '<section class="block alt" id="videos"><div class="wrap"><h2>فيديوهات توضيحية</h2><div class="pv-grid">'

@@ -2312,6 +2312,11 @@ HOME_FEATURES = [
 
 
 PROJECT_DOCUMENTS = {
+    "knee-prosthesis-test-rig": {
+        "models": "ASTM F1223",
+        "files": {"fa": "Enteha-Knee-Catalogue-fa.pdf"},
+        "covers": dict.fromkeys(("fa","en"), "Enteha-Knee-Catalogue-fa.jpg"),
+    },
     "dmd-powder-feeder": {
         "models": "PSM100 / PSM200",
         "files": {lang: f"Enteha-PSM-Catalogue-{lang}-v4.0.pdf" for lang in ("fa", "en")},
