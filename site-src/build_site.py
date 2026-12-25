@@ -11,6 +11,7 @@ ROOT = os.path.dirname(SRC)
 sys.path.insert(0, SRC)
 from navigation import menu
 from catalog import PRIMARY, VISIBLE, EQUIPMENT, ROBOTS, LABELS
+DESKTOP_MACHINES = ("dual-purpose-cnc", "cable-drawing-robot")
 from arabic import FEATURES_AR, WORK_AR, PROJECTS_AR, SERVICES_AR, FILMS
 from content_site import *  # noqa
 
@@ -392,8 +393,10 @@ def card_grid(L, slugs, place, columns=3):
     for slug in slugs:
         p = PROJ[slug]
         title, summary = PROJECTS_AR[slug][:2] if L == "ar" else (p[L]["title"],p[L]["short"])
+        if place == "products" and slug == "cable-drawing-robot":
+            title = {"fa":"ربات نقاش فرشچیان", "en":"Farshchian drawing robot", "ar":"روبوت الرسم فرشچیان"}[L]
         action = LABELS[L]["view"]
-        if place == "products" and slug in EQUIPMENT:
+        if place == "products" and slug in EQUIPMENT + DESKTOP_MACHINES:
             action = {"fa":"معرفی محصول ←", "en":"Product details →", "ar":"تفاصيل المنتج ←"}[L]
         cards.append(f"""<a class="case-card" href="{url('project',L,slug)}" data-project="{slug}" data-place="{place}">
           <img width="640" height="450" loading="lazy" src="/{cover(slug)}" alt="">
@@ -506,8 +509,11 @@ def build_catalog(L, key):
     buttons = f'<div class="btns"><a class="btn btn-gold" href="#contact">{d["start"]}</a></div>'
     body = page_hero(L,NAME[L],title,[lead],crumbs=crumbs[:1]+[(title,None)],btns=buttons,visual=key)
     if products:
+        machining = {"fa":"ماشین‌کاری و ترسیم", "en":"Machining and drawing", "ar":"التشغيل والرسم"}[L]
         body += f"""<section class="block" id="equipment"><div class="wrap">
           <h2 class="case-title">{d["equipment"]}</h2>{card_grid(L,EQUIPMENT,"products",2)}</div></section>
+          <section class="block" id="machining"><div class="wrap"><h2 class="case-title">{machining}</h2>
+          {card_grid(L,DESKTOP_MACHINES,"products",2)}</div></section>
           <section class="block alt" id="mobile"><div class="wrap"><h2 class="case-title">{d["mobile"]}</h2>
           <p class="case-intro">{d["robot"]}</p>{card_grid(L,ROBOTS,"products",2)}</div></section>"""
     else:
@@ -917,7 +923,7 @@ def build_project(p, i, L):
                 f'<button type="button" data-full="/{im[0]}" data-alt="{esc(alt_of(im))}" aria-label="{esc(alt_of(im))}">'
                 f'<img src="/{thumb(im[0])}" alt="{esc(alt_of(im))}" loading="lazy"></button>' for im in p["imgs"]) + "</div>"
         capline = f'<div class="cap">{cap(im0)}</div>' if cap(im0) else ""
-        gallery = f'<div class="pp-gal" data-lb>{main}{capline}{thumbs}</div>'
+        gallery = f'<div class="pp-gal" id="photos" data-lb>{main}{capline}{thumbs}</div>'
     who = "".join(f'<a href="{url("about", L)}#member-{k}"><img src="/{PEOPLE[k]["av"]}" alt="" width="30" height="30">{PEOPLE[k]["name"][L]}</a>' for k in p["who"])
     rows = []
     if p["year"][L]: rows.append((u["year"], p["year"][L]))

@@ -13,6 +13,8 @@ SECTIONS = (
     ("products", ("محصولات", "Products", "المنتجات"), (
         ("projects/knee-prosthesis-test-rig", ("دستگاه آزمون پروتز زانو", "Knee prosthesis test rig", "جهاز اختبار مفصل الركبة")),
         ("projects/dmd-powder-feeder", ("دستگاه تغذیه‌ی پودر DMD", "DMD powder feeder", "جهاز تغذية المسحوق DMD")),
+        ("projects/dual-purpose-cnc", ("دستگاه CNC دوکاره", "Dual-purpose CNC", "آلة CNC مزدوجة الاستخدام")),
+        ("projects/cable-drawing-robot", ("ربات نقاش فرشچیان", "Farshchian drawing robot", "روبوت الرسم فرشچیان")),
         ("products#mobile", ("ربات‌های متحرک", "Mobile robots", "الروبوتات المتحركة")),
     )),
     ("projects", ("پروژه‌ها", "Projects", "المشاريع"), (
@@ -64,10 +66,15 @@ def menu(L, active):
         for key, text in ((section, overview), *items):
             entry = f'<a href="{href(key)}">{escape(text[i])}</a>'
             if section == "products" and key.startswith("projects/"):
-                resources = [("catalogue", ("کاتالوگ PDF", "PDF catalogue", "كتالوج PDF"))]
-                if key.endswith("knee-prosthesis-test-rig"):
-                    resources.append(("specs", ("مشخصات فنی", "Specifications", "التفاصيل")))
-                resources.extend([("photos", ("تصاویر", "Photos", "الصور")), ("videos", ("ویدیوها", "Videos", "الفيديوهات"))])
+                resources = []
+                documented = key.endswith(("dmd-powder-feeder", "knee-prosthesis-test-rig"))
+                if documented:
+                    resources.append(("catalogue", ("کاتالوگ PDF", "PDF catalogue", "كتالوج PDF")))
+                if not key.endswith("dmd-powder-feeder"):
+                    resources.append(("specs", ("مشخصات فنی" if documented else "مشخصات", "Specifications" if documented else "Details", "التفاصيل")))
+                resources.append(("photos", ("تصاویر", "Photos", "الصور")))
+                if documented:
+                    resources.append(("videos", ("ویدیوها", "Videos", "الفيديوهات")))
                 shortcuts = "".join(f'<a href="{href(key)}#{anchor}">{name[i]}</a>' for anchor, name in resources)
                 panel = "resources-" + key.split("/")[-1]
                 entry = f"""<div class="nav-product">{entry}
