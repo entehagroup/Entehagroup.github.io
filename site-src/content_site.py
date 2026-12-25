@@ -1308,7 +1308,6 @@ PROJECTS = [
   "service": "parts-manufacturing", "who": [], "network": True,
   "imgs": [
    ["p-seal-3.webp", 1156, 868, "مجموعه‌ی آب‌بند و قطعات آن در کنار نقشه‌های ساخت", "Sealing assembly and components with fabrication drawings"],
-   ["p-seal-2.webp", 1156, 868, "مرور مدل، نقشه‌ها و قطعات", "Reviewing the model, drawings and parts"],
    ["p-seal-1.webp", 868, 1156, "کنترل قطعه هنگام ماشین‌کاری", "Checking the part during machining"],
    ["p-seal-4.webp", 868, 1156, "تراش بدنه‌ی استیل", "Turning the stainless steel body"],
    ["p-seal-8.webp", 868, 1156, "ماشین‌کاری فلنج", "Machining a flange"],
