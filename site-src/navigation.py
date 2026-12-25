@@ -24,6 +24,7 @@ SECTIONS = (
     ("guide", ("راهنما", "Guide", "الدليل"), (
         ("guide#cooperation", ("شیوه‌های همکاری", "Partnership options", "خيارات التعاون")),
     )),
+    ("media", ("رسانه", "Media", "الإعلام"), ()),
     ("about", ("درباره و تیم", "About & team", "عن الفريق"), (
         ("about#team", ("اعضای تیم", "Our team", "فريقنا")),
         ("about#honors", ("افتخارات", "Honors", "الجوائز")),
@@ -48,7 +49,7 @@ def menu(L, active):
         title = escape(labels[i])
         state = ' class="active"' if section == active else ""
         link = f'<a href="{href(section)}"{state}>{title}</a>'
-        if section == "about" and L == "ar":
+        if not items or (section == "about" and L == "ar"):
             # The Arabic about page currently has no named sections.
             groups.append(link)
             continue

@@ -225,6 +225,30 @@ window.addEventListener('hashchange', showAdditionalProjects);
 showAdditionalProjects();
 
 (function(){
+  const modal = document.querySelector('.press-preview');
+  if (!modal || !modal.showModal) return;
+  const slot = modal.querySelector('div');
+  document.querySelectorAll('[data-preview]').forEach(link => {
+    link.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const frame = document.createElement('iframe');
+      frame.title = link.getAttribute('aria-label');
+      frame.allow = 'autoplay; fullscreen; picture-in-picture';
+      frame.src = link.dataset.preview + '?autoplay=true';
+      slot.replaceChildren(frame);
+      modal.querySelector('a').href = link.href;
+      modal.setAttribute('aria-label',frame.title);
+      modal.showModal();
+    });
+  });
+  modal.addEventListener('close', () => slot.replaceChildren());
+  modal.addEventListener('click', e => {
+    if (e.target === modal || e.target.closest('button')) modal.close();
+  });
+})();
+
+(function(){
   const menu = document.getElementById('main-menu');
   if (!menu) return;
   const nav = menu.closest('nav');

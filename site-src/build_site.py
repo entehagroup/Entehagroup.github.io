@@ -420,6 +420,79 @@ def gallery_index(L):
     </div></section>{work_samples(L)}"""
 
 
+def build_media(L):
+    with open(os.path.join(SRC,"media.json"), encoding="utf-8") as f:
+        items = sorted(json.load(f), key=lambda m:m["d"], reverse=True)
+    def tr(fa,en,ar):
+        return {"fa":fa,"en":en,"ar":ar}[L]
+    label = tr("رسانه","Media","الإعلام")
+    intro = tr("گفت‌وگوها، گزارش‌ها و نوشته‌های مرتبط با حسن نصیری خونساری، عضو تیم انتها، و پروژه‌های او.",
+               "Interviews, reporting and publications featuring Enteha team member Hassan Nasiri Khonsari and his engineering projects.",
+               "لقاءات وتقارير ومنشورات عن حسن نصيري خوانساري، عضو فريق انتها، ومشاريعه الهندسية.")
+    home = (UI[L].get("home","الرئيسية"),url("index",L))
+    index = url("media",L)
+    def publish(key,title,desc,body,crumbs,poster):
+        path = url(key,L)
+        alt = url(key,OTHER.get(L,"en"))
+        seo = title+" | "+NAME[L]
+        nodes = [org_ref(), website_node(), webpage(L,path,seo,desc), breadcrumbs(path,crumbs)]
+        write(path, head(L,seo,desc,path,alt,nodes,og_img=poster)+nav(L,"media",alt)+body+contact_section(L,path)+footer(L))
+
+    details = tr("صفحه‌ی کامل","Full story","التفاصيل")
+    cards = []
+    for m in items:
+        def field(name):
+            return esc(m.get(name+"_"+L,""))
+        key = "media/"+m["id"]
+        path = url(key,L)
+        title,desc = field("title"),field("desc")
+        meta = field("source")+" · "+field("date")
+        poster = "/"+m["poster"]
+        image = f'<img src="{poster}" alt="" loading="lazy">'
+        links = []
+        def external(href,text):
+            links.append(f'<a href="{esc(href)}" target="_blank" rel="noopener">{text}</a>')
+        embed = ""
+        if m.get("aparat"):
+            embed = "https://www.aparat.com/video/video/embed/videohash/"+m["aparat"]+"/vt/frame"
+            external("https://www.aparat.com/v/"+m["aparat"],tr("تماشا در آپارات","Watch on Aparat","المشاهدة على آپارات"))
+        if m.get("tw"):
+            tw = "https://telewebion.net/episode/"+m["tw"]
+            external(tw,tr("تماشا در تلوبیون","Watch on Telewebion","المشاهدة على تلوبيون"))
+        if m.get("url"):
+            external(m["url"],field("cta") or tr("متن اصلی","Original article","النص الأصلي"))
+        if m.get("more_url"):
+            ref = m["more_url"]
+            external(ref if ref.startswith("https://") else "/"+ref,field("more"))
+        quick = f' data-preview="{embed}"' if embed else ""
+        play = '<b aria-hidden="true">▶</b>' if embed or m.get("tw") else ""
+        cards.append(f"""<article class="case-card press-card">
+          <a class="press-photo" href="{path}"{quick} aria-label="{title}">{image}{play}</a>
+          <p>{meta}</p><h3><a href="{path}">{title}</a></h3>
+          <a class="press-link" href="{path}">{details}</a></article>""")
+        if embed:
+            player = f'<iframe src="{embed}" title="{title}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>'
+        else:
+            player = f'<a href="{esc(m.get("url") or tw)}" target="_blank" rel="noopener" aria-label="{title}" class="press-photo">{image}{play}</a>'
+        gallery = ""
+        if m.get("gallery"):
+            photos = "".join(f'<button data-full="/{g}" data-alt="{title}"><img src="/{g[:-5]}-t.webp" alt="{title} {i}"></button>' for i,g in enumerate(m["gallery"],1))
+            gallery = f'<div data-lb class="press-gallery">{photos}</div>'
+        for slug in m["projects"]:
+            name = PROJECTS_AR[slug][0] if L=="ar" else PROJ[slug][L]["title"]
+            links.append(f'<a href="{url("project",L,slug)}">{name}</a>')
+        body = page_hero(L,label,title,[meta],crumbs=[home,(label,index),(title,None)])
+        body += f"""<section class="block"><div class="wrap press-story">{player}
+          <p>{desc}</p>{gallery}<div class="press-links">{"".join(links)}</div>
+          {more(L,index,tr("همه‌ی رسانه‌ها","All media","كل المواد الإعلامية"))}</div></section>"""
+        publish(key,m["title_"+L],m["desc_"+L],body,[home,(label,index),(m["title_"+L],path)],poster)
+    body = page_hero(L,NAME[L],label,[intro],crumbs=[home,(label,None)])
+    close = tr("بستن","Close","إغلاق")
+    body += f"""<section class="block"><div class="wrap case-grid">{"".join(cards)}</div></section>
+      <dialog class="press-preview"><button aria-label="{close}">×</button><div></div><a>{details}</a></dialog>"""
+    publish("media",label,intro,body,[home,(label,index)],"/"+items[0]["poster"])
+
+
 def build_catalog(L, key):
     d = LABELS[L]
     path = url(key,L)
@@ -1217,6 +1290,7 @@ if __name__ == "__main__":
         for i, p in enumerate(PROJECTS): build_project(p, i, L)
     build_arabic()
     for L in (*LANGS,"ar"):
+        build_media(L)
         for key in ("products","guide"): build_catalog(L,key)
     build_extras()
     check()
