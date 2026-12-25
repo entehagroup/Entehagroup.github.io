@@ -9,7 +9,36 @@
   let opened = null;
   let timer;
 
+  const products = menu.querySelectorAll('.nav-product');
+  let currentProduct, productTimer;
+  function expandProduct(row){
+    clearTimeout(productTimer);
+    currentProduct = row;
+    products.forEach(item => {
+      item.querySelector('.product-toggle').setAttribute('aria-expanded', String(row === item));
+      item.querySelector('.nav-resources').hidden = row !== item;
+    });
+  }
+  products.forEach(row => {
+    const button = row.querySelector('.product-toggle');
+    button.addEventListener('click', () => expandProduct(currentProduct === row ? null : row));
+    row.addEventListener('pointerenter', e => {
+      if (!mobile.matches && e.pointerType === 'mouse') expandProduct(row);
+    });
+    row.addEventListener('pointerleave', e => {
+      if (!mobile.matches && e.pointerType === 'mouse' && currentProduct === row)
+        productTimer = setTimeout(() => expandProduct(null), 180);
+    });
+    row.addEventListener('keydown', e => {
+      if (e.key === 'ArrowDown' && !e.target.closest('.nav-resources')){
+        e.preventDefault();
+        expandProduct(row);
+        row.querySelector('.nav-resources a').focus();
+      }
+    });
+  });
   function show(group){
+    if (opened !== group) expandProduct(null);
     clearTimeout(timer);
     opened = group;
     for (const item of groups){
@@ -55,7 +84,10 @@
   }
   document.addEventListener('keydown', event => {
     if (event.key !== 'Escape') return;
-    if (opened){
+    if (currentProduct){
+      currentProduct.querySelector('.product-toggle').focus();
+      expandProduct(null);
+    } else if (opened){
       opened.querySelector('.nav-expand').focus();
       show(null);
     } else if (burger.getAttribute('aria-expanded') === 'true'){
@@ -67,6 +99,7 @@
     if (!nav.contains(event.target) || event.target.closest('a')) close();
   });
   document.addEventListener('focusin', event => {
+    if (!mobile.matches && currentProduct && !currentProduct.contains(event.target)) expandProduct(null);
     if (!nav.contains(event.target)) close();
     else if (opened && !opened.contains(event.target)) show(null);
   });

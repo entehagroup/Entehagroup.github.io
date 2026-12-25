@@ -190,7 +190,7 @@ def head(L, title, desc, path, alt_path, nodes, og_img="/og-image.jpg", og_type=
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/site.css?v={v}-catalog1">
+<link rel="stylesheet" href="/assets/site.css?v={v}-catalog2">
 </head>
 <body>
 """
@@ -330,7 +330,7 @@ def footer(L):
   © {yr} {NAME[L]} — {u["rights"]}
 </footer>
 <a href="tel:{PHONE}" class="fab-phone" aria-label="{u["call"]}">{svg(ICON["phone"], 23)}</a>
-<script src="/assets/site.js?v={TODAY.strftime('%Y%m%d')}-catalog1" defer></script>
+<script src="/assets/site.js?v={TODAY.strftime('%Y%m%d')}-catalog2" defer></script>
 </body>
 </html>
 """

@@ -69,7 +69,10 @@ def menu(L, active):
                     resources.append(("specs", ("مشخصات فنی", "Specifications", "التفاصيل")))
                 resources.extend([("photos", ("تصاویر", "Photos", "الصور")), ("videos", ("ویدیوها", "Videos", "الفيديوهات"))])
                 shortcuts = "".join(f'<a href="{href(key)}#{anchor}">{name[i]}</a>' for anchor, name in resources)
-                entry = f'<div class="nav-product" role="group" aria-label="{escape(text[i])}">{entry}<div class="nav-resources">{shortcuts}</div></div>'
+                panel = "resources-" + key.split("/")[-1]
+                entry = f"""<div class="nav-product">{entry}
+                  <button type="button" class="product-toggle" aria-label="{submenu} {escape(text[i])}" aria-expanded="false" aria-controls="{panel}"></button>
+                  <div class="nav-resources" id="{panel}" hidden>{shortcuts}</div></div>"""
             sublinks += entry
         groups.append(f"""<div class="nav-group">
           {link}
