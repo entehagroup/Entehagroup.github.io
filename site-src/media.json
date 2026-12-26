@@ -240,19 +240,21 @@
       "knee-prosthesis-test-rig"
     ],
     "tw": "0x59748e1",
-    "poster": "media-ch6.jpg",
-    "title_fa": "گفت‌وگوی ویژه‌ی خبری: حمایت از برگزیدگان جشنواره‌ی خوارزمی",
-    "title_en": "Special news interview: support for Khwarizmi Festival winners",
-    "source_fa": "شبکه‌ی خبر (شبکه‌ی ۶)",
-    "source_en": "IRINN (TV6)",
+    "poster": "media-ch6-aparat.jpg",
+    "title_fa": "پروتز زانو پیش از قرار گرفتن در بدن بیمار چگونه آزمایش می‌شود؟",
+    "title_en": "How are knee implants tested before surgery?",
+    "source_fa": "شبکه‌ی خبر، «گفت‌وگوی ویژه خبری»",
+    "source_en": "IRINN · Special News Interview",
     "date_fa": "۹ اسفند ۱۴۰۱",
     "date_en": "28 Feb 2023",
     "d": "2023-02-28",
-    "desc_fa": "گفت‌وگو در برنامه‌ی «گفت‌وگوی ویژه‌ی خبری» با موضوع حمایت از برگزیدگان جشنواره‌ی خوارزمی، پس از کسب مقام دوم بیست‌وچهارمین جشنواره‌ی جوان خوارزمی برای دستگاه تست تقید و پایداری پروتز زانو.",
-    "desc_en": "An interview on the “Special News Talk” program about support for Khwarizmi Festival winners, after winning 2nd place at the 24th Khwarizmi Youth Award for the knee prosthesis constraint and stability test apparatus.",
-    "title_ar": "حوار إخباري خاص",
+    "desc_fa": "حسن نصیری خونساری در «گفت‌وگوی ویژه خبری» توضیح می‌دهد که دستگاه تست تقید و پایداری پروتز زانو چگونه نیرو و جابه‌جایی را در جهت‌های مختلف اندازه می‌گیرد و نتایج آزمون چه اطلاعاتی به پزشکان و جراحان می‌دهد.",
+    "desc_en": "Hassan Nasiri Khonsari explains how the test rig measures force and displacement in multiple directions, compares costs with overseas testing and discusses commercial production.",
+    "title_ar": "كيف يُختبر مفصل الركبة الاصطناعي قبل زرعه؟",
     "source_ar": "قناة الأخبار الإيرانية",
-    "desc_ar": "حوار عن دعم الفائزين بجائزة الخوارزمي بعد حصول مشروع جهاز اختبار تقييد مفصل الركبة الاصطناعي وثباته على المركز الثاني في الدورة الرابعة والعشرين للشباب.",
-    "date_ar": "2023-02-28"
+    "desc_ar": "يشرح حسن نصيري خوانساري كيف يقيس الجهاز القوة والإزاحة في اتجاهات مختلفة، ويقارن تكلفة تصنيعه بتكلفة الاختبار في الخارج ويناقش الإنتاج الصناعي.",
+    "date_ar": "2023-02-28",
+    "aparat": "iura682",
+    "body_fa": "<p>پیش از ساخت دستگاه، نمونه‌ها برای برخی آزمون‌های تخصصی به آزمایشگاه‌های خارج از کشور فرستاده می‌شدند. به گفته‌ی نصیری در این مصاحبه، هزینه‌ی طراحی و ساخت دستگاه در ایران در آن زمان کمتر از نصف هزینه‌ی یک آزمایش در خارج از کشور بود.</p><p>این گفت‌وگو به مناسبت جشنواره‌ی بین‌المللی خوارزمی پخش شد و در بخش پایانی به ساخت صنعتی و مسیر تجاری‌سازی دستگاه می‌پردازد.</p><h2>بخش‌های ویدیو</h2><ol style=\"list-style:none;padding:0\"><li style=\"display:flex;gap:1em;padding-block:.35em;border-bottom:1px solid #8883\"><bdi dir=\"ltr\" style=\"font-variant-numeric:tabular-nums\">00:00</bdi> مقدمه و آغاز گفت‌وگو</li><li style=\"display:flex;gap:1em;padding-block:.35em;border-bottom:1px solid #8883\"><bdi dir=\"ltr\" style=\"font-variant-numeric:tabular-nums\">00:42</bdi> معرفی دستگاه تست تقید و پایداری پروتز زانو</li><li style=\"display:flex;gap:1em;padding-block:.35em;border-bottom:1px solid #8883\"><bdi dir=\"ltr\" style=\"font-variant-numeric:tabular-nums\">00:50</bdi> ضرورت ارزیابی پروتزهای زانو</li><li style=\"display:flex;gap:1em;padding-block:.35em;border-bottom:1px solid #8883\"><bdi dir=\"ltr\" style=\"font-variant-numeric:tabular-nums\">01:50</bdi> نحوه عملکرد دستگاه و تحلیل نتایج آزمایش</li><li style=\"display:flex;gap:1em;padding-block:.35em;border-bottom:1px solid #8883\"><bdi dir=\"ltr\" style=\"font-variant-numeric:tabular-nums\">03:15</bdi> انجام آزمایش‌های پروتز زانو در خارج از کشور</li><li style=\"display:flex;gap:1em;padding-block:.35em;border-bottom:1px solid #8883\"><bdi dir=\"ltr\" style=\"font-variant-numeric:tabular-nums\">03:29</bdi> مقایسه هزینه ساخت دستگاه با هزینه آزمایش خارجی</li><li style=\"display:flex;gap:1em;padding-block:.35em;border-bottom:1px solid #8883\"><bdi dir=\"ltr\" style=\"font-variant-numeric:tabular-nums\">03:44</bdi> ساخت صنعتی و مسیر تجاری‌سازی دستگاه</li></ol>"
   }
 ]
