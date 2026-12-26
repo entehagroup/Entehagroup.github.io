@@ -191,6 +191,28 @@
     "date_ar": "2023-04-07"
   },
   {
+    "id": "nowruz-knee-test",
+    "projects": [
+      "knee-prosthesis-test-rig"
+    ],
+    "aparat": "cwt1e8t",
+    "poster": "media-nowruz.jpg",
+    "title_fa": "پروتز زانو چگونه تست می‌شود؟ | گفت‌وگو با حسن نصیری خونساری درباره ساخت دستگاه تست پروتز زانو",
+    "title_en": "How is a knee prosthesis tested? An interview with Hassan Nasiri Khonsari",
+    "source_fa": "ویژه‌برنامه «نوروز دوست‌داشتنی»",
+    "source_en": "Nowruz Doost Dashtani TV special",
+    "date_fa": "۲۹ اسفند ۱۴۰۱",
+    "date_en": "20 Mar 2023",
+    "d": "2023-03-20",
+    "desc_fa": "پروتزهای زانو پیش از استفاده در بدن انسان چگونه مورد آزمایش قرار می‌گیرند؟ میزان آزادی حرکت و پایداری آن‌ها چگونه ارزیابی می‌شود؟",
+    "desc_en": "Hassan Nasiri Khonsari explains how the test rig built at Sharif University of Technology evaluates the rotational and translational motion of knee implants and their stability.",
+    "title_ar": "كيف يُختبر مفصل الركبة الاصطناعي؟ حوار مع حسن نصيري خوانساري",
+    "source_ar": "برنامج «نوروز دوست داشتني» الخاص",
+    "date_ar": "20 مارس 2023",
+    "desc_ar": "يشرح حسن نصيري خوانساري كيف يقيس جهاز الاختبار المطوّر في جامعة شريف للتكنولوجيا حركة مفصل الركبة الاصطناعي الدورانية والانتقالية ويقيّم ثباته.",
+    "body_fa": "<p>در ویژه‌برنامه «نوروز دوست‌داشتنی»، حسن نصیری خونساری توضیح می‌دهد که مفصل زانو علاوه بر خم و راست شدن، حرکت چرخشی و انتقالی هم دارد. دستگاه تست تقید و پایداری پروتز زانو برای بررسی میزان آزادی و محدودیت این حرکت‌ها طراحی شده است.</p><p>در این گفت‌وگو، او از کاربرد دستگاه برای ارزیابی پروتزهای داخلی و وارداتی، استاندارد ASTM و هزینه‌ی انجام آزمایش‌ها در خارج از کشور می‌گوید.</p><p>این دستگاه در قالب پروژه‌ی کارشناسی ارشد مهندسی مکانیک دانشگاه صنعتی شریف، با راهنمایی دکتر محمد دورعلی طراحی و ساخته شد و رتبه‌ی دوم بیست‌وچهارمین جشنواره‌ی جوان خوارزمی را کسب کرد.</p><h2>بخش‌های ویدیو</h2><ol style=\"list-style:none;padding:0\"><li style=\"display:flex;gap:1em;padding-block:.35em;border-bottom:1px solid #8883\"><bdi dir=\"ltr\" style=\"font-variant-numeric:tabular-nums\">00:00</bdi> معرفی موضوع گفت‌وگو و جشنواره جوان خوارزمی</li><li style=\"display:flex;gap:1em;padding-block:.35em;border-bottom:1px solid #8883\"><bdi dir=\"ltr\" style=\"font-variant-numeric:tabular-nums\">00:08</bdi> معرفی طرح برگزیده در بخش پژوهش‌های کاربردی</li><li style=\"display:flex;gap:1em;padding-block:.35em;border-bottom:1px solid #8883\"><bdi dir=\"ltr\" style=\"font-variant-numeric:tabular-nums\">00:16</bdi> دستگاه تست تقید پروتز زانو چیست؟</li><li style=\"display:flex;gap:1em;padding-block:.35em;border-bottom:1px solid #8883\"><bdi dir=\"ltr\" style=\"font-variant-numeric:tabular-nums\">00:36</bdi> آشنایی با حرکات مختلف مفصل زانو</li><li style=\"display:flex;gap:1em;padding-block:.35em;border-bottom:1px solid #8883\"><bdi dir=\"ltr\" style=\"font-variant-numeric:tabular-nums\">01:04</bdi> بررسی حرکات چرخشی و جابه‌جایی‌های مفصل</li><li style=\"display:flex;gap:1em;padding-block:.35em;border-bottom:1px solid #8883\"><bdi dir=\"ltr\" style=\"font-variant-numeric:tabular-nums\">01:37</bdi> کاربرد دستگاه در آزمایش پروتزهای داخلی و وارداتی</li><li style=\"display:flex;gap:1em;padding-block:.35em;border-bottom:1px solid #8883\"><bdi dir=\"ltr\" style=\"font-variant-numeric:tabular-nums\">02:02</bdi> استاندارد بین‌المللی ASTM و طراحی دستگاه</li><li style=\"display:flex;gap:1em;padding-block:.35em;border-bottom:1px solid #8883\"><bdi dir=\"ltr\" style=\"font-variant-numeric:tabular-nums\">02:15</bdi> هزینه انجام آزمایش‌ها در خارج از کشور و صرفه‌جویی ارزی</li></ol>"
+  },
+  {
     "id": "tv1-iran-emrooz",
     "projects": [
       "knee-prosthesis-test-rig"
