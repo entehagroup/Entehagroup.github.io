@@ -522,7 +522,7 @@ def build_media(L):
         body = page_hero(L,label,title,[meta],crumbs=[home,(label,index),(title,None)])
         body += f"""<section class="block"><div class="wrap press-story">{player}
           <p>{desc}</p>{gallery}<div class="press-links">{"".join(links)}</div>
-          {more(L,index,tr("همه‌ی رسانه‌ها","All media","كل المواد الإعلامية"))}</div></section>"""
+          {m.get("body_"+L,"")}{more(L,index,tr("همه‌ی رسانه‌ها","All media","كل المواد الإعلامية"))}</div></section>"""
         publish(key,m["title_"+L],m["desc_"+L],body,[home,(label,index),(m["title_"+L],path)],poster)
     body = page_hero(L,NAME[L],label,[intro],crumbs=[home,(label,None)])
     close = tr("بستن","Close","إغلاق")
