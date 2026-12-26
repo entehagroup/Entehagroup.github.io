@@ -29,6 +29,19 @@ SITE_ID = BASE + "/#website"
 
 
 def esc(s): return html.escape(str(s), quote=True)
+
+def video_cover(m, embed, lang):
+    label = {"fa":"پخش ویدیو", "en":"Play video", "ar":"تشغيل الفيديو"}[lang]
+    doc = (f'<!doctype html><html lang="{lang}"><style>body{{margin:0}}'
+           'img{width:100%;height:100%;object-fit:contain;background:#111}'
+           'a{position:absolute;inset:0}a:focus-visible{outline:3px solid orange;outline-offset:-4px}'
+           'span{position:absolute;bottom:6%;left:4%;color:white;background:#111c;'
+           'border-radius:50%;width:clamp(36px,9vw,68px);aspect-ratio:1;display:grid;'
+           'place-items:center;font-size:clamp(18px,4vw,32px)}a:hover span{background:#ad511c}</style>'
+           f'<a href="{esc(embed)}?autoplay=true" aria-label="{label}">'
+           f'<img src="/{esc(m["poster"])}" alt=""><span>▶</span></a></html>')
+    return esc(doc)
+
 def plain(s): return html.unescape(re.sub(r"<[^>]+>", "", str(s)))
 def fa_num(s): return str(s).translate(str.maketrans("0123456789", "۰۱۲۳۴۵۶۷۸۹"))
 def jalali_year(d): return d.year - 621 if (d.month, d.day) >= (3, 21) else d.year - 622
@@ -509,7 +522,7 @@ def build_media(L):
           <p>{meta}</p><h3><a href="{path}">{title}</a></h3>
           <a class="press-link" href="{path}">{details}</a></article>""")
         if embed:
-            player = f'<iframe src="{embed}" title="{title}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>'
+            player = f'<iframe src="{embed}" srcdoc="{video_cover(m,embed,L)}" title="{title}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>'
         else:
             player = f'<a href="{esc(m.get("url") or tw)}" target="_blank" rel="noopener" aria-label="{title}" class="press-photo">{image}{play}</a>'
         gallery = ""
