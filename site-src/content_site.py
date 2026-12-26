@@ -1404,6 +1404,23 @@ PROJECTS = [
  },
  {
   "slug": "postal-sorting-robots",
+  "videos": [{
+   "id": "sorter-early",
+   "file": "v-sorter-early.mp4",
+   "poster": "v-sorter-early.jpg",
+   "w": 846,
+   "h": 480,
+   "date": "2026-12-26",
+   "duration": "PT3M50S",
+   "fa": {
+      "title": "آشنایی با نسخه‌های اولیه‌ی ربات سورتر پستی",
+      "desc": "در این فیلم آرشیوی، حرکت ربات‌ها در مسیرهای تفکیک مرسوله و بخشی از مراحل ساخت و آزمایش نمونه‌های اولیه را می‌بینید."
+   },
+   "en": {
+      "title": "Early postal sorting robots",
+      "desc": "This archival video shows early robots moving along the sorting lanes and includes footage of assembly and testing."
+   }
+}],
   "loops": [
    {"file": "sorter-rotation.mp4", "poster": "sorter-rotation.webp", "fa": "نمای چرخشی ربات", "en": "Rotating view"},
    {"file": "sorter-clean.mp4", "poster": "sorter-clean.webp", "fa": "باز و بسته شدن سینی ربات", "en": "Tilting tray in motion"}
