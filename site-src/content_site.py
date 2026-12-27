@@ -1824,11 +1824,12 @@ PROJECTS = [
  },
  {
   "slug": "cable-drawing-robot",
+  "loops": [{"file": "painter-motion.mp4", "poster": "painter-motion.webp", "fa": "رسم گل رز با ربات نقاش کابلی فرشچیان · نمایش با سرعت چهار برابر", "en": "Farshchian cable drawing robot sketching a rose at 4× speed"}],
   "date": "2020",
   "service": "custom-machines",
   "who": ["h"],
   "year": {"fa": "۱۳۹۹", "en": "2020"},
-  "imgs": [["p-painter.webp", 896, 1344, "", ""]],
+  "imgs": [["p-painter.webp", 896, 1344, "ربات نقاش کابلی", "Cable drawing robot"]],
   "fa": {
    "title": "ربات نقاش کابلی",
    "short": "ربات نقاش کابلی که هر عکس را به نقاشی سیاه‌قلم تبدیل می‌کند و روی بوم می‌کشد.",
