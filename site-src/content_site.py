@@ -1824,6 +1824,24 @@ PROJECTS = [
  },
  {
   "slug": "cable-drawing-robot",
+  "aparat_video": {
+    "aparat": "bnl976a",
+    "poster": "farshchian-gift.webp",
+    "date": "2026-12-27",
+    "duration": "PT1M",
+    "fa": [
+        "تقدیم به شما | رسم گل رز با ربات فرشچیان",
+        "فرشچیان چطور با دو کابل یک گل رز می‌کشد؟ نرم‌افزار ابتدا طرح گل را به مسیر حرکت قلم تبدیل می‌کند. سپس دو موتور با تغییر هماهنگ طول کابل‌ها، قلم را از رگبرگ‌ها تا لبه‌ی گلبرگ‌ها هدایت می‌کنند."
+    ],
+    "en": [
+        "A rose for you | Farshchian in motion",
+        "The robot translates the outline of a rose into a pen path. Two motors adjust the cable lengths together to trace each leaf vein and petal."
+    ],
+    "ar": [
+        "وردة لكم | روبوت فرشچیان يرسم وردة",
+        "يحوّل الروبوت رسم الوردة إلى مسار للقلم. ويضبط محركان طول الكابلين معاً لرسم عروق الأوراق وحواف البتلات."
+    ]
+},
   "loops": [{"file": "painter-motion.mp4", "poster": "painter-motion.webp", "fa": "رسم گل رز با ربات نقاش کابلی فرشچیان · نمایش با سرعت چهار برابر", "en": "Farshchian cable drawing robot sketching a rose at 4× speed"}],
   "date": "2020",
   "service": "custom-machines",

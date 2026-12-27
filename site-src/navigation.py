@@ -71,7 +71,7 @@ def menu(L, active):
                 if not key.endswith("dmd-powder-feeder"):
                     resources.append(("specs", ("مشخصات فنی" if has_videos else "مشخصات", "Specifications" if has_videos else "Details", "التفاصيل")))
                 resources.append(("photos", ("تصاویر", "Photos", "الصور")))
-                if has_videos:
+                if has_videos or key.endswith("cable-drawing-robot"):
                     resources.append(("videos", ("ویدیوها", "Videos", "الفيديوهات")))
                 shortcuts = "".join(f'<a href="{href(key)}#{anchor}">{name[i]}</a>' for anchor, name in resources)
                 panel = "resources-" + key.split("/")[-1]

@@ -30,6 +30,24 @@ SITE_ID = BASE + "/#website"
 
 def esc(s): return html.escape(str(s), quote=True)
 
+def project_aparat(v, lang, nodes=None):
+    title, caption = v[lang]
+    embed = "https://www.aparat.com/video/video/embed/videohash/" + v["aparat"] + "/vt/frame"
+    link = "https://www.aparat.com/v/" + v["aparat"]
+    label = {"fa":"تماشا در آپارات", "en":"Watch on Aparat", "ar":"المشاهدة على آپارات"}[lang]
+    if nodes is not None:
+        nodes.append({"@type":"VideoObject", "name":title, "description":caption,
+                      "thumbnailUrl":absu("/"+v["poster"]), "embedUrl":embed,
+                      "url":link, "uploadDate":v["date"], "duration":v["duration"]})
+    return f"""<section id="videos" class="block" style="scroll-margin-top:90px">
+      <div class="wrap" style="max-width:880px"><h2>{esc(title)}</h2>
+      <iframe title="{esc(title)}" src="{embed}" srcdoc="{video_cover(v,embed,lang)}"
+        style="display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:16px;margin:20px 0"
+        loading="lazy" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>
+      <p>{esc(caption)}</p><a class="more-link" href="{link}" target="_blank" rel="noopener">{label} ↗</a>
+      </div></section>"""
+
+
 def video_cover(m, embed, lang):
     label = {"fa":"پخش ویدیو", "en":"Play video", "ar":"تشغيل الفيديو"}[lang]
     doc = (f'<!doctype html><html lang="{lang}"><style>body{{margin:0}}'
@@ -991,7 +1009,7 @@ def build_project(p, i, L):
     rows.append((u["field"], "، ".join(d["tags"]) if L == "fa" else ", ".join(d["tags"])))
     rows.append((u["service"], f'<a href="{url(svc["slug"], L)}" data-service="{svc["slug"]}" data-place="project">{svc[L]["nav"]}</a>'))
     facts = "".join(f"<tr><th>{a}</th><td>{b}</td></tr>" for a, b in rows)
-    vids = ""
+    vids = project_aparat(p["aparat_video"], L, nodes) if p.get("aparat_video") else ""
     if p.get("process_videos"):
         heading = "لایه‌نشانی با لیزر چگونه انجام می‌شود؟" if L == "fa" else "How does laser deposition work?"
         cards = []
@@ -1338,6 +1356,8 @@ def build_arabic():
             elif slug == "postal-sorting-robots":
                 label = "كتالوج روبوتات نقل البضائع وخدمة المطاعم بالفارسية (PDF)"
             body += '<div id="catalogue">'  + more("ar","/downloads/"+file,label) + "</div>"
+        if p.get("aparat_video"):
+            body += project_aparat(p["aparat_video"], "ar")
         videos = p.get("videos",[]) + p.get("process_videos",[])
         if videos:
             body += '<section class="block alt" id="videos"><div class="wrap"><h2>فيديوهات توضيحية</h2><div class="pv-grid">'
