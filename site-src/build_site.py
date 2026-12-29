@@ -325,6 +325,21 @@ def work_samples(L):
       <div class="sv-what" data-lb>{"".join(cards)}</div></div></section>"""
 
 
+def rfq_guide(source):
+    if source == SUBCONTRACT:
+        heading = "کدام بخش پروژه را به پیمانکار فرعی بسپاریم؟"
+        text = "مثلاً اگر تیم برق شما موتور و حسگر را تأمین می‌کند، مدل و ابعاد نصب آن‌ها را بفرستید. در استعلام بنویسید ساخت شاسی، نصب موتور و آزمون حرکت بر عهده‌ی چه کسی است. اگر آزمون به کنترلر شما نیاز دارد، محل آزمون و زمان دسترسی به آن را هم مشخص کنید."
+    else:
+        heading = "برای برآورد قیمت ساخت طبق نقشه چه بفرستیم؟"
+        text = "برای هر قطعه، شماره و ویرایش نقشه، جنس و تعداد را بنویسید. مثلاً اگر هر دستگاه دو فلنج دارد و پنج دستگاه می‌خواهید، تعداد را در فهرست قطعات دو و تعداد مجموعه‌ها را پنج وارد کنید. اگر آزمون نشتی لازم است، سیال، فشار، مدت آزمون و حد مجاز نشتی را در برگه‌ی کنترل و تحویل بیاورید."
+    return f"""<section id="rfq" class="block alt svp" style="scroll-margin-top:90px"><div class="wrap">
+      <h2 class="sv-h">{heading}</h2><p>{text}</p>
+      <p>برای سفارش چندقطعه‌ای می‌توانید فایل اکسل را تکمیل کنید و همراه نقشه‌ها به <a dir="ltr" href="mailto:{EMAIL}">{EMAIL}</a> بفرستید. اگر فهرست قطعات خودتان را دارید، همان کافی است.</p>
+      <div class="btns"><a class="btn btn-gold" download href="/downloads/Enteha-RFQ-fa.xlsx">دانلود فرم استعلام ساخت (Excel)</a>
+      <a class="more-link" href="#contact">درخواست برآورد آنلاین ←</a></div>
+    </div></section>"""
+
+
 def build_package(L):
     d = PACKAGE[L]
     path, alt = url(SUBCONTRACT, L), url(SUBCONTRACT, OTHER[L])
@@ -336,6 +351,8 @@ def build_package(L):
     nodes = [org_ref(), breadcrumbs(path, crumbs), service,
              webpage(L, path, d["title"], d["desc"], mainEntity={"@id": service["@id"]})]
     actions = f'<div class="btns">{quote_email(L, path)}<a class="btn btn-ghost" href="#contact">{UI[L]["start"]}</a></div>'
+    if L == "fa":
+        actions = actions.replace("</div>", '<a class="btn btn-ghost" href="#rfq">راهنمای واگذاری و فرم اکسل</a></div>')
     body = page_hero(L, SERVICES_PAGE[L]["kk"], d["h1"], [d["lead"]], crumbs=crumbs[:2]+[(d["nav"], None)], btns=actions, visual=SUBCONTRACT)
     def items(rows):
         return "".join(f"<li><h3>{t}</h3><p>{p}</p></li>" for t, p in rows)
@@ -345,7 +362,8 @@ def build_package(L):
   <ul class="sv-what">{items(d["cases"])}</ul></div></section>
 <section class="block alt"><div class="wrap"><h2 class="sv-h">{d["example"]}</h2>
   <p>{d["story"]}</p>
-  {'<p>برای واگذاری بخشی از یک پروژه‌ی بزرگ، روی نقشه مشخص کنید کدام قطعات را شما تأمین می‌کنید و اتصال مجموعه به دستگاه اصلی کجاست. پیش از قیمت‌گذاری، مسئولیت خرید، ساخت، مونتاژ و آزمون را تفکیک می‌کنیم تا هنگام تحویل، معیار پذیرش هر بخش روشن باشد.</p>' if L == 'fa' else ''}</div></section>
+  </div></section>
+{rfq_guide(SUBCONTRACT) if L == "fa" else ""}
 <section class="block"><div class="wrap"><h2 class="sv-h">{d["steps_h"]}</h2>
   <ol class="sv-steps">{items(d["steps"])}</ol>
   {more(L, url("parts-manufacturing", L), SVC["parts-manufacturing"][L]["h1"])}</div></section>
@@ -857,6 +875,8 @@ def build_service(s, L):
             f'<a class="btn btn-ghost" href="tel:{PHONE}">{svg(ICON["phone"], 17)}<span class="ltr">{PHONE_TXT[L]}</span></a></div>')
     if slug == "parts-manufacturing":
         btns = btns.replace("</div>", quote_email(L, path) + "</div>")
+        if L == "fa":
+            btns = btns.replace("</div>", '<a class="btn btn-ghost" href="#rfq">فهرست قطعات و فرم اکسل</a></div>')
     body = page_hero(L, sp["kk"], d["h1"], [d["card_p"]], visual=slug, crumbs=[(n, p if i < 2 else None) for i, (n, p) in enumerate(crumbs)], btns=btns) + f"""
 <div class="svp">
 <section class="block"><div class="wrap">
@@ -873,6 +893,7 @@ def build_service(s, L):
   <h2 class="sv-h">{u["process"]}</h2>
   <ol class="sv-steps">{steps}</ol>
 </div></section>
+{rfq_guide(slug) if L == "fa" and slug == "parts-manufacturing" else ""}
 {project_strip(L, pjs)}
 {more(L, url("projects", L) + "#workshop", PACKAGE[L]["work"]) if slug == "parts-manufacturing" else ""}
 <section class="block"><div class="wrap sv-two">
@@ -1066,6 +1087,7 @@ def build_project(p, i, L):
     <div class="pp-txt reveal">
       {"".join(f"<p>{x}</p>" for x in d["desc"])}
 {project_documents(p["slug"], L)}
+{more(L, url(SUBCONTRACT,L)+"#rfq", "راهنمای واگذاری ساخت و مونتاژ به پیمانکار فرعی و دانلود فرم استعلام") if L=="fa" and p["slug"] in PRIMARY else ""}
     </div>
     <div class="pp-box reveal" id="specs"><h2>{u["key_facts"]}</h2><table class="pp-facts">{facts}</table></div>
   </div>

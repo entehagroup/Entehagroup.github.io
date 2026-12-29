@@ -55,8 +55,8 @@
 
 - [صفحه‌ی اصلی](https://entehagroup.github.io/fa/)
 - [خدمات](https://entehagroup.github.io/fa/services.html)
-- [پیمانکار فرعی ساخت و مونتاژ مکانیکی پروژه‌های صنعتی](https://entehagroup.github.io/fa/mechanical-subcontracting.html): بخش مکانیکی پروژه را با یک قرارداد به انتها بسپارید. از بررسی نقشه و تأمین قطعات تا مدیریت کارگاه‌ها، مونتاژ و آزمون در تهران و اصفهان برای سراسر ایران.
-- [برون‌سپاری ساخت قطعات صنعتی و مونتاژ دستگاه طبق نقشه](https://entehagroup.github.io/fa/parts-manufacturing.html)
+- [پیمانکار فرعی ساخت تجهیزات مکانیکی برای پروژه‌های صنعتی](https://entehagroup.github.io/fa/mechanical-subcontracting.html): بخش مکانیکی پروژه را با یک قرارداد به انتها بسپارید. از بررسی نقشه و تأمین قطعات تا مدیریت کارگاه‌ها، مونتاژ و آزمون در تهران و اصفهان برای سراسر ایران.
+- [برون‌سپاری ساخت و مونتاژ دستگاه طبق نقشه](https://entehagroup.github.io/fa/parts-manufacturing.html)
 - [طراحی و ساخت دستگاه خاص‌منظوره و ربات صنعتی سفارشی](https://entehagroup.github.io/fa/custom-machines.html)
 - [اتوماسیون خط تولید و طراحی سیستم کنترل](https://entehagroup.github.io/fa/automation.html)
 - [نمونه‌کارها](https://entehagroup.github.io/fa/projects.html)
