@@ -13,6 +13,7 @@ from navigation import menu
 # Initialise the menu before the hero can paint, even if the main bundle is delayed.
 with open(os.path.join(SRC, "navigation.js"), encoding="utf-8") as nav_file:
     NAV_SCRIPT = nav_file.read()
+from home_services import home_services, automation_scope
 from catalog import PRIMARY, VISIBLE, EQUIPMENT, ROBOTS, LABELS
 DESKTOP_MACHINES = ("dual-purpose-cnc", "cable-drawing-robot")
 from arabic import FEATURES_AR, WORK_AR, PROJECTS_AR, SERVICES_AR, FILMS
@@ -731,7 +732,6 @@ def build_home(L):
         extra = ('\n<meta name="google-site-verification" content="fU2lqYzDNWrzfksv2M-7JnUH_YPVxpO9Hlq-vi2N9NU">'
                  "\n<script>if(/[?&]lang=fa\\b/.test(location.search))location.replace('/fa/');</script>")
     trio = "".join(f'<img src="/{PEOPLE[k]["por"]}" width="420" height="420" alt="{esc(PEOPLE[k]["name"][L])}">' for k in ("h", "a", "m"))
-    svcs = "".join(service_card(s, L, "home") for s in SERVICES)
     clips = "".join(clip_card(c, L) for c in CLIPS)
     team = "".join(member_card(k, L) for k in ("h", "a", "m"))
     hons = "".join(honor_card(x, L) for x in HONORS if x["top"])
@@ -755,13 +755,8 @@ def build_home(L):
     <div class="trio">{trio}</div>
   </div>
 </header>
+{home_services(L, url)}
 {showcase(L)}
-<section class="block" id="services"><div class="wrap">
-  {head_block(h["svc_kk"], h["svc_h"], h["svc_p"])}
-  <div class="svc-grid">{svcs}</div>
-  {more(L, url(SUBCONTRACT, L), PACKAGE[L]["h1"])}
-  {more(L, url("services", L), u["all_services"])}
-</div></section>
 <section class="block alt" id="about"><div class="wrap">
   {head_block(h["about_kk"], h["about_h"])}
   {about_block(L)}
@@ -878,6 +873,7 @@ def build_service(s, L):
         if L == "fa":
             btns = btns.replace("</div>", '<a class="btn btn-ghost" href="#rfq">فهرست قطعات و فرم اکسل</a></div>')
     body = page_hero(L, sp["kk"], d["h1"], [d["card_p"]], visual=slug, crumbs=[(n, p if i < 2 else None) for i, (n, p) in enumerate(crumbs)], btns=btns) + f"""
+{automation_scope(L, slug)}
 <div class="svp">
 <section class="block"><div class="wrap">
   <h2 class="sv-h">{u["glance"]}</h2>
@@ -1342,13 +1338,13 @@ def build_arabic():
     demos = '<div class="wrap feature-pair">' + "".join(featured_project(item, "ar") for item in HOME_FEATURES) + "</div>"
     ar_page("index","تصنيع وتجميع المعدات الصناعية حسب الطلب",
             "ننفذ مشاريع التصنيع الميكانيكي في طهران وأصفهان ونستقبل طلبات الشركات في العراق. نتولى شراء المواد وإدارة الورش وتجميع المعدات واختبارها وفق مخططاتك.",
-            showcase("ar")+grid+demos+iraq)
+            home_services("ar", url)+showcase("ar")+demos+iraq)
     ar_page("services","خدمات التصنيع والهندسة","اختر التصنيع وفق رسومات جاهزة أو تصميم آلة جديدة أو أتمتة خط قائم.",grid+package+more("ar","/ar/guide.html#cooperation","التعاون الهندسي")+iraq)
     for s in SERVICES:
         slug = s["slug"]
         title, lead, rows, brief = SERVICES_AR[slug]
         related = "".join(ar_project_card(r[0]) for r in s["en"]["projects"])
-        ar_page(slug,title,lead,ar_section("نطاق العمل",rows)+package+project_strip("ar",related)
+        ar_page(slug,title,lead,automation_scope("ar",slug)+ar_section("نطاق العمل",rows)+package+project_strip("ar",related)
                 +f'<section class="block"><div class="wrap"><h2>ما المعلومات المطلوبة للتسعير؟</h2><p>{brief}</p></div></section>',
                 "services",f"/og/service-{slug}.jpg")
     ar_page(SUBCONTRACT,"مقاول فرعي للتصنيع والتجميع الميكانيكي","سلّمنا جزءاً محدداً من المشروع بعقد واحد. ننسق الخراطة والقص واللحام والفحص حتى تستلم مجموعة جاهزة للدمج في نظامك.",

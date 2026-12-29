@@ -550,3 +550,15 @@ html[lang=ar] .pp>*{min-width:0}
 .press-preview a{display:inline-block;margin:12px 18px;color:var(--accent2)}
 
 [data-project-gallery="cable-drawing-robot"] .motion-stage :is(video,.main){aspect-ratio:4/5;max-height:68vh;object-fit:contain}
+
+.scope-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin:28px 0}
+.visual-service.scope-card{margin:0;max-width:none;display:flex;flex-direction:column}
+.scope-card>a{flex:1;color:inherit}
+.scope-links{margin:0 18px;padding:8px 0;border-top:1px solid var(--line)}
+.scope-links a{display:flex;align-items:center;min-height:44px;color:var(--navy);font-size:14px;font-weight:600}
+.scope-links a:last-child{color:var(--accent-d);font-weight:800}
+.scope-links a:hover,.scope-card>a:hover h3{text-decoration:underline;text-underline-offset:4px}
+.scope-card a:focus-visible{outline:2px solid var(--accent-d);outline-offset:-3px}
+#mechanical{scroll-margin-top:90px}
+@media(max-width:1050px){.scope-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.scope-grid{grid-template-columns:1fr}}

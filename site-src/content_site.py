@@ -220,8 +220,8 @@ HERO = {
   "en": "<b>Mechanical fabrication and assembly</b> to your drawings",
  },
  "lead": {
-  "fa": "برای یک پروژه لازم نیست تیم مکانیک دائمی تشکیل دهید. نقشه‌ها را به ما بسپارید تا خرید، ماشین‌کاری، برش لیزر و جوشکاری را هماهنگ کنیم و مجموعه را پس از مونتاژ و آزمون تحویل دهیم.",
-  "en": "Need a mechanical team for one project? Send your drawings. We coordinate sourcing, machining, laser cutting and welding, then assemble and test the unit before delivery.",
+  "fa": "گروه فنی مهندسی انتها مسئولیت تأمین قطعات، ساخت، مونتاژ و آزمون مجموعه‌های مکانیکی را برای شرکت‌های مهندسی و واحدهای صنعتی بر عهده می‌گیرد.",
+  "en": "Enteha manages sourcing, fabrication, assembly and testing of mechanical systems for engineering firms and industrial facilities.",
  },
  "eyebrow": {"fa": "تهران و اصفهان · پذیرش سفارش از سراسر ایران", "en": "Tehran & Isfahan · Serving all of Iran"},
 }
